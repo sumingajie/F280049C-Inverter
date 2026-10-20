@@ -1,0 +1,14 @@
+"./syscfg/board.obj"
+"./syscfg/c2000ware_libraries.obj"
+"./main.obj"
+"./Algo/Src/Filter.obj"
+"./Algo/Src/Pid.obj"
+"./Algo/Src/Qpr.obj"
+"./Algo/Src/Sin.obj"
+"./Bsp/Src/MySCI.obj"
+"./device/device.obj"
+"./device/f28004x_codestartbranch.obj"
+"../28004x_generic_flash_lnk.cmd"
+"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/ccs/Debug/driverlib.lib"
+-lc2000ware_libraries.cmd.genlibs
+-llibc.a

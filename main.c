@@ -48,9 +48,9 @@ void main(void)
       //       GPIO_writePin(LED2,0);
       //   }
 
-      // GPIO_togglePin(LED1);
-      // GPIO_togglePin(LED2);
-      // DEVICE_DELAY_US(200e3);
+      GPIO_togglePin(LED1);
+      GPIO_togglePin(LED2);
+      DEVICE_DELAY_US(200e3);
     }
 }
 

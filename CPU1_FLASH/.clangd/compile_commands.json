@@ -1,0 +1,52 @@
+[
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/Algo/Src/Filter.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/Algo/Src/Pid.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/Algo/Src/Qpr.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/Algo/Src/Sin.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/Bsp/Src/MySCI.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/device/device.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1",
+      "file"      : "D:/project/Power/TI/F280049C/device/f28004x_codestartbranch.asm"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/main.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg/board.c"
+   },
+   {
+      "directory" : "D:/project/Power/TI/F280049C/CPU1_FLASH",
+      "command"   : "clang++ -I\"D:/project/Power/TI/F280049C/Hardware/Inc\" -I\"D:/project/Power/TI/F280049C/Algo/Inc\" -I\"D:/project/Power/TI/F280049C/Bsp/Inc\" -I\"D:/project/Power/TI/F280049C/App/Inc\" -I\"D:/project/Power/TI/F280049C\" -I\"D:/CCS20/C2000Ware_26_01_00_00\" -I\"D:/project/Power/TI/F280049C/device\" -I\"D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/\" -I\"D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include\" -DDEBUG -D_FLASH -I\"D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg\" -DF28004x=1 -xc",
+      "file"      : "D:/project/Power/TI/F280049C/CPU1_FLASH/syscfg/c2000ware_libraries.c"
+   }
+]
