@@ -49,6 +49,12 @@ void Board_init()
 
 	PinMux_init();
 	CPUTIMER_init();
+	// DC-DC Initialization:
+	// The procedure to enable the internal DC-DC regulator should be completed
+	// prior to other initialization functions. This is in order for the
+	// DC-DC initialization to happen during low current operation.
+	// "DC_DC_init()" should be called before initialization functions like
+	// Device_init() or Device_enableAllPeripherals().
 	GPIO_init();
 	I2C_init();
 	SCI_init();
@@ -68,12 +74,21 @@ void PinMux_init()
 	// PinMux for modules assigned to CPU1
 	//
 
-	// GPIO23_VSW -> LED1 Pinmux
-	GPIO_setPinConfig(GPIO_23_GPIO23);
-	// GPIO34 -> LED2 Pinmux
+	// DC-DC pinmux
+	GPIO_setAnalogMode(22, GPIO_ANALOG_ENABLED);
+	GPIO_setAnalogMode(23, GPIO_ANALOG_ENABLED);
+	// GPIO33 -> LED1 Pinmux
+	GPIO_setPinConfig(GPIO_33_GPIO33);
+	// GPIO25 -> LED2 Pinmux
+	GPIO_setPinConfig(GPIO_25_GPIO25);
+	// GPIO59 -> Key1 Pinmux
+	GPIO_setPinConfig(GPIO_59_GPIO59);
+	// GPIO34 -> Key2 Pinmux
 	GPIO_setPinConfig(GPIO_34_GPIO34);
-	// GPIO58 -> Key1 Pinmux
+	// GPIO58 -> Key3 Pinmux
 	GPIO_setPinConfig(GPIO_58_GPIO58);
+	// GPIO40 -> Key4 Pinmux
+	GPIO_setPinConfig(GPIO_40_GPIO40);
 	//
 	// I2CA -> myI2C0 Pinmux
 	//
@@ -105,19 +120,37 @@ void PinMux_init()
 //
 //*****************************************************************************
 void CPUTIMER_init(){
-	Timer0_init();
+	Key_Timer_init();
 }
 
-void Timer0_init(){
-	CPUTimer_setEmulationMode(Timer0_BASE, CPUTIMER_EMULATIONMODE_RUNFREE);
-	CPUTimer_setPreScaler(Timer0_BASE, 1U);
-	CPUTimer_setPeriod(Timer0_BASE, 100000U);
-	CPUTimer_enableInterrupt(Timer0_BASE);
-	CPUTimer_stopTimer(Timer0_BASE);
+void Key_Timer_init(){
+	CPUTimer_setEmulationMode(Key_Timer_BASE, CPUTIMER_EMULATIONMODE_RUNFREE);
+	CPUTimer_setPreScaler(Key_Timer_BASE, 100U);
+	CPUTimer_setPeriod(Key_Timer_BASE, 1000U);
+	CPUTimer_enableInterrupt(Key_Timer_BASE);
+	CPUTimer_stopTimer(Key_Timer_BASE);
 
-	CPUTimer_reloadTimerCounter(Timer0_BASE);
+	CPUTimer_reloadTimerCounter(Key_Timer_BASE);
 }
 
+//*****************************************************************************
+//
+// DCDC Configurations
+//
+//*****************************************************************************
+void DC_DC_init(){
+    //
+    // myDCDC0 initialization
+    //
+    bool enable_status = ASysCtl_enableDCDC();
+    if (!enable_status)
+    {
+        //
+        // Error enabling the DC-DC module
+        //
+        ESTOP0;
+    }
+}
 //*****************************************************************************
 //
 // GPIO Configurations
@@ -127,6 +160,9 @@ void GPIO_init(){
 	LED1_init();
 	LED2_init();
 	Key1_init();
+	Key2_init();
+	Key3_init();
+	Key4_init();
 }
 
 void LED1_init(){
@@ -147,6 +183,24 @@ void Key1_init(){
 	GPIO_setQualificationMode(Key1, GPIO_QUAL_SYNC);
 	GPIO_setDirectionMode(Key1, GPIO_DIR_MODE_IN);
 	GPIO_setControllerCore(Key1, GPIO_CORE_CPU1);
+}
+void Key2_init(){
+	GPIO_setPadConfig(Key2, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(Key2, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(Key2, GPIO_DIR_MODE_IN);
+	GPIO_setControllerCore(Key2, GPIO_CORE_CPU1);
+}
+void Key3_init(){
+	GPIO_setPadConfig(Key3, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(Key3, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(Key3, GPIO_DIR_MODE_IN);
+	GPIO_setControllerCore(Key3, GPIO_CORE_CPU1);
+}
+void Key4_init(){
+	GPIO_setPadConfig(Key4, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(Key4, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(Key4, GPIO_DIR_MODE_IN);
+	GPIO_setControllerCore(Key4, GPIO_CORE_CPU1);
 }
 
 //*****************************************************************************
@@ -181,10 +235,10 @@ void myI2C0_init(){
 //*****************************************************************************
 void INTERRUPT_init(){
 	
-	// Interrupt Settings for INT_Timer0
+	// Interrupt Settings for INT_Key_Timer
 	// ISR need to be defined for the registered interrupts
-	Interrupt_register(INT_Timer0, &INT_Timer0_ISR);
-	Interrupt_enable(INT_Timer0);
+	Interrupt_register(INT_Key_Timer, &INT_Key_Timer_ISR);
+	Interrupt_enable(INT_Key_Timer);
 	
 	// Interrupt Settings for INT_SCI0_RX
 	// ISR need to be defined for the registered interrupts

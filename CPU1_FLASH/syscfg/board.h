@@ -58,17 +58,29 @@ extern "C"
 //
 //*****************************************************************************
 //
-// GPIO23 - GPIO Settings
+// GPIO33 - GPIO Settings
 //
-#define LED1_GPIO_PIN_CONFIG GPIO_23_GPIO23
+#define LED1_GPIO_PIN_CONFIG GPIO_33_GPIO33
+//
+// GPIO25 - GPIO Settings
+//
+#define LED2_GPIO_PIN_CONFIG GPIO_25_GPIO25
+//
+// GPIO59 - GPIO Settings
+//
+#define Key1_GPIO_PIN_CONFIG GPIO_59_GPIO59
 //
 // GPIO34 - GPIO Settings
 //
-#define LED2_GPIO_PIN_CONFIG GPIO_34_GPIO34
+#define Key2_GPIO_PIN_CONFIG GPIO_34_GPIO34
 //
 // GPIO58 - GPIO Settings
 //
-#define Key1_GPIO_PIN_CONFIG GPIO_58_GPIO58
+#define Key3_GPIO_PIN_CONFIG GPIO_58_GPIO58
+//
+// GPIO40 - GPIO Settings
+//
+#define Key4_GPIO_PIN_CONFIG GPIO_40_GPIO40
 
 //
 // I2CA -> myI2C0 Pinmux
@@ -107,20 +119,32 @@ extern "C"
 // CPUTIMER Configurations
 //
 //*****************************************************************************
-#define Timer0_BASE CPUTIMER0_BASE
-void Timer0_init();
+#define Key_Timer_BASE CPUTIMER0_BASE
+void Key_Timer_init();
+
+//*****************************************************************************
+//
+// DCDC Configurations
+//
+//*****************************************************************************
 
 //*****************************************************************************
 //
 // GPIO Configurations
 //
 //*****************************************************************************
-#define LED1 23
+#define LED1 33
 void LED1_init();
-#define LED2 34
+#define LED2 25
 void LED2_init();
-#define Key1 58
+#define Key1 59
 void Key1_init();
+#define Key2 34
+void Key2_init();
+#define Key3 58
+void Key3_init();
+#define Key4 40
+void Key4_init();
 
 //*****************************************************************************
 //
@@ -140,11 +164,11 @@ void myI2C0_init();
 //
 //*****************************************************************************
 
-// Interrupt Settings for INT_Timer0
+// Interrupt Settings for INT_Key_Timer
 // ISR need to be defined for the registered interrupts
-#define INT_Timer0 INT_TIMER0
-#define INT_Timer0_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP1
-extern __interrupt void INT_Timer0_ISR(void);
+#define INT_Key_Timer INT_TIMER0
+#define INT_Key_Timer_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP1
+extern __interrupt void INT_Key_Timer_ISR(void);
 
 // Interrupt Settings for INT_SCI0_RX
 // ISR need to be defined for the registered interrupts
@@ -171,6 +195,7 @@ void SCI0_init();
 //*****************************************************************************
 void	Board_init();
 void	CPUTIMER_init();
+void	DC_DC_init();
 void	GPIO_init();
 void	I2C_init();
 void	INTERRUPT_init();

@@ -38,7 +38,7 @@
   #define Algo_Cos_f32(x)   arm_cos_f32(x)
 
 #else
-
+//TI使用__sin(x)比sinf(x)更加快
   /* ---------- TI C2000 / PC 仿真：标准 C 数学库 ---------- */
   #include <math.h>
   #define Algo_Sin_f32(x)   __sin(x)

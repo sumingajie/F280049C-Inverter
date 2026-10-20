@@ -15,10 +15,15 @@
  */
 const cputimer  = scripting.addModule("/driverlib/cputimer.js", {}, false);
 const cputimer1 = cputimer.addInstance();
+const dcdc      = scripting.addModule("/driverlib/dcdc.js", {}, false);
+const dcdc1     = dcdc.addInstance();
 const gpio      = scripting.addModule("/driverlib/gpio.js", {}, false);
 const gpio1     = gpio.addInstance();
 const gpio2     = gpio.addInstance();
 const gpio3     = gpio.addInstance();
+const gpio4     = gpio.addInstance();
+const gpio5     = gpio.addInstance();
+const gpio6     = gpio.addInstance();
 const i2c       = scripting.addModule("/driverlib/i2c.js", {}, false);
 const i2c1      = i2c.addInstance();
 const sci       = scripting.addModule("/driverlib/sci.js", {}, false);
@@ -27,29 +32,44 @@ const sci1      = sci.addInstance();
 /**
  * Write custom configuration values to the imported modules.
  */
-cputimer1.$name                    = "Timer0";
 cputimer1.enableInterrupt          = true;
 cputimer1.emulationMode            = "CPUTIMER_EMULATIONMODE_RUNFREE";
-cputimer1.timerPrescaler           = 1;
-cputimer1.timerPeriod              = 100000;
 cputimer1.registerInterrupts       = true;
+cputimer1.timerPrescaler           = 100;
+cputimer1.timerPeriod              = 1000;
+cputimer1.$name                    = "Key_Timer";
 cputimer1.timerInt.enableInterrupt = true;
+
+dcdc1.$name      = "myDCDC0";
+dcdc1.enableDCDC = true;
 
 const default_warning = scripting.addModule("/driverlib/default_warning.js", {}, false);
 scripting.suppress("Add the \'Device Support\' module in order to use Clock Tree tool and generate device support files\\. This suggestion can be ignored if not using the Clock Tree tool\\.", default_warning);
 
 gpio1.$name           = "LED1";
 gpio1.direction       = "GPIO_DIR_MODE_OUT";
-gpio1.gpioPin.$assign = "GPIO23_VSW";
+gpio1.gpioPin.$assign = "GPIO33";
 
 gpio2.$name             = "LED2";
 gpio2.direction         = "GPIO_DIR_MODE_OUT";
 gpio2.writeInitialValue = true;
-gpio2.gpioPin.$assign   = "GPIO34";
+gpio2.gpioPin.$assign   = "GPIO25";
 
 gpio3.$name           = "Key1";
 gpio3.padConfig       = "PULLUP";
-gpio3.gpioPin.$assign = "GPIO58";
+gpio3.gpioPin.$assign = "GPIO59";
+
+gpio4.$name           = "Key2";
+gpio4.padConfig       = "PULLUP";
+gpio4.gpioPin.$assign = "GPIO34";
+
+gpio5.$name           = "Key3";
+gpio5.padConfig       = "PULLUP";
+gpio5.gpioPin.$assign = "GPIO58";
+
+gpio6.$name           = "Key4";
+gpio6.padConfig       = "PULLUP";
+gpio6.gpioPin.$assign = "GPIO40";
 
 i2c1.$name                  = "myI2C0";
 i2c1.i2c.$assign            = "I2CA";
@@ -70,4 +90,7 @@ sci1.sciRXInt.enableInterrupt   = true;
  * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
  * re-solve from scratch.
  */
-sci1.sci.$suggestSolution = "SCIA";
+dcdc1.dcdc.$suggestSolution          = "DC-DC";
+dcdc1.dcdc.vfbswPin.$suggestSolution = "GPIO22_VFBSW";
+dcdc1.dcdc.vswPin.$suggestSolution   = "GPIO23_VSW";
+sci1.sci.$suggestSolution            = "SCIA";

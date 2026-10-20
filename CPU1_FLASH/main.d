@@ -102,6 +102,11 @@ main.obj: syscfg/board.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MySCI.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Key.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdio.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdarg.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlibf.h
 
 ../main.c:
 
@@ -306,4 +311,14 @@ D:/project/Power/TI/F280049C/Bsp/Inc/MySCI.h:
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h:
 
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/Key.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdio.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdarg.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlibf.h:
 
