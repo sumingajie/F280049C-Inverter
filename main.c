@@ -16,6 +16,7 @@ __interrupt void INT_Timer0_ISR(void)
 
 //如果在中断修改类似于这种全局变量一定要加volatile，且变量最好要初始化
 volatile uint32_t Key_Num=1;
+float a=1.5f,b=2.0f,c=3.0f;
 void main(void)
 {
    /*固定初始化 */
@@ -48,7 +49,9 @@ void main(void)
       //       GPIO_writePin(LED2,0);
       //   }
 
+
       GPIO_togglePin(LED1);
+
       GPIO_togglePin(LED2);
       DEVICE_DELAY_US(200e3);
     }

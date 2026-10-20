@@ -41,8 +41,8 @@
 
   /* ---------- TI C2000 / PC 仿真：标准 C 数学库 ---------- */
   #include <math.h>
-  #define Algo_Sin_f32(x)   sinf(x)
-  #define Algo_Cos_f32(x)   cosf(x)
+  #define Algo_Sin_f32(x)   __sin(x)
+  #define Algo_Cos_f32(x)   __cos(x)
 
 #endif
 
