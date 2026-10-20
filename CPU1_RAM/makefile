@@ -17,6 +17,7 @@ ORDERED_OBJS += \
 "./Algo/Src/Pid.obj" \
 "./Algo/Src/Qpr.obj" \
 "./Algo/Src/Sin.obj" \
+"./Bsp/Src/MySCI.obj" \
 "./device/device.obj" \
 "./device/f28004x_codestartbranch.obj" \
 "../28004x_generic_ram_lnk.cmd" \
@@ -34,9 +35,11 @@ RMDIR := RMDIR /S/Q
 -include sources.mk
 -include subdir_vars.mk
 -include Algo/Src/subdir_vars.mk
+-include Bsp/Src/subdir_vars.mk
 -include device/subdir_vars.mk
 -include subdir_rules.mk
 -include Algo/Src/subdir_rules.mk
+-include Bsp/Src/subdir_rules.mk
 -include device/subdir_rules.mk
 -include objects.mk
 
@@ -149,8 +152,8 @@ F280049C.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(GEN_MISC_FILES__QUOTED)$(GEN_FILES__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "syscfg\board.obj" "syscfg\c2000ware_libraries.obj" "main.obj" "Algo\Src\Filter.obj" "Algo\Src\Pid.obj" "Algo\Src\Qpr.obj" "Algo\Src\Sin.obj" "device\device.obj" "device\f28004x_codestartbranch.obj" 
-	-$(RM) "syscfg\board.d" "syscfg\c2000ware_libraries.d" "main.d" "Algo\Src\Filter.d" "Algo\Src\Pid.d" "Algo\Src\Qpr.d" "Algo\Src\Sin.d" "device\device.d" 
+	-$(RM) "syscfg\board.obj" "syscfg\c2000ware_libraries.obj" "main.obj" "Algo\Src\Filter.obj" "Algo\Src\Pid.obj" "Algo\Src\Qpr.obj" "Algo\Src\Sin.obj" "Bsp\Src\MySCI.obj" "device\device.obj" "device\f28004x_codestartbranch.obj" 
+	-$(RM) "syscfg\board.d" "syscfg\c2000ware_libraries.d" "main.d" "Algo\Src\Filter.d" "Algo\Src\Pid.d" "Algo\Src\Qpr.d" "Algo\Src\Sin.d" "Bsp\Src\MySCI.d" "device\device.d" 
 	-$(RM) "device\f28004x_codestartbranch.d" 
 	-$(RMDIR) $(GEN_MISC_DIRS__QUOTED)
 	-@echo 'Finished clean'

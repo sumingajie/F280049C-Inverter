@@ -65,6 +65,10 @@ extern "C"
 // GPIO34 - GPIO Settings
 //
 #define LED2_GPIO_PIN_CONFIG GPIO_34_GPIO34
+//
+// GPIO58 - GPIO Settings
+//
+#define Key1_GPIO_PIN_CONFIG GPIO_58_GPIO58
 
 //
 // I2CA -> myI2C0 Pinmux
@@ -82,6 +86,30 @@ extern "C"
 #define myI2C0_I2CSCL_GPIO 27
 #define myI2C0_I2CSCL_PIN_CONFIG GPIO_27_I2CA_SCL
 
+//
+// SCIA -> SCI0 Pinmux
+//
+//
+// SCIA_RX - GPIO Settings
+//
+#define GPIO_PIN_SCIA_RX 28
+#define SCI0_SCIRX_GPIO 28
+#define SCI0_SCIRX_PIN_CONFIG GPIO_28_SCIA_RX
+//
+// SCIA_TX - GPIO Settings
+//
+#define GPIO_PIN_SCIA_TX 29
+#define SCI0_SCITX_GPIO 29
+#define SCI0_SCITX_PIN_CONFIG GPIO_29_SCIA_TX
+
+//*****************************************************************************
+//
+// CPUTIMER Configurations
+//
+//*****************************************************************************
+#define Timer0_BASE CPUTIMER0_BASE
+void Timer0_init();
+
 //*****************************************************************************
 //
 // GPIO Configurations
@@ -91,6 +119,8 @@ extern "C"
 void LED1_init();
 #define LED2 34
 void LED2_init();
+#define Key1 58
+void Key1_init();
 
 //*****************************************************************************
 //
@@ -106,12 +136,45 @@ void myI2C0_init();
 
 //*****************************************************************************
 //
+// INTERRUPT Configurations
+//
+//*****************************************************************************
+
+// Interrupt Settings for INT_Timer0
+// ISR need to be defined for the registered interrupts
+#define INT_Timer0 INT_TIMER0
+#define INT_Timer0_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP1
+extern __interrupt void INT_Timer0_ISR(void);
+
+// Interrupt Settings for INT_SCI0_RX
+// ISR need to be defined for the registered interrupts
+#define INT_SCI0_RX INT_SCIA_RX
+#define INT_SCI0_RX_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP9
+extern __interrupt void INT_SCI0_RX_ISR(void);
+
+//*****************************************************************************
+//
+// SCI Configurations
+//
+//*****************************************************************************
+#define SCI0_BASE SCIA_BASE
+#define SCI0_BAUDRATE 115200
+#define SCI0_CONFIG_WLEN SCI_CONFIG_WLEN_8
+#define SCI0_CONFIG_STOP SCI_CONFIG_STOP_ONE
+#define SCI0_CONFIG_PAR SCI_CONFIG_PAR_NONE
+void SCI0_init();
+
+//*****************************************************************************
+//
 // Board Configurations
 //
 //*****************************************************************************
 void	Board_init();
+void	CPUTIMER_init();
 void	GPIO_init();
 void	I2C_init();
+void	INTERRUPT_init();
+void	SCI_init();
 void	PinMux_init();
 
 //*****************************************************************************

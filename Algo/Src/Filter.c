@@ -83,7 +83,7 @@ void Notch_Init(Notch_t *n, float f0, float fs, float bw)
 {
     float omega     = 2.0f * ALGO_PI * f0 / fs;
     float r         = 1.0f - ALGO_PI * bw / fs;
-    float cos_omega = cosf(omega);
+    float cos_omega = Algo_Cos_f32(omega);
 
     n->b0 = 1.0f;
     n->b1 = -2.0f * cos_omega;

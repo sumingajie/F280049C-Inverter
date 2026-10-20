@@ -98,6 +98,9 @@ main.obj: D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/version.h
 main.obj: D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/driver_inclusive_terminology_mapping.h
 main.obj: D:/project/Power/TI/F280049C/device/device.h
 main.obj: syscfg/board.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MySCI.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h
 
 ../main.c:
 
@@ -294,4 +297,10 @@ D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/driver_inclusive_term
 D:/project/Power/TI/F280049C/device/device.h:
 
 syscfg/board.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/MySCI.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h:
 

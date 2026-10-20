@@ -48,8 +48,11 @@ void Board_init()
 	EALLOW;
 
 	PinMux_init();
+	CPUTIMER_init();
 	GPIO_init();
 	I2C_init();
+	SCI_init();
+	INTERRUPT_init();
 
 	EDIS;
 }
@@ -69,6 +72,8 @@ void PinMux_init()
 	GPIO_setPinConfig(GPIO_23_GPIO23);
 	// GPIO34 -> LED2 Pinmux
 	GPIO_setPinConfig(GPIO_34_GPIO34);
+	// GPIO58 -> Key1 Pinmux
+	GPIO_setPinConfig(GPIO_58_GPIO58);
 	//
 	// I2CA -> myI2C0 Pinmux
 	//
@@ -80,7 +85,37 @@ void PinMux_init()
 	GPIO_setPadConfig(myI2C0_I2CSCL_GPIO, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
 	GPIO_setQualificationMode(myI2C0_I2CSCL_GPIO, GPIO_QUAL_ASYNC);
 
+	//
+	// SCIA -> SCI0 Pinmux
+	//
+	GPIO_setPinConfig(SCI0_SCIRX_PIN_CONFIG);
+	GPIO_setPadConfig(SCI0_SCIRX_GPIO, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(SCI0_SCIRX_GPIO, GPIO_QUAL_ASYNC);
 
+	GPIO_setPinConfig(SCI0_SCITX_PIN_CONFIG);
+	GPIO_setPadConfig(SCI0_SCITX_GPIO, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(SCI0_SCITX_GPIO, GPIO_QUAL_ASYNC);
+
+
+}
+
+//*****************************************************************************
+//
+// CPUTIMER Configurations
+//
+//*****************************************************************************
+void CPUTIMER_init(){
+	Timer0_init();
+}
+
+void Timer0_init(){
+	CPUTimer_setEmulationMode(Timer0_BASE, CPUTIMER_EMULATIONMODE_RUNFREE);
+	CPUTimer_setPreScaler(Timer0_BASE, 1U);
+	CPUTimer_setPeriod(Timer0_BASE, 100000U);
+	CPUTimer_enableInterrupt(Timer0_BASE);
+	CPUTimer_stopTimer(Timer0_BASE);
+
+	CPUTimer_reloadTimerCounter(Timer0_BASE);
 }
 
 //*****************************************************************************
@@ -91,6 +126,7 @@ void PinMux_init()
 void GPIO_init(){
 	LED1_init();
 	LED2_init();
+	Key1_init();
 }
 
 void LED1_init(){
@@ -105,6 +141,12 @@ void LED2_init(){
 	GPIO_setQualificationMode(LED2, GPIO_QUAL_SYNC);
 	GPIO_setDirectionMode(LED2, GPIO_DIR_MODE_OUT);
 	GPIO_setControllerCore(LED2, GPIO_CORE_CPU1);
+}
+void Key1_init(){
+	GPIO_setPadConfig(Key1, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(Key1, GPIO_QUAL_SYNC);
+	GPIO_setDirectionMode(Key1, GPIO_DIR_MODE_IN);
+	GPIO_setControllerCore(Key1, GPIO_CORE_CPU1);
 }
 
 //*****************************************************************************
@@ -130,5 +172,42 @@ void myI2C0_init(){
 	I2C_setFIFOInterruptLevel(myI2C0_BASE, I2C_FIFO_TXEMPTY, I2C_FIFO_RXEMPTY);
 	I2C_setEmulationMode(myI2C0_BASE, I2C_EMULATION_STOP_SCL_LOW);
 	I2C_enableModule(myI2C0_BASE);
+}
+
+//*****************************************************************************
+//
+// INTERRUPT Configurations
+//
+//*****************************************************************************
+void INTERRUPT_init(){
+	
+	// Interrupt Settings for INT_Timer0
+	// ISR need to be defined for the registered interrupts
+	Interrupt_register(INT_Timer0, &INT_Timer0_ISR);
+	Interrupt_enable(INT_Timer0);
+	
+	// Interrupt Settings for INT_SCI0_RX
+	// ISR need to be defined for the registered interrupts
+	Interrupt_register(INT_SCI0_RX, &INT_SCI0_RX_ISR);
+	Interrupt_enable(INT_SCI0_RX);
+}
+//*****************************************************************************
+//
+// SCI Configurations
+//
+//*****************************************************************************
+void SCI_init(){
+	SCI0_init();
+}
+
+void SCI0_init(){
+	SCI_clearInterruptStatus(SCI0_BASE, SCI_INT_RXFF | SCI_INT_TXFF | SCI_INT_FE | SCI_INT_OE | SCI_INT_PE | SCI_INT_RXERR | SCI_INT_RXRDY_BRKDT | SCI_INT_TXRDY);
+	SCI_clearOverflowStatus(SCI0_BASE);
+	SCI_disableFIFO(SCI0_BASE);
+	SCI_resetChannels(SCI0_BASE);
+	SCI_setConfig(SCI0_BASE, DEVICE_LSPCLK_FREQ, SCI0_BAUDRATE, (SCI_CONFIG_WLEN_8|SCI_CONFIG_STOP_ONE|SCI_CONFIG_PAR_NONE));
+	SCI_disableLoopback(SCI0_BASE);
+	SCI_performSoftwareReset(SCI0_BASE);
+	SCI_enableModule(SCI0_BASE);
 }
 

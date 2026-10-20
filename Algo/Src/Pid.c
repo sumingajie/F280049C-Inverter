@@ -18,7 +18,7 @@ void PI_Init(PI_t *PI_s,float kp, float ki, float Target ,float Ts,float Out_Min
 	PI_s->Ts = Ts;
     PI_s->I_Out =0;
     PI_s->Out=0;
-	PI_s->Target  = fabs(Target);
+	PI_s->Target  = fabsf(Target);
 	PI_s->Out_Min = Out_Min;
 	PI_s->Out_Max = Out_Max;
 }

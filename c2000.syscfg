@@ -13,15 +13,28 @@
 /**
  * Import the modules used in this configuration.
  */
-const gpio  = scripting.addModule("/driverlib/gpio.js", {}, false);
-const gpio1 = gpio.addInstance();
-const gpio2 = gpio.addInstance();
-const i2c   = scripting.addModule("/driverlib/i2c.js", {}, false);
-const i2c1  = i2c.addInstance();
+const cputimer  = scripting.addModule("/driverlib/cputimer.js", {}, false);
+const cputimer1 = cputimer.addInstance();
+const gpio      = scripting.addModule("/driverlib/gpio.js", {}, false);
+const gpio1     = gpio.addInstance();
+const gpio2     = gpio.addInstance();
+const gpio3     = gpio.addInstance();
+const i2c       = scripting.addModule("/driverlib/i2c.js", {}, false);
+const i2c1      = i2c.addInstance();
+const sci       = scripting.addModule("/driverlib/sci.js", {}, false);
+const sci1      = sci.addInstance();
 
 /**
  * Write custom configuration values to the imported modules.
  */
+cputimer1.$name                    = "Timer0";
+cputimer1.enableInterrupt          = true;
+cputimer1.emulationMode            = "CPUTIMER_EMULATIONMODE_RUNFREE";
+cputimer1.timerPrescaler           = 1;
+cputimer1.timerPeriod              = 100000;
+cputimer1.registerInterrupts       = true;
+cputimer1.timerInt.enableInterrupt = true;
+
 const default_warning = scripting.addModule("/driverlib/default_warning.js", {}, false);
 scripting.suppress("Add the \'Device Support\' module in order to use Clock Tree tool and generate device support files\\. This suggestion can be ignored if not using the Clock Tree tool\\.", default_warning);
 
@@ -34,7 +47,27 @@ gpio2.direction         = "GPIO_DIR_MODE_OUT";
 gpio2.writeInitialValue = true;
 gpio2.gpioPin.$assign   = "GPIO34";
 
+gpio3.$name           = "Key1";
+gpio3.padConfig       = "PULLUP";
+gpio3.gpioPin.$assign = "GPIO58";
+
 i2c1.$name                  = "myI2C0";
 i2c1.i2c.$assign            = "I2CA";
 i2c1.i2c.i2c_sdaPin.$assign = "GPIO26";
 i2c1.i2c.i2c_sclPin.$assign = "GPIO27";
+
+sci1.$name                      = "SCI0";
+sci1.useFifo                    = false;
+sci1.selectRegisteredInterrupts = ["registerRxInt"];
+sci1.sci.sci_rxPin.$assign      = "GPIO28";
+sci1.sci.sci_txPin.$assign      = "GPIO29";
+sci1.rxQual.$name               = "myGPIOQUAL0";
+sci1.txQual.$name               = "myGPIOQUAL1";
+sci1.sciRXInt.enableInterrupt   = true;
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+sci1.sci.$suggestSolution = "SCIA";

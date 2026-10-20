@@ -22,7 +22,7 @@ static void QPR_CalcCoeffs(QPR_t* qpr)
     float denominator = 4 / ts / ts + 4 * wc / ts + wo * wo;
     
     // 分母保护：避免除零
-    if (fabs(denominator) < 1e-9) {
+    if (fabsf(denominator) < 1e-9) {
         denominator = 1e-9;
     }
     
@@ -51,11 +51,11 @@ static void QPR_CalcCoeffs(QPR_t* qpr)
 void QPR_Init(QPR_t* qpr, float kp, float kr, float wo, float wc, float ts) 
 {
     // 参数范围校验：与PR一致，取绝对值避免负增益
-    qpr->kp = fabs(kp);    
-    qpr->kr = fabs(kr);    // QPR的kr建议比PR小（如5~15，避免谐振过强）
-    qpr->wo = fabs(wo);    
-    qpr->wc = fabs(wc);    // QPR的wc建议比PR大（如15~30，拓宽频率容忍度）
-    qpr->ts = fabs(ts);    
+    qpr->kp = fabsf(kp);    
+    qpr->kr = fabsf(kr);    // QPR的kr建议比PR小（如5~15，避免谐振过强）
+    qpr->wo = fabsf(wo);    
+    qpr->wc = fabsf(wc);    // QPR的wc建议比PR大（如15~30，拓宽频率容忍度）
+    qpr->ts = fabsf(ts);    
 
     // 计算QPR离散化系数（替换原PR_CalcCoeffs）
     QPR_CalcCoeffs(qpr);
