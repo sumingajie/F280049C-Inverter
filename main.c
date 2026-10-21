@@ -44,3 +44,10 @@ void test_fun()
 
 }
 */
+//PWM中断模板
+__interrupt void INT_PWM1_ISR(void)
+{
+    GPIO_togglePin(LED1);
+    EPWM_clearEventTriggerInterruptFlag(PWM1_BASE);
+    Interrupt_clearACKGroup(INT_PWM1_INTERRUPT_ACK_GROUP);
+}

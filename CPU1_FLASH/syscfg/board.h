@@ -273,7 +273,7 @@ void Key_Timer_init();
 #define PWM1_DBFED 0
 #define PWM1_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
 #define PWM1_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM1_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM1_INTERRUPT_SOURCE EPWM_INT_TBCTR_ZERO
 #define PWM2_BASE EPWM2_BASE
 #define PWM2_TBPRD 0
 #define PWM2_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
@@ -407,6 +407,12 @@ void myI2C0_init();
 #define INT_Key_Timer INT_TIMER0
 #define INT_Key_Timer_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP1
 extern __interrupt void INT_Key_Timer_ISR(void);
+
+// Interrupt Settings for INT_PWM1
+// ISR need to be defined for the registered interrupts
+#define INT_PWM1 INT_EPWM1
+#define INT_PWM1_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP3
+extern __interrupt void INT_PWM1_ISR(void);
 
 // Interrupt Settings for INT_SCI0_RX
 // ISR need to be defined for the registered interrupts

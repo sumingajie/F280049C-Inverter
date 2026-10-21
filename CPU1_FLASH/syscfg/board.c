@@ -277,6 +277,9 @@ void EPWM_init(){
     EPWM_disableFallingEdgeDelayCountShadowLoadMode(PWM1_BASE);	
     EPWM_setDeadBandControlShadowLoadMode(PWM1_BASE, EPWM_DB_LOAD_ON_CNTR_ZERO);	
     EPWM_disableDeadBandControlShadowLoadMode(PWM1_BASE);	
+    EPWM_enableInterrupt(PWM1_BASE);	
+    EPWM_setInterruptSource(PWM1_BASE, EPWM_INT_TBCTR_ZERO);	
+    EPWM_setInterruptEventCount(PWM1_BASE, 1);	
     EPWM_setClockPrescaler(PWM2_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_2);	
     EPWM_setTimeBasePeriod(PWM2_BASE, 0);	
     EPWM_setTimeBaseCounter(PWM2_BASE, 0);	
@@ -577,6 +580,11 @@ void INTERRUPT_init(){
 	// ISR need to be defined for the registered interrupts
 	Interrupt_register(INT_Key_Timer, &INT_Key_Timer_ISR);
 	Interrupt_enable(INT_Key_Timer);
+	
+	// Interrupt Settings for INT_PWM1
+	// ISR need to be defined for the registered interrupts
+	Interrupt_register(INT_PWM1, &INT_PWM1_ISR);
+	Interrupt_enable(INT_PWM1);
 	
 	// Interrupt Settings for INT_SCI0_RX
 	// ISR need to be defined for the registered interrupts
