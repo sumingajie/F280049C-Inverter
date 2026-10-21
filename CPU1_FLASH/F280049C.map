@@ -1,7 +1,7 @@
 ******************************************************************************
              TMS320C2000 Linker PC v22.6.2                     
 ******************************************************************************
->> Linked Wed Oct 21 10:35:45 2026
+>> Linked Wed Oct 21 10:56:31 2026
 
 OUTPUT FILE NAME:   <F280049C.out>
 ENTRY POINT SYMBOL: "code_start"  address: 00080000
@@ -22,7 +22,7 @@ PAGE 0:
   FLASH_BANK0_SEC0      00080002   00000ffe  00000000  00000ffe  RWIX
   FLASH_BANK0_SEC1      00081000   00001000  00000147  00000eb9  RWIX
   FLASH_BANK0_SEC2      00082000   00001000  00001000  00000000  RWIX
-  FLASH_BANK0_SEC3      00083000   00001000  00000dce  00000232  RWIX
+  FLASH_BANK0_SEC3      00083000   00001000  00000e27  000001d9  RWIX
   FLASH_BANK0_SEC4      00084000   00001000  00000638  000009c8  RWIX
   FLASH_BANK0_SEC5      00085000   00001000  00000000  00001000  RWIX
   FLASH_BANK0_SEC6      00086000   00001000  00000000  00001000  RWIX
@@ -134,188 +134,190 @@ codestart
                   00081125    00000004                        : sysctl.obj (.TI.ramfunc)
 
 .text.1    0    00082000    00001000     
-                  00082000    000005dc     board.obj (.text:EPWM_init)
-                  000825dc    000001c1     Key.obj (.text:Key_State_Machine)
-                  0008279d    0000013b     board.obj (.text:PinMux_init)
-                  000828d8    000000e0     device.obj (.text:Device_enableAllPeripherals)
-                  000829b8    000000c8     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_setClock)
-                  00082a80    000000bd                        : sysctl.obj (.text:SysCtl_isPLLValid)
-                  00082b3d    00000073                        : sysctl.obj (.text:DCC_setCounterSeeds)
-                  00082bb0    00000064                        : i2c.obj (.text:I2C_initController)
-                  00082c14    00000062     device.obj (.text:Device_init)
-                  00082c76    0000005e     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_getClock)
-                  00082cd4    00000052                        : gpio.obj (.text:GPIO_setPadConfig)
-                  00082d26    0000004d                        : sysctl.obj (.text:SysCtl_selectOscSource)
-                  00082d73    0000004b     board.obj (.text:EPWM_setInterruptSource)
-                  00082dbe    0000004a     board.obj (.text:myI2C0_init)
-                  00082e08    00000045     driverlib_eabi.lib : sci.obj (.text:SCI_clearInterruptStatus)
-                  00082e4d    00000040     board.obj (.text:EPWM_setActionQualifierAction)
-                  00082e8d    00000040     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_pollX1Counter)
-                  00082ecd    00000040                        : sysctl.obj (.text:SysCtl_selectXTAL)
-                  00082f0d    0000003e     board.obj (.text:EPWM_setCounterCompareShadowLoadMode)
-                  00082f4b    0000003e     driverlib_eabi.lib : sci.obj (.text:SCI_setConfig)
-                  00082f89    0000003d                        : interrupt.obj (.text:Interrupt_initModule)
-                  00082fc6    0000003a                        : gpio.obj (.text:GPIO_setAnalogMode)
+                  00082000    000005e2     board.obj (.text:EPWM_init)
+                  000825e2    000001c1     Key.obj (.text:Key_State_Machine)
+                  000827a3    0000013b     board.obj (.text:PinMux_init)
+                  000828de    000000e0     device.obj (.text:Device_enableAllPeripherals)
+                  000829be    000000c8     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_setClock)
+                  00082a86    000000bd                        : sysctl.obj (.text:SysCtl_isPLLValid)
+                  00082b43    00000073                        : sysctl.obj (.text:DCC_setCounterSeeds)
+                  00082bb6    00000064                        : i2c.obj (.text:I2C_initController)
+                  00082c1a    00000062     device.obj (.text:Device_init)
+                  00082c7c    0000005e     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_getClock)
+                  00082cda    0000005b     main.obj (.text:main)
+                  00082d35    00000052     driverlib_eabi.lib : gpio.obj (.text:GPIO_setPadConfig)
+                  00082d87    0000004d                        : sysctl.obj (.text:SysCtl_selectOscSource)
+                  00082dd4    0000004b     board.obj (.text:EPWM_setInterruptSource)
+                  00082e1f    0000004a     board.obj (.text:myI2C0_init)
+                  00082e69    00000045     driverlib_eabi.lib : sci.obj (.text:SCI_clearInterruptStatus)
+                  00082eae    00000040     board.obj (.text:EPWM_setActionQualifierAction)
+                  00082eee    00000040     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_pollX1Counter)
+                  00082f2e    00000040                        : sysctl.obj (.text:SysCtl_selectXTAL)
+                  00082f6e    0000003e     board.obj (.text:EPWM_setCounterCompareShadowLoadMode)
+                  00082fac    0000003e     driverlib_eabi.lib : sci.obj (.text:SCI_setConfig)
+                  00082fea    00000016                        : sysctl.obj (.text:DCC_disableDoneSignal)
 
-.text.2    0    00083000    00000dce     
-                  00083000    0000003c     MySCI.obj (.text:INT_SCI0_RX_ISR)
-                  0008303c    00000037     driverlib_eabi.lib : gpio.obj (.text:GPIO_setControllerCore)
-                  00083073    00000037                        : gpio.obj (.text:GPIO_setPinConfig)
-                  000830aa    00000037                        : gpio.obj (.text:GPIO_setQualificationMode)
-                  000830e1    00000037     Key.obj (.text:INT_Key_Timer_ISR)
-                  00083118    00000037     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_enable)
-                  0008314f    00000037     main.obj (.text:main)
-                  00083186    00000035     main.obj (.text:INT_PWM1_ISR)
-                  000831bb    00000031     driverlib_eabi.lib : gpio.obj (.text:GPIO_setDirectionMode)
-                  000831ec    0000002f     board.obj (.text:SCI0_init)
-                  0008321b    0000002e     Key.obj (.text:Key_Check)
-                  00083249    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  00083277    0000002b     board.obj (.text:EPWM_isBaseValid)
-                  000832a2    0000002b     main.obj (.text:EPWM_isBaseValid)
-                  000832cd    0000002b     rts2800_fpu32_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
-                  000832f8    00000029                            : exit.c.obj (.text)
-                  00083321    00000028     board.obj (.text:EPWM_setInterruptEventCount)
-                  00083349    00000027     board.obj (.text:GPIO_writePin)
-                  00083370    00000027     board.obj (.text:SysCtl_setSyncInputConfig)
-                  00083397    00000026     board.obj (.text:I2C_setFIFOInterruptLevel)
-                  000833bd    00000025     board.obj (.text:INTERRUPT_init)
-                  000833e2    00000025     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_selectXTALSingleEnded)
-                  00083407    00000024                        : sysctl.obj (.text:DCC_enableSingleShotMode)
-                  0008342b    00000023     Key.obj (.text:GPIO_readPin)
-                  0008344e    00000022     board.obj (.text:EPWM_setCounterCompareValue)
-                  00083470    00000022     main.obj (.text:EPWM_setCounterCompareValue)
-                  00083492    00000021     Key.obj (.text:Key_Init)
-                  000834b3    00000021     board.obj (.text:Key_Timer_init)
-                  000834d4    0000001f     board.obj (.text:EPWM_setFallingEdgeDelayCountShadowLoadMode)
-                  000834f3    0000001f     board.obj (.text:EPWM_setRisingEdgeDelayCountShadowLoadMode)
-                  00083512    0000001f     MySCI.obj (.text:GPIO_togglePin)
-                  00083531    0000001f     main.obj (.text:GPIO_togglePin)
-                  00083550    0000001f     Key.obj (.text:Key_Inits)
-                  0008356f    0000001e     driverlib_eabi.lib : sysctl.obj (.text:DCC_setCounter1ClkSource)
-                  0008358d    0000001e     board.obj (.text:EPWM_setPhaseShift)
-                  000835ab    0000001e     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_initVectorTable)
-                  000835c9    0000001e     board.obj (.text:SYNC_init)
-                  000835e7    0000001d     rts2800_fpu32_eabi.lib : memcpy.c.obj (.text)
-                  00083604    0000001c     driverlib_eabi.lib : sysctl.obj (.text:DCC_setCounter0ClkSource)
-                  00083620    0000001c     board.obj (.text:EPWM_setClockPrescaler)
-                  0008363c    0000001b     board.obj (.text:EPWM_setDeadBandControlShadowLoadMode)
-                  00083657    0000001b     board.obj (.text:I2C_setOwnAddress)
-                  00083672    0000001b     board.obj (.text:I2C_setTargetAddress)
-                  0008368d    0000001a     main.obj (.text:CPUTimer_startTimer)
-                  000836a7    0000001a     board.obj (.text:EPWM_disableActionQualifierShadowLoadMode)
-                  000836c1    0000001a     board.obj (.text:I2C_setAddressMode)
-                  000836db    0000001a     board.obj (.text:I2C_setBitCount)
-                  000836f5    0000001a     board.obj (.text:I2C_setConfig)
-                  0008370f    0000001a     board.obj (.text:I2C_setEmulationMode)
-                  00083729    0000001a     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_getLowSpeedClock)
-                  00083743    00000019     board.obj (.text:LED2_init)
-                  0008375c    00000018     board.obj (.text:EPWM_disableDeadBandControlShadowLoadMode)
-                  00083774    00000018     board.obj (.text:EPWM_disableFallingEdgeDelayCountShadowLoadMode)
-                  0008378c    00000018     board.obj (.text:EPWM_disableRisingEdgeDelayCountShadowLoadMode)
-                  000837a4    00000018     board.obj (.text:I2C_enableFIFO)
-                  000837bc    00000018     driverlib_eabi.lib : sci.obj (.text:SCI_disableModule)
-                  000837d4    00000018     board.obj (.text:SCI_performSoftwareReset)
-                  000837ec    00000018     driverlib_eabi.lib : sci.obj (.text:SCI_performSoftwareReset)
-                  00083804    00000018     board.obj (.text:SCI_resetChannels)
-                  0008381c    00000017     board.obj (.text:ASysCtl_enableDCDC)
-                  00083833    00000017     board.obj (.text:CPUTimer_isBaseValid)
-                  0008384a    00000017     driverlib_eabi.lib : cputimer.obj (.text:CPUTimer_isBaseValid)
-                  00083861    00000017     main.obj (.text:CPUTimer_isBaseValid)
-                  00083878    00000017     board.obj (.text:CPUTimer_setPreScaler)
-                  0008388f    00000017     device.obj (.text:SysCtl_enablePeripheral)
-                  000838a6    00000017     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_enablePeripheral)
-                  000838bd    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
-                  000838d4    00000016     driverlib_eabi.lib : sysctl.obj (.text:DCC_disableDoneSignal)
-                  000838ea    00000016                        : sysctl.obj (.text:DCC_enableDoneSignal)
-                  00083900    00000016                        : interrupt.obj (.text:Interrupt_defaultHandler)
-                  00083916    00000016     MySCI.obj (.text:SCI_ReadMulti)
-                  0008392c    00000015     board.obj (.text:CPUTimer_enableInterrupt)
-                  00083941    00000015     driverlib_eabi.lib : sysctl.obj (.text:DCC_clearDoneFlag)
-                  00083956    00000015                        : sysctl.obj (.text:DCC_clearErrorFlag)
-                  0008396b    00000015                        : sysctl.obj (.text:DCC_disableErrorSignal)
-                  00083980    00000015                        : sysctl.obj (.text:DCC_enableErrorSignal)
-                  00083995    00000014     board.obj (.text:CPUTimer_reloadTimerCounter)
-                  000839a9    00000014     board.obj (.text:CPUTimer_stopTimer)
-                  000839bd    00000014     driverlib_eabi.lib : sysctl.obj (.text:DCC_disableModule)
-                  000839d1    00000014                        : sysctl.obj (.text:DCC_enableModule)
-                  000839e5    00000014     board.obj (.text:EPWM_setTimeBaseCounterMode)
-                  000839f9    00000014     board.obj (.text:EPWM_setTimeBasePeriod)
-                  00083a0d    00000014     Key.obj (.text:GPIO_isPinValid)
-                  00083a21    00000014     MySCI.obj (.text:GPIO_isPinValid)
-                  00083a35    00000014     board.obj (.text:GPIO_isPinValid)
-                  00083a49    00000014     driverlib_eabi.lib : gpio.obj (.text:GPIO_isPinValid)
-                  00083a5d    00000014     main.obj (.text:GPIO_isPinValid)
-                  00083a71    00000014     board.obj (.text:Key1_init)
-                  00083a85    00000014     board.obj (.text:Key2_init)
-                  00083a99    00000014     board.obj (.text:Key3_init)
-                  00083aad    00000014     board.obj (.text:Key4_init)
-                  00083ac1    00000014     board.obj (.text:LED1_init)
-                  00083ad5    00000013     board.obj (.text:Board_init)
-                  00083ae8    00000013     driverlib_eabi.lib : cputimer.obj (.text:CPUTimer_setEmulationMode)
-                  00083afb    00000013     main.obj (.text:EPWM_clearEventTriggerInterruptFlag)
-                  00083b0e    00000013     board.obj (.text:EPWM_enableInterrupt)
-                  00083b21    00000013     board.obj (.text:I2C_disableLoopback)
-                  00083b34    00000013     board.obj (.text:I2C_disableModule)
-                  00083b47    00000013     board.obj (.text:I2C_enableModule)
-                  00083b5a    00000013     board.obj (.text:SCI_clearOverflowStatus)
-                  00083b6d    00000013     board.obj (.text:SCI_disableFIFO)
-                  00083b80    00000013     board.obj (.text:SCI_enableModule)
-                  00083b93    00000013     driverlib_eabi.lib : sci.obj (.text:SCI_enableModule)
-                  00083ba6    00000013     MySCI.obj (.text:SCI_isBaseValid)
-                  00083bb9    00000013     board.obj (.text:SCI_isBaseValid)
-                  00083bcc    00000013     driverlib_eabi.lib : sci.obj (.text:SCI_isBaseValid)
-                  00083bdf    00000012     board.obj (.text:EPWM_setTimeBaseCounter)
-                  00083bf1    00000012     board.obj (.text:I2C_setDataCount)
-                  00083c03    00000012     board.obj (.text:SysCtl_setSyncOutputConfig)
-                  00083c15    00000011     board.obj (.text:CPUTimer_setPeriod)
-                  00083c26    00000011     board.obj (.text:EPWM_disablePhaseShiftLoad)
-                  00083c37    00000011     board.obj (.text:SCI_disableLoopback)
-                  00083c48    00000011     MySCI.obj (.text:SCI_readCharNonBlocking)
-                  00083c59    00000010     driverlib_eabi.lib : sysctl.obj (.text:DCC_isBaseValid)
-                  00083c69    00000010                        : flash.obj (.text:Flash_isCtrlBaseValid)
-                  00083c79    00000010                        : flash.obj (.text:Flash_isECCBaseValid)
-                  00083c89    0000000f     device.obj (.text:ASysCtl_disableDCDC)
-                  00083c98    0000000f     board.obj (.text:I2C_isBaseValid)
-                  00083ca7    0000000f     driverlib_eabi.lib : i2c.obj (.text:I2C_isBaseValid)
-                  00083cb6    0000000f     board.obj (.text:Interrupt_register)
-                  00083cc5    0000000e     board.obj (.text:ASysCtl_getInductorFaultStatus)
-                  00083cd3    0000000e     board.obj (.text:ASysCtl_getSwitchSequenceStatus)
-                  00083ce1    0000000e     Key.obj (.text:Key_Read)
-                  00083cef    0000000d     board.obj (.text:GPIO_init)
-                  00083cfc    0000000d     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_disableGlobal)
-                  00083d09    0000000d                        : interrupt.obj (.text:Interrupt_enableGlobal)
-                  00083d16    0000000d     main.obj (.text:Interrupt_enableGlobal)
-                  00083d23    0000000d     device.obj (.text:SysCtl_setLowSpeedClock)
-                  00083d30    0000000d     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
-                  00083d3d    0000000c     board.obj (.text:SysCtl_enableExtADCSOCSource)
-                  00083d49    0000000c     rts2800_fpu32_eabi.lib : args_main.c.obj (.text)
-                  00083d55    0000000b     device.obj (.text:SysCtl_disableWatchdog)
-                  00083d60    0000000b     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
-                  00083d6b    0000000a     board.obj (.text:DC_DC_init)
-                  00083d75    0000000a     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_illegalOperationHandler)
-                  00083d7f    0000000a                        : interrupt.obj (.text:Interrupt_nmiHandler)
-                  00083d89    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
-                  00083d92    00000008                            : copy_decompress_none.c.obj (.text:decompress:none)
-                  00083d9a    00000008     f28004x_codestartbranch.obj (.text)
-                  00083da2    00000007     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_resetMCD)
-                  00083da9    00000007     device.obj (.text:__error__)
-                  00083db0    00000006     Key.obj (.text:Interrupt_clearACKGroup)
-                  00083db6    00000006     MySCI.obj (.text:Interrupt_clearACKGroup)
-                  00083dbc    00000006     main.obj (.text:Interrupt_clearACKGroup)
-                  00083dc2    00000003     board.obj (.text:CPUTIMER_init)
-                  00083dc5    00000003     board.obj (.text:I2C_init)
-                  00083dc8    00000003     board.obj (.text:SCI_init)
-                  00083dcb    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
-                  00083dcd    00000001                            : startup.c.obj (.text)
+.text.2    0    00083000    00000e27     
+                  00083000    0000003d     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_initModule)
+                  0008303d    0000003c     MySCI.obj (.text:INT_SCI0_RX_ISR)
+                  00083079    0000003a     driverlib_eabi.lib : gpio.obj (.text:GPIO_setAnalogMode)
+                  000830b3    00000037                        : gpio.obj (.text:GPIO_setControllerCore)
+                  000830ea    00000037                        : gpio.obj (.text:GPIO_setPinConfig)
+                  00083121    00000037                        : gpio.obj (.text:GPIO_setQualificationMode)
+                  00083158    00000037     Key.obj (.text:INT_Key_Timer_ISR)
+                  0008318f    00000037     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_enable)
+                  000831c6    00000035     main.obj (.text:INT_PWM1_ISR)
+                  000831fb    00000031     driverlib_eabi.lib : gpio.obj (.text:GPIO_setDirectionMode)
+                  0008322c    0000002f     board.obj (.text:SCI0_init)
+                  0008325b    0000002e     Key.obj (.text:Key_Check)
+                  00083289    0000002e     rts2800_fpu32_eabi.lib : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  000832b7    0000002b     board.obj (.text:EPWM_isBaseValid)
+                  000832e2    0000002b     main.obj (.text:EPWM_isBaseValid)
+                  0008330d    0000002b     rts2800_fpu32_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit)
+                  00083338    00000029                            : exit.c.obj (.text)
+                  00083361    00000028     board.obj (.text:EPWM_setInterruptEventCount)
+                  00083389    00000027     board.obj (.text:GPIO_writePin)
+                  000833b0    00000027     board.obj (.text:SysCtl_setSyncInputConfig)
+                  000833d7    00000026     board.obj (.text:I2C_setFIFOInterruptLevel)
+                  000833fd    00000025     board.obj (.text:INTERRUPT_init)
+                  00083422    00000025     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_selectXTALSingleEnded)
+                  00083447    00000024                        : sysctl.obj (.text:DCC_enableSingleShotMode)
+                  0008346b    00000023     Key.obj (.text:GPIO_readPin)
+                  0008348e    00000022     board.obj (.text:EPWM_setCounterCompareValue)
+                  000834b0    00000022     main.obj (.text:EPWM_setCounterCompareValue)
+                  000834d2    00000021     Key.obj (.text:Key_Init)
+                  000834f3    00000021     board.obj (.text:Key_Timer_init)
+                  00083514    0000001f     board.obj (.text:EPWM_setFallingEdgeDelayCountShadowLoadMode)
+                  00083533    0000001f     board.obj (.text:EPWM_setRisingEdgeDelayCountShadowLoadMode)
+                  00083552    0000001f     MySCI.obj (.text:GPIO_togglePin)
+                  00083571    0000001f     main.obj (.text:GPIO_togglePin)
+                  00083590    0000001f     Key.obj (.text:Key_Inits)
+                  000835af    0000001e     driverlib_eabi.lib : sysctl.obj (.text:DCC_setCounter1ClkSource)
+                  000835cd    0000001e     board.obj (.text:EPWM_setPhaseShift)
+                  000835eb    0000001e     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_initVectorTable)
+                  00083609    0000001e     board.obj (.text:SYNC_init)
+                  00083627    0000001d     rts2800_fpu32_eabi.lib : memcpy.c.obj (.text)
+                  00083644    0000001c     driverlib_eabi.lib : sysctl.obj (.text:DCC_setCounter0ClkSource)
+                  00083660    0000001c     board.obj (.text:EPWM_setClockPrescaler)
+                  0008367c    0000001b     board.obj (.text:EPWM_setDeadBandControlShadowLoadMode)
+                  00083697    0000001b     board.obj (.text:I2C_setOwnAddress)
+                  000836b2    0000001b     board.obj (.text:I2C_setTargetAddress)
+                  000836cd    0000001a     main.obj (.text:CPUTimer_startTimer)
+                  000836e7    0000001a     board.obj (.text:EPWM_disableActionQualifierShadowLoadMode)
+                  00083701    0000001a     board.obj (.text:I2C_setAddressMode)
+                  0008371b    0000001a     board.obj (.text:I2C_setBitCount)
+                  00083735    0000001a     board.obj (.text:I2C_setConfig)
+                  0008374f    0000001a     board.obj (.text:I2C_setEmulationMode)
+                  00083769    0000001a     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_getLowSpeedClock)
+                  00083783    00000019     board.obj (.text:LED2_init)
+                  0008379c    00000018     board.obj (.text:EPWM_disableDeadBandControlShadowLoadMode)
+                  000837b4    00000018     board.obj (.text:EPWM_disableFallingEdgeDelayCountShadowLoadMode)
+                  000837cc    00000018     board.obj (.text:EPWM_disableRisingEdgeDelayCountShadowLoadMode)
+                  000837e4    00000018     board.obj (.text:I2C_enableFIFO)
+                  000837fc    00000018     driverlib_eabi.lib : sci.obj (.text:SCI_disableModule)
+                  00083814    00000018     board.obj (.text:SCI_performSoftwareReset)
+                  0008382c    00000018     driverlib_eabi.lib : sci.obj (.text:SCI_performSoftwareReset)
+                  00083844    00000018     board.obj (.text:SCI_resetChannels)
+                  0008385c    00000018     main.obj (.text:SysCtl_disablePeripheral)
+                  00083874    00000017     board.obj (.text:ASysCtl_enableDCDC)
+                  0008388b    00000017     board.obj (.text:CPUTimer_isBaseValid)
+                  000838a2    00000017     driverlib_eabi.lib : cputimer.obj (.text:CPUTimer_isBaseValid)
+                  000838b9    00000017     main.obj (.text:CPUTimer_isBaseValid)
+                  000838d0    00000017     board.obj (.text:CPUTimer_setPreScaler)
+                  000838e7    00000017     device.obj (.text:SysCtl_enablePeripheral)
+                  000838fe    00000017     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_enablePeripheral)
+                  00083915    00000017     main.obj (.text:SysCtl_enablePeripheral)
+                  0008392c    00000017     rts2800_fpu32_eabi.lib : boot28.asm.obj (.text)
+                  00083943    00000016     driverlib_eabi.lib : sysctl.obj (.text:DCC_enableDoneSignal)
+                  00083959    00000016                        : interrupt.obj (.text:Interrupt_defaultHandler)
+                  0008396f    00000016     MySCI.obj (.text:SCI_ReadMulti)
+                  00083985    00000015     board.obj (.text:CPUTimer_enableInterrupt)
+                  0008399a    00000015     driverlib_eabi.lib : sysctl.obj (.text:DCC_clearDoneFlag)
+                  000839af    00000015                        : sysctl.obj (.text:DCC_clearErrorFlag)
+                  000839c4    00000015                        : sysctl.obj (.text:DCC_disableErrorSignal)
+                  000839d9    00000015                        : sysctl.obj (.text:DCC_enableErrorSignal)
+                  000839ee    00000014     board.obj (.text:CPUTimer_reloadTimerCounter)
+                  00083a02    00000014     board.obj (.text:CPUTimer_stopTimer)
+                  00083a16    00000014     driverlib_eabi.lib : sysctl.obj (.text:DCC_disableModule)
+                  00083a2a    00000014                        : sysctl.obj (.text:DCC_enableModule)
+                  00083a3e    00000014     board.obj (.text:EPWM_setTimeBaseCounterMode)
+                  00083a52    00000014     board.obj (.text:EPWM_setTimeBasePeriod)
+                  00083a66    00000014     Key.obj (.text:GPIO_isPinValid)
+                  00083a7a    00000014     MySCI.obj (.text:GPIO_isPinValid)
+                  00083a8e    00000014     board.obj (.text:GPIO_isPinValid)
+                  00083aa2    00000014     driverlib_eabi.lib : gpio.obj (.text:GPIO_isPinValid)
+                  00083ab6    00000014     main.obj (.text:GPIO_isPinValid)
+                  00083aca    00000014     board.obj (.text:Key1_init)
+                  00083ade    00000014     board.obj (.text:Key2_init)
+                  00083af2    00000014     board.obj (.text:Key3_init)
+                  00083b06    00000014     board.obj (.text:Key4_init)
+                  00083b1a    00000014     board.obj (.text:LED1_init)
+                  00083b2e    00000013     board.obj (.text:Board_init)
+                  00083b41    00000013     driverlib_eabi.lib : cputimer.obj (.text:CPUTimer_setEmulationMode)
+                  00083b54    00000013     main.obj (.text:EPWM_clearEventTriggerInterruptFlag)
+                  00083b67    00000013     board.obj (.text:EPWM_enableInterrupt)
+                  00083b7a    00000013     board.obj (.text:I2C_disableLoopback)
+                  00083b8d    00000013     board.obj (.text:I2C_disableModule)
+                  00083ba0    00000013     board.obj (.text:I2C_enableModule)
+                  00083bb3    00000013     board.obj (.text:SCI_clearOverflowStatus)
+                  00083bc6    00000013     board.obj (.text:SCI_disableFIFO)
+                  00083bd9    00000013     board.obj (.text:SCI_enableModule)
+                  00083bec    00000013     driverlib_eabi.lib : sci.obj (.text:SCI_enableModule)
+                  00083bff    00000013     MySCI.obj (.text:SCI_isBaseValid)
+                  00083c12    00000013     board.obj (.text:SCI_isBaseValid)
+                  00083c25    00000013     driverlib_eabi.lib : sci.obj (.text:SCI_isBaseValid)
+                  00083c38    00000012     board.obj (.text:EPWM_setTimeBaseCounter)
+                  00083c4a    00000012     board.obj (.text:I2C_setDataCount)
+                  00083c5c    00000012     board.obj (.text:SysCtl_setSyncOutputConfig)
+                  00083c6e    00000011     board.obj (.text:CPUTimer_setPeriod)
+                  00083c7f    00000011     board.obj (.text:EPWM_disablePhaseShiftLoad)
+                  00083c90    00000011     board.obj (.text:SCI_disableLoopback)
+                  00083ca1    00000011     MySCI.obj (.text:SCI_readCharNonBlocking)
+                  00083cb2    00000010     driverlib_eabi.lib : sysctl.obj (.text:DCC_isBaseValid)
+                  00083cc2    00000010                        : flash.obj (.text:Flash_isCtrlBaseValid)
+                  00083cd2    00000010                        : flash.obj (.text:Flash_isECCBaseValid)
+                  00083ce2    0000000f     device.obj (.text:ASysCtl_disableDCDC)
+                  00083cf1    0000000f     board.obj (.text:I2C_isBaseValid)
+                  00083d00    0000000f     driverlib_eabi.lib : i2c.obj (.text:I2C_isBaseValid)
+                  00083d0f    0000000f     board.obj (.text:Interrupt_register)
+                  00083d1e    0000000e     board.obj (.text:ASysCtl_getInductorFaultStatus)
+                  00083d2c    0000000e     board.obj (.text:ASysCtl_getSwitchSequenceStatus)
+                  00083d3a    0000000e     Key.obj (.text:Key_Read)
+                  00083d48    0000000d     board.obj (.text:GPIO_init)
+                  00083d55    0000000d     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_disableGlobal)
+                  00083d62    0000000d                        : interrupt.obj (.text:Interrupt_enableGlobal)
+                  00083d6f    0000000d     main.obj (.text:Interrupt_enableGlobal)
+                  00083d7c    0000000d     device.obj (.text:SysCtl_setLowSpeedClock)
+                  00083d89    0000000d     rts2800_fpu32_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset)
+                  00083d96    0000000c     board.obj (.text:SysCtl_enableExtADCSOCSource)
+                  00083da2    0000000c     rts2800_fpu32_eabi.lib : args_main.c.obj (.text)
+                  00083dae    0000000b     device.obj (.text:SysCtl_disableWatchdog)
+                  00083db9    0000000b     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_isMCDClockFailureDetected)
+                  00083dc4    0000000a     board.obj (.text:DC_DC_init)
+                  00083dce    0000000a     driverlib_eabi.lib : interrupt.obj (.text:Interrupt_illegalOperationHandler)
+                  00083dd8    0000000a                        : interrupt.obj (.text:Interrupt_nmiHandler)
+                  00083de2    00000009     rts2800_fpu32_eabi.lib : _lock.c.obj (.text)
+                  00083deb    00000008                            : copy_decompress_none.c.obj (.text:decompress:none)
+                  00083df3    00000008     f28004x_codestartbranch.obj (.text)
+                  00083dfb    00000007     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_resetMCD)
+                  00083e02    00000007     device.obj (.text:__error__)
+                  00083e09    00000006     Key.obj (.text:Interrupt_clearACKGroup)
+                  00083e0f    00000006     MySCI.obj (.text:Interrupt_clearACKGroup)
+                  00083e15    00000006     main.obj (.text:Interrupt_clearACKGroup)
+                  00083e1b    00000003     board.obj (.text:CPUTIMER_init)
+                  00083e1e    00000003     board.obj (.text:I2C_init)
+                  00083e21    00000003     board.obj (.text:SCI_init)
+                  00083e24    00000002     rts2800_fpu32_eabi.lib : pre_init.c.obj (.text)
+                  00083e26    00000001                            : startup.c.obj (.text)
 
 MODULE SUMMARY
 
        Module                        code   ro data   rw data
        ------                        ----   -------   -------
     .\
-       main.obj                      323    202       2      
+       main.obj                      406    202       2      
     +--+-----------------------------+------+---------+---------+
-       Total:                        323    202       2      
+       Total:                        406    202       2      
                                                              
     .\Bsp\Src\
        Key.obj                       689    66        49     
@@ -330,9 +332,9 @@ MODULE SUMMARY
        Total:                        401    87        0      
                                                              
     .\syscfg\
-       board.obj                     3638   333       0      
+       board.obj                     3644   333       0      
     +--+-----------------------------+------+---------+---------+
-       Total:                        3638   333       0      
+       Total:                        3644   333       0      
                                                              
     D:\CCS20\C2000Ware_26_01_00_00\driverlib\f28004x\driverlib\ccs\Debug\driverlib_eabi.lib
        sysctl.obj                    1193   154       0      
@@ -363,7 +365,7 @@ MODULE SUMMARY
        Stack:                        0      0         1016   
        Linker Generated:             0      29        0      
     +--+-----------------------------+------+---------+---------+
-       Grand Total:                  8226   1615      1211   
+       Grand Total:                  8315   1615      1211   
 
 
 LINKER GENERATED COPY TABLES
@@ -403,47 +405,47 @@ GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name
 
 page  address   name                             
 ----  -------   ----                             
-0     00083ad5  Board_init                       
-0     000832f8  C$$EXIT                          
-0     00083dc2  CPUTIMER_init                    
-0     00083ae8  CPUTimer_setEmulationMode        
-0     00083d6b  DC_DC_init                       
-0     000828d8  Device_enableAllPeripherals      
-0     00082c14  Device_init                      
+0     00083b2e  Board_init                       
+0     00083338  C$$EXIT                          
+0     00083e1b  CPUTIMER_init                    
+0     00083b41  CPUTimer_setEmulationMode        
+0     00083dc4  DC_DC_init                       
+0     000828de  Device_enableAllPeripherals      
+0     00082c1a  Device_init                      
 0     00082000  EPWM_init                        
 0     00008000  Flash_initModule                 
-0     00083cef  GPIO_init                        
-0     00082fc6  GPIO_setAnalogMode               
-0     0008303c  GPIO_setControllerCore           
-0     000831bb  GPIO_setDirectionMode            
-0     00082cd4  GPIO_setPadConfig                
-0     00083073  GPIO_setPinConfig                
-0     000830aa  GPIO_setQualificationMode        
-0     00083dc5  I2C_init                         
-0     00082bb0  I2C_initController               
-0     000833bd  INTERRUPT_init                   
-0     000830e1  INT_Key_Timer_ISR                
-0     00083186  INT_PWM1_ISR                     
-0     00083000  INT_SCI0_RX_ISR                  
-0     00083900  Interrupt_defaultHandler         
-0     00083118  Interrupt_enable                 
-0     00083d75  Interrupt_illegalOperationHandler
-0     00082f89  Interrupt_initModule             
-0     000835ab  Interrupt_initVectorTable        
-0     00083d7f  Interrupt_nmiHandler             
-0     00083a71  Key1_init                        
-0     00083a85  Key2_init                        
-0     00083a99  Key3_init                        
-0     00083aad  Key4_init                        
-0     0008321b  Key_Check                        
-0     00083492  Key_Init                         
+0     00083d48  GPIO_init                        
+0     00083079  GPIO_setAnalogMode               
+0     000830b3  GPIO_setControllerCore           
+0     000831fb  GPIO_setDirectionMode            
+0     00082d35  GPIO_setPadConfig                
+0     000830ea  GPIO_setPinConfig                
+0     00083121  GPIO_setQualificationMode        
+0     00083e1e  I2C_init                         
+0     00082bb6  I2C_initController               
+0     000833fd  INTERRUPT_init                   
+0     00083158  INT_Key_Timer_ISR                
+0     000831c6  INT_PWM1_ISR                     
+0     0008303d  INT_SCI0_RX_ISR                  
+0     00083959  Interrupt_defaultHandler         
+0     0008318f  Interrupt_enable                 
+0     00083dce  Interrupt_illegalOperationHandler
+0     00083000  Interrupt_initModule             
+0     000835eb  Interrupt_initVectorTable        
+0     00083dd8  Interrupt_nmiHandler             
+0     00083aca  Key1_init                        
+0     00083ade  Key2_init                        
+0     00083af2  Key3_init                        
+0     00083b06  Key4_init                        
+0     0008325b  Key_Check                        
+0     000834d2  Key_Init                         
 1     0000a8c0  Key_Num                          
 1     0000a8ae  Key_Number                       
-0     000825dc  Key_State_Machine                
-0     000834b3  Key_Timer_init                   
-0     00083ac1  LED1_init                        
-0     00083743  LED2_init                        
-0     0008279d  PinMux_init                      
+0     000825e2  Key_State_Machine                
+0     000834f3  Key_Timer_init                   
+0     00083b1a  LED1_init                        
+0     00083783  LED2_init                        
+0     000827a3  PinMux_init                      
 0     00081129  RamfuncsLoadEnd                  
 abs   00000129  RamfuncsLoadSize                 
 0     00081000  RamfuncsLoadStart                
@@ -451,20 +453,20 @@ abs   00000129  RamfuncsLoadSize
 abs   00000129  RamfuncsRunSize                  
 0     00008000  RamfuncsRunStart                 
 1     0000a800  SCI0                             
-0     000831ec  SCI0_init                        
-0     00083916  SCI_ReadMulti                    
-0     00082e08  SCI_clearInterruptStatus         
-0     00083dc8  SCI_init                         
-0     00082f4b  SCI_setConfig                    
-0     000835c9  SYNC_init                        
+0     0008322c  SCI0_init                        
+0     0008396f  SCI_ReadMulti                    
+0     00082e69  SCI_clearInterruptStatus         
+0     00083e21  SCI_init                         
+0     00082fac  SCI_setConfig                    
+0     00083609  SYNC_init                        
 0     00008125  SysCtl_delay                     
-0     00082c76  SysCtl_getClock                  
-0     00083729  SysCtl_getLowSpeedClock          
-0     00082a80  SysCtl_isPLLValid                
-0     00082d26  SysCtl_selectOscSource           
-0     00082ecd  SysCtl_selectXTAL                
-0     000833e2  SysCtl_selectXTALSingleEnded     
-0     000829b8  SysCtl_setClock                  
+0     00082c7c  SysCtl_getClock                  
+0     00083769  SysCtl_getLowSpeedClock          
+0     00082a86  SysCtl_isPLLValid                
+0     00082d87  SysCtl_selectOscSource           
+0     00082f2e  SysCtl_selectXTAL                
+0     00083422  SysCtl_selectXTALSingleEnded     
+0     000829be  SysCtl_setClock                  
 0     00081142  __TI_CINIT_Base                  
 0     0008114a  __TI_CINIT_Limit                 
 0     0008114a  __TI_CINIT_Warm                  
@@ -472,34 +474,34 @@ abs   00000129  RamfuncsRunSize
 0     0008113e  __TI_Handler_Table_Limit         
 1     000007f8  __TI_STACK_END                   
 abs   000003f8  __TI_STACK_SIZE                  
-0     000832cd  __TI_auto_init_nobinit_nopinit   
+0     0008330d  __TI_auto_init_nobinit_nopinit   
 1     0000a8b8  __TI_cleanup_ptr                 
-0     00083249  __TI_decompress_lzss             
-0     00083d92  __TI_decompress_none             
+0     00083289  __TI_decompress_lzss             
+0     00083deb  __TI_decompress_none             
 1     0000a8ba  __TI_dtors_ptr                   
 1     0000a8b6  __TI_enable_exit_profile_output  
 abs   ffffffff  __TI_pprof_out_hndl              
 abs   ffffffff  __TI_prof_data_size              
 abs   ffffffff  __TI_prof_data_start             
-0     00083d30  __TI_zero_init_nomemset          
+0     00083d89  __TI_zero_init_nomemset          
 n/a   UNDEFED   __c_args__                       
-0     00083da9  __error__                        
+0     00083e02  __error__                        
 1     00000400  __stack                          
-0     00083d49  _args_main                       
-0     000838bd  _c_int00                         
+0     00083da2  _args_main                       
+0     0008392c  _c_int00                         
 1     0000a8bc  _lock                            
-0     00083d91  _nop                             
-0     00083d8d  _register_lock                   
-0     00083d89  _register_unlock                 
-0     00083dcd  _system_post_cinit               
-0     00083dcb  _system_pre_init                 
+0     00083dea  _nop                             
+0     00083de6  _register_lock                   
+0     00083de2  _register_unlock                 
+0     00083e26  _system_post_cinit               
+0     00083e24  _system_pre_init                 
 1     0000a8be  _unlock                          
-0     000832f8  abort                            
+0     00083338  abort                            
 0     00080000  code_start                       
-0     000832fa  exit                             
-0     0008314f  main                             
-0     000835e7  memcpy                           
-0     00082dbe  myI2C0_init                      
+0     0008333a  exit                             
+0     00082cda  main                             
+0     00083627  memcpy                           
+0     00082e1f  myI2C0_init                      
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -519,73 +521,73 @@ page  address   name
 0     0008114a  __TI_CINIT_Limit                 
 0     0008114a  __TI_CINIT_Warm                  
 0     00082000  EPWM_init                        
-0     000825dc  Key_State_Machine                
-0     0008279d  PinMux_init                      
-0     000828d8  Device_enableAllPeripherals      
-0     000829b8  SysCtl_setClock                  
-0     00082a80  SysCtl_isPLLValid                
-0     00082bb0  I2C_initController               
-0     00082c14  Device_init                      
-0     00082c76  SysCtl_getClock                  
-0     00082cd4  GPIO_setPadConfig                
-0     00082d26  SysCtl_selectOscSource           
-0     00082dbe  myI2C0_init                      
-0     00082e08  SCI_clearInterruptStatus         
-0     00082ecd  SysCtl_selectXTAL                
-0     00082f4b  SCI_setConfig                    
-0     00082f89  Interrupt_initModule             
-0     00082fc6  GPIO_setAnalogMode               
-0     00083000  INT_SCI0_RX_ISR                  
-0     0008303c  GPIO_setControllerCore           
-0     00083073  GPIO_setPinConfig                
-0     000830aa  GPIO_setQualificationMode        
-0     000830e1  INT_Key_Timer_ISR                
-0     00083118  Interrupt_enable                 
-0     0008314f  main                             
-0     00083186  INT_PWM1_ISR                     
-0     000831bb  GPIO_setDirectionMode            
-0     000831ec  SCI0_init                        
-0     0008321b  Key_Check                        
-0     00083249  __TI_decompress_lzss             
-0     000832cd  __TI_auto_init_nobinit_nopinit   
-0     000832f8  C$$EXIT                          
-0     000832f8  abort                            
-0     000832fa  exit                             
-0     000833bd  INTERRUPT_init                   
-0     000833e2  SysCtl_selectXTALSingleEnded     
-0     00083492  Key_Init                         
-0     000834b3  Key_Timer_init                   
-0     000835ab  Interrupt_initVectorTable        
-0     000835c9  SYNC_init                        
-0     000835e7  memcpy                           
-0     00083729  SysCtl_getLowSpeedClock          
-0     00083743  LED2_init                        
-0     000838bd  _c_int00                         
-0     00083900  Interrupt_defaultHandler         
-0     00083916  SCI_ReadMulti                    
-0     00083a71  Key1_init                        
-0     00083a85  Key2_init                        
-0     00083a99  Key3_init                        
-0     00083aad  Key4_init                        
-0     00083ac1  LED1_init                        
-0     00083ad5  Board_init                       
-0     00083ae8  CPUTimer_setEmulationMode        
-0     00083cef  GPIO_init                        
-0     00083d30  __TI_zero_init_nomemset          
-0     00083d49  _args_main                       
-0     00083d6b  DC_DC_init                       
-0     00083d75  Interrupt_illegalOperationHandler
-0     00083d7f  Interrupt_nmiHandler             
-0     00083d89  _register_unlock                 
-0     00083d8d  _register_lock                   
-0     00083d91  _nop                             
-0     00083d92  __TI_decompress_none             
-0     00083da9  __error__                        
-0     00083dc2  CPUTIMER_init                    
-0     00083dc5  I2C_init                         
-0     00083dc8  SCI_init                         
-0     00083dcb  _system_pre_init                 
-0     00083dcd  _system_post_cinit               
+0     000825e2  Key_State_Machine                
+0     000827a3  PinMux_init                      
+0     000828de  Device_enableAllPeripherals      
+0     000829be  SysCtl_setClock                  
+0     00082a86  SysCtl_isPLLValid                
+0     00082bb6  I2C_initController               
+0     00082c1a  Device_init                      
+0     00082c7c  SysCtl_getClock                  
+0     00082cda  main                             
+0     00082d35  GPIO_setPadConfig                
+0     00082d87  SysCtl_selectOscSource           
+0     00082e1f  myI2C0_init                      
+0     00082e69  SCI_clearInterruptStatus         
+0     00082f2e  SysCtl_selectXTAL                
+0     00082fac  SCI_setConfig                    
+0     00083000  Interrupt_initModule             
+0     0008303d  INT_SCI0_RX_ISR                  
+0     00083079  GPIO_setAnalogMode               
+0     000830b3  GPIO_setControllerCore           
+0     000830ea  GPIO_setPinConfig                
+0     00083121  GPIO_setQualificationMode        
+0     00083158  INT_Key_Timer_ISR                
+0     0008318f  Interrupt_enable                 
+0     000831c6  INT_PWM1_ISR                     
+0     000831fb  GPIO_setDirectionMode            
+0     0008322c  SCI0_init                        
+0     0008325b  Key_Check                        
+0     00083289  __TI_decompress_lzss             
+0     0008330d  __TI_auto_init_nobinit_nopinit   
+0     00083338  C$$EXIT                          
+0     00083338  abort                            
+0     0008333a  exit                             
+0     000833fd  INTERRUPT_init                   
+0     00083422  SysCtl_selectXTALSingleEnded     
+0     000834d2  Key_Init                         
+0     000834f3  Key_Timer_init                   
+0     000835eb  Interrupt_initVectorTable        
+0     00083609  SYNC_init                        
+0     00083627  memcpy                           
+0     00083769  SysCtl_getLowSpeedClock          
+0     00083783  LED2_init                        
+0     0008392c  _c_int00                         
+0     00083959  Interrupt_defaultHandler         
+0     0008396f  SCI_ReadMulti                    
+0     00083aca  Key1_init                        
+0     00083ade  Key2_init                        
+0     00083af2  Key3_init                        
+0     00083b06  Key4_init                        
+0     00083b1a  LED1_init                        
+0     00083b2e  Board_init                       
+0     00083b41  CPUTimer_setEmulationMode        
+0     00083d48  GPIO_init                        
+0     00083d89  __TI_zero_init_nomemset          
+0     00083da2  _args_main                       
+0     00083dc4  DC_DC_init                       
+0     00083dce  Interrupt_illegalOperationHandler
+0     00083dd8  Interrupt_nmiHandler             
+0     00083de2  _register_unlock                 
+0     00083de6  _register_lock                   
+0     00083dea  _nop                             
+0     00083deb  __TI_decompress_none             
+0     00083e02  __error__                        
+0     00083e1b  CPUTIMER_init                    
+0     00083e1e  I2C_init                         
+0     00083e21  SCI_init                         
+0     00083e24  _system_pre_init                 
+0     00083e26  _system_post_cinit               
 1     00000400  __stack                          
 1     000007f8  __TI_STACK_END                   
 1     0000a800  SCI0                             

@@ -15,11 +15,19 @@ void main(void)
    Interrupt_initModule(); //清除所有中断
    Interrupt_initVectorTable();    //中断向量表声明
    DC_DC_init();//不可随意更改位置,要最先初始化
+   SysCtl_disablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);//不用sysconfig配置用这两个函数也可以启动相位对齐！！！推荐使用这种方式！！！
    Board_init(); //外设初始化
+   SysCtl_enablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);
    Key_Init();
 // MySCI_Init(&SCI0,(void *)SCI0_BASE);
    EPWM_setCounterCompareValue(PWM1_BASE,EPWM_COUNTER_COMPARE_A,PWM1_CMPA);
    EPWM_setCounterCompareValue(PWM1_BASE,EPWM_COUNTER_COMPARE_B,PWM1_CMPB);
+
+   EPWM_setCounterCompareValue(PWM2_BASE,EPWM_COUNTER_COMPARE_A,PWM2_CMPA);
+   EPWM_setCounterCompareValue(PWM2_BASE,EPWM_COUNTER_COMPARE_B,PWM2_CMPB);
+
+   EPWM_setCounterCompareValue(PWM3_BASE,EPWM_COUNTER_COMPARE_A,PWM3_CMPA);
+   EPWM_setCounterCompareValue(PWM3_BASE,EPWM_COUNTER_COMPARE_B,PWM3_CMPB);
    CPUTimer_startTimer(CPUTIMER0_BASE);//打开定时器中断
    Interrupt_enableGlobal();//启动CPU总中断
     while(1)
@@ -36,7 +44,6 @@ void main(void)
 /*本节讲的主要是将函数放到RAM区加速函数的运行时*/
 /*模板如下
 #pragma CODE_SECTION(test_fun,"TI.ramfuns");
-
 void test_fun()
 {
 
@@ -44,6 +51,7 @@ void test_fun()
 
 }
 */
+
 //PWM中断模板
 __interrupt void INT_PWM1_ISR(void)
 {
