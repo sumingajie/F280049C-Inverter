@@ -57,6 +57,134 @@ extern "C"
 // PinMux Configurations
 //
 //*****************************************************************************
+
+//
+// EPWM1 -> PWM1 Pinmux
+//
+//
+// EPWM1_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM1_A 0
+#define PWM1_EPWMA_GPIO 0
+#define PWM1_EPWMA_PIN_CONFIG GPIO_0_EPWM1_A
+//
+// EPWM1_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM1_B 1
+#define PWM1_EPWMB_GPIO 1
+#define PWM1_EPWMB_PIN_CONFIG GPIO_1_EPWM1_B
+
+//
+// EPWM2 -> PWM2 Pinmux
+//
+//
+// EPWM2_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM2_A 2
+#define PWM2_EPWMA_GPIO 2
+#define PWM2_EPWMA_PIN_CONFIG GPIO_2_EPWM2_A
+//
+// EPWM2_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM2_B 3
+#define PWM2_EPWMB_GPIO 3
+#define PWM2_EPWMB_PIN_CONFIG GPIO_3_EPWM2_B
+
+//
+// EPWM3 -> PWM3 Pinmux
+//
+//
+// EPWM3_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM3_A 4
+#define PWM3_EPWMA_GPIO 4
+#define PWM3_EPWMA_PIN_CONFIG GPIO_4_EPWM3_A
+//
+// EPWM3_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM3_B 5
+#define PWM3_EPWMB_GPIO 5
+#define PWM3_EPWMB_PIN_CONFIG GPIO_5_EPWM3_B
+
+//
+// EPWM4 -> PWM4 Pinmux
+//
+//
+// EPWM4_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM4_A 6
+#define PWM4_EPWMA_GPIO 6
+#define PWM4_EPWMA_PIN_CONFIG GPIO_6_EPWM4_A
+//
+// EPWM4_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM4_B 7
+#define PWM4_EPWMB_GPIO 7
+#define PWM4_EPWMB_PIN_CONFIG GPIO_7_EPWM4_B
+
+//
+// EPWM5 -> PWM5 Pinmux
+//
+//
+// EPWM5_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM5_A 8
+#define PWM5_EPWMA_GPIO 8
+#define PWM5_EPWMA_PIN_CONFIG GPIO_8_EPWM5_A
+//
+// EPWM5_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM5_B 9
+#define PWM5_EPWMB_GPIO 9
+#define PWM5_EPWMB_PIN_CONFIG GPIO_9_EPWM5_B
+
+//
+// EPWM6 -> PWM6 Pinmux
+//
+//
+// EPWM6_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM6_A 10
+#define PWM6_EPWMA_GPIO 10
+#define PWM6_EPWMA_PIN_CONFIG GPIO_10_EPWM6_A
+//
+// EPWM6_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM6_B 11
+#define PWM6_EPWMB_GPIO 11
+#define PWM6_EPWMB_PIN_CONFIG GPIO_11_EPWM6_B
+
+//
+// EPWM7 -> PWM7 Pinmux
+//
+//
+// EPWM7_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM7_A 12
+#define PWM7_EPWMA_GPIO 12
+#define PWM7_EPWMA_PIN_CONFIG GPIO_12_EPWM7_A
+//
+// EPWM7_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM7_B 13
+#define PWM7_EPWMB_GPIO 13
+#define PWM7_EPWMB_PIN_CONFIG GPIO_13_EPWM7_B
+
+//
+// EPWM8 -> PWM8 Pinmux
+//
+//
+// EPWM8_A - GPIO Settings
+//
+#define GPIO_PIN_EPWM8_A 14
+#define PWM8_EPWMA_GPIO 14
+#define PWM8_EPWMA_PIN_CONFIG GPIO_14_EPWM8_A
+//
+// EPWM8_B - GPIO Settings
+//
+#define GPIO_PIN_EPWM8_B 15
+#define PWM8_EPWMB_GPIO 15
+#define PWM8_EPWMB_PIN_CONFIG GPIO_15_EPWM8_B
 //
 // GPIO33 - GPIO Settings
 //
@@ -130,6 +258,116 @@ void Key_Timer_init();
 
 //*****************************************************************************
 //
+// EPWM Configurations
+//
+//*****************************************************************************
+#define PWM1_BASE EPWM1_BASE
+#define PWM1_TBPRD 5000
+#define PWM1_COUNTER_MODE EPWM_COUNTER_MODE_UP
+#define PWM1_TBPHS 0
+#define PWM1_CMPA 3000
+#define PWM1_CMPB 4000
+#define PWM1_CMPC 0
+#define PWM1_CMPD 0
+#define PWM1_DBRED 0
+#define PWM1_DBFED 0
+#define PWM1_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM1_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM1_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM2_BASE EPWM2_BASE
+#define PWM2_TBPRD 0
+#define PWM2_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
+#define PWM2_TBPHS 0
+#define PWM2_CMPA 0
+#define PWM2_CMPB 0
+#define PWM2_CMPC 0
+#define PWM2_CMPD 0
+#define PWM2_DBRED 0
+#define PWM2_DBFED 0
+#define PWM2_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM2_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM2_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM3_BASE EPWM3_BASE
+#define PWM3_TBPRD 0
+#define PWM3_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
+#define PWM3_TBPHS 0
+#define PWM3_CMPA 0
+#define PWM3_CMPB 0
+#define PWM3_CMPC 0
+#define PWM3_CMPD 0
+#define PWM3_DBRED 0
+#define PWM3_DBFED 0
+#define PWM3_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM3_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM3_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM4_BASE EPWM4_BASE
+#define PWM4_TBPRD 0
+#define PWM4_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
+#define PWM4_TBPHS 0
+#define PWM4_CMPA 0
+#define PWM4_CMPB 0
+#define PWM4_CMPC 0
+#define PWM4_CMPD 0
+#define PWM4_DBRED 0
+#define PWM4_DBFED 0
+#define PWM4_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM4_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM4_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM5_BASE EPWM5_BASE
+#define PWM5_TBPRD 0
+#define PWM5_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
+#define PWM5_TBPHS 0
+#define PWM5_CMPA 0
+#define PWM5_CMPB 0
+#define PWM5_CMPC 0
+#define PWM5_CMPD 0
+#define PWM5_DBRED 0
+#define PWM5_DBFED 0
+#define PWM5_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM5_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM5_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM6_BASE EPWM6_BASE
+#define PWM6_TBPRD 0
+#define PWM6_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
+#define PWM6_TBPHS 0
+#define PWM6_CMPA 0
+#define PWM6_CMPB 0
+#define PWM6_CMPC 0
+#define PWM6_CMPD 0
+#define PWM6_DBRED 0
+#define PWM6_DBFED 0
+#define PWM6_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM6_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM6_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM7_BASE EPWM7_BASE
+#define PWM7_TBPRD 0
+#define PWM7_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
+#define PWM7_TBPHS 0
+#define PWM7_CMPA 0
+#define PWM7_CMPB 0
+#define PWM7_CMPC 0
+#define PWM7_CMPD 0
+#define PWM7_DBRED 0
+#define PWM7_DBFED 0
+#define PWM7_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM7_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM7_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM8_BASE EPWM8_BASE
+#define PWM8_TBPRD 0
+#define PWM8_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
+#define PWM8_TBPHS 0
+#define PWM8_CMPA 0
+#define PWM8_CMPB 0
+#define PWM8_CMPC 0
+#define PWM8_CMPD 0
+#define PWM8_DBRED 0
+#define PWM8_DBFED 0
+#define PWM8_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM8_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM8_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+
+//*****************************************************************************
+//
 // GPIO Configurations
 //
 //*****************************************************************************
@@ -190,16 +428,24 @@ void SCI0_init();
 
 //*****************************************************************************
 //
+// SYNC Scheme Configurations
+//
+//*****************************************************************************
+
+//*****************************************************************************
+//
 // Board Configurations
 //
 //*****************************************************************************
 void	Board_init();
 void	CPUTIMER_init();
 void	DC_DC_init();
+void	EPWM_init();
 void	GPIO_init();
 void	I2C_init();
 void	INTERRUPT_init();
 void	SCI_init();
+void	SYNC_init();
 void	PinMux_init();
 
 //*****************************************************************************

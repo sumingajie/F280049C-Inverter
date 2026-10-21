@@ -17,6 +17,15 @@ const cputimer  = scripting.addModule("/driverlib/cputimer.js", {}, false);
 const cputimer1 = cputimer.addInstance();
 const dcdc      = scripting.addModule("/driverlib/dcdc.js", {}, false);
 const dcdc1     = dcdc.addInstance();
+const epwm      = scripting.addModule("/driverlib/epwm.js", {}, false);
+const epwm1     = epwm.addInstance();
+const epwm2     = epwm.addInstance();
+const epwm3     = epwm.addInstance();
+const epwm4     = epwm.addInstance();
+const epwm5     = epwm.addInstance();
+const epwm6     = epwm.addInstance();
+const epwm7     = epwm.addInstance();
+const epwm8     = epwm.addInstance();
 const gpio      = scripting.addModule("/driverlib/gpio.js", {}, false);
 const gpio1     = gpio.addInstance();
 const gpio2     = gpio.addInstance();
@@ -45,6 +54,47 @@ dcdc1.enableDCDC = true;
 
 const default_warning = scripting.addModule("/driverlib/default_warning.js", {}, false);
 scripting.suppress("Add the \'Device Support\' module in order to use Clock Tree tool and generate device support files\\. This suggestion can be ignored if not using the Clock Tree tool\\.", default_warning);
+
+epwm1.$name                                                    = "PWM1";
+epwm1.epwmTimebase_hsClockDiv                                  = "EPWM_HSCLOCK_DIVIDER_1";
+epwm1.epwmTimebase_counterMode                                 = "EPWM_COUNTER_MODE_UP";
+epwm1.epwmCounterCompare_cmpB                                  = 4000;
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_UP_CMPA = "EPWM_AQ_OUTPUT_HIGH";
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
+epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_B_ON_TIMEBASE_UP_CMPB = "EPWM_AQ_OUTPUT_HIGH";
+epwm1.epwmTimebase_period                                      = 5000;
+epwm1.epwmCounterCompare_cmpA                                  = 3000;
+epwm1.epwm.epwm_aPin.$assign                                   = "GPIO0";
+epwm1.epwm.epwm_bPin.$assign                                   = "GPIO1";
+
+epwm2.$name                  = "PWM2";
+epwm2.epwm.epwm_aPin.$assign = "GPIO2";
+epwm2.epwm.epwm_bPin.$assign = "GPIO3";
+
+epwm3.$name                  = "PWM3";
+epwm3.epwm.epwm_aPin.$assign = "GPIO4";
+epwm3.epwm.epwm_bPin.$assign = "GPIO5";
+
+epwm4.$name                  = "PWM4";
+epwm4.epwm.epwm_aPin.$assign = "GPIO6";
+epwm4.epwm.epwm_bPin.$assign = "GPIO7";
+
+epwm5.$name                  = "PWM5";
+epwm5.epwm.epwm_aPin.$assign = "GPIO8";
+epwm5.epwm.epwm_bPin.$assign = "GPIO9";
+
+epwm6.$name                  = "PWM6";
+epwm6.epwm.epwm_aPin.$assign = "GPIO10";
+epwm6.epwm.epwm_bPin.$assign = "GPIO11";
+
+epwm7.$name                  = "PWM7";
+epwm7.epwm.epwm_aPin.$assign = "GPIO12";
+epwm7.epwm.epwm_bPin.$assign = "GPIO13";
+
+epwm8.$name                  = "PWM8";
+epwm8.epwm.epwm_aPin.$assign = "GPIO14";
+epwm8.epwm.epwm_bPin.$assign = "GPIO15";
 
 gpio1.$name           = "LED1";
 gpio1.direction       = "GPIO_DIR_MODE_OUT";
@@ -93,4 +143,12 @@ sci1.sciRXInt.enableInterrupt   = true;
 dcdc1.dcdc.$suggestSolution          = "DC-DC";
 dcdc1.dcdc.vfbswPin.$suggestSolution = "GPIO22_VFBSW";
 dcdc1.dcdc.vswPin.$suggestSolution   = "GPIO23_VSW";
+epwm1.epwm.$suggestSolution          = "EPWM1";
+epwm2.epwm.$suggestSolution          = "EPWM2";
+epwm3.epwm.$suggestSolution          = "EPWM3";
+epwm4.epwm.$suggestSolution          = "EPWM4";
+epwm5.epwm.$suggestSolution          = "EPWM5";
+epwm6.epwm.$suggestSolution          = "EPWM6";
+epwm7.epwm.$suggestSolution          = "EPWM7";
+epwm8.epwm.$suggestSolution          = "EPWM8";
 sci1.sci.$suggestSolution            = "SCIA";

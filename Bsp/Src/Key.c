@@ -255,3 +255,15 @@ void Key_State_Machine(void)
     }
     
 }
+//定时器0必须得软件清零，其进入中断的触发信号未接入TIF模块故而只能够软件清除
+__interrupt void INT_Key_Timer_ISR(void)
+{
+   static uint16_t tick = 0;
+   if (++tick >= 10)
+   {
+   tick = 0;
+   Key_State_Machine();
+   }
+   Interrupt_clearACKGroup(INTERRUPT_ACK_GROUP1);//清除标志位
+}
+
