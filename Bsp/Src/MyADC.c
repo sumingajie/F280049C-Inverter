@@ -1,0 +1,102 @@
+#include "MyADC.h"
+
+/**
+ * @brief 触发指定ADC模块的指定SOC通道转换
+ * @param ADC_Rank  : ADC模块选择掩码，ADC_Rank_0 / ADC_Rank_1 / ADC_Rank_2，支持位或多选
+ * @param ADC_Channel : SOC通道掩码，支持位或多选
+ * @return 无
+ */
+void MyADC_Start(ADC_Rank_t ADC_Rank, ADC_Channel_t ADC_Channel)
+{
+    if(ADC_Rank & ADC_Rank_0)
+    {
+        ADC_forceMultipleSOC(ADC0_BASE, ADC_Channel);
+    }
+    if(ADC_Rank & ADC_Rank_1)
+    {
+        ADC_forceMultipleSOC(ADC1_BASE, ADC_Channel);
+    }
+    if(ADC_Rank & ADC_Rank_2)
+    {
+        ADC_forceMultipleSOC(ADC2_BASE, ADC_Channel);
+    }
+}
+
+/**
+ * @brief 批量读取指定ADC模块SOC0~SOC5共6路采样结果到缓存数组
+ * @param ADC_Rank  : ADC模块选择掩码，仅支持单选 ADC_Rank_0 / ADC_Rank_1 / ADC_Rank_2
+ * @param pBuf      : 结果缓存指针，数组长度必须≥6
+ * @return 无
+ * @note  pBuf[0]对应SOC0，pBuf[1]对应SOC1 ... pBuf[5]对应SOC5
+ */
+void MyADC_ReadAllSoc(ADC_Rank_t ADC_Rank, uint16_t *pBuf)
+{
+    uint32_t resultBase;
+    if(pBuf == NULL) return;
+    switch(ADC_Rank)
+    {
+        case ADC_Rank_0: resultBase = ADCARESULT_BASE; break;
+        case ADC_Rank_1: resultBase = ADCBRESULT_BASE; break;
+        case ADC_Rank_2: resultBase = ADCCRESULT_BASE; break;
+        default: return;
+    }
+    pBuf[0] = ADC_readResult(resultBase, ADC_SOC_NUMBER0);
+    pBuf[1] = ADC_readResult(resultBase, ADC_SOC_NUMBER1);
+    pBuf[2] = ADC_readResult(resultBase, ADC_SOC_NUMBER2);
+    pBuf[3] = ADC_readResult(resultBase, ADC_SOC_NUMBER3);
+    pBuf[4] = ADC_readResult(resultBase, ADC_SOC_NUMBER4);
+    pBuf[5] = ADC_readResult(resultBase, ADC_SOC_NUMBER5);
+}
+
+/**
+ * @brief 阻塞等待指定ADC模块INT1转换完成，并自动清除INT1中断标志
+ * @param ADC_Rank  : ADC模块选择掩码，支持位或多选
+ * @return 无
+ * @note  该函数为阻塞等待，依赖ADC_INT_NUMBER1作为转换结束标志
+ */
+void MyADC_WaitEOC(ADC_Rank_t ADC_Rank)
+{
+    if(ADC_Rank & ADC_Rank_0)
+    {
+        while( ADC_getInterruptStatus(ADC0_BASE, ADC_INT_NUMBER1) == false ){}
+        ADC_clearInterruptStatus(ADC0_BASE, ADC_INT_NUMBER1);
+    }
+    if(ADC_Rank & ADC_Rank_1)
+    {
+        while( ADC_getInterruptStatus(ADC1_BASE, ADC_INT_NUMBER1) == false ){}
+        ADC_clearInterruptStatus(ADC1_BASE, ADC_INT_NUMBER1);
+    }
+    if(ADC_Rank & ADC_Rank_2)
+    {
+        while( ADC_getInterruptStatus(ADC2_BASE, ADC_INT_NUMBER1) == false ){}
+        ADC_clearInterruptStatus(ADC2_BASE, ADC_INT_NUMBER1);
+    }
+}
+
+/**
+ * @brief ADC软件触发全流程测试函数
+ * @note  测试流程：软件触发全部ADC、全部SOC转换 -> 阻塞等待INT1 EOC完成 ->
+ *        批量读取ADC0/ADC1/ADC2的SOC0~SOC5结果，存入三组缓存
+ * @param adc1Buf : ADC0(ADCA)结果缓存，长度≥6，[0]~[5]对应SOC0~SOC5
+ * @param adc2Buf : ADC1(ADCB)结果缓存，长度≥6，[0]~[5]对应SOC0~SOC5
+ * @param adc3Buf : ADC2(ADCC)结果缓存，长度≥6，[0]~[5]对应SOC0~SOC5
+ * @return 无
+ */
+ void MyADC_TestTriggerAll(uint16_t *adc1Buf, uint16_t *adc2Buf, uint16_t *adc3Buf)
+ {
+     // 空指针保护
+     if((adc1Buf == NULL) || (adc2Buf == NULL) || (adc3Buf == NULL))
+     {
+         return;
+     }
+ 
+     // 软件触发：全部ADC，全部SOC通道
+     MyADC_Start(ADC_Rank_ALL, ADC_CHANNEL_ALL);
+     // 阻塞等待所有ADC转换结束，自动清INT1标志位
+     MyADC_WaitEOC(ADC_Rank_ALL);
+ 
+     // 批量读取ADC0、ADC1、ADC2的SOC0~SOC5
+     MyADC_ReadAllSoc(ADC_Rank_0, adc1Buf);
+     MyADC_ReadAllSoc(ADC_Rank_1, adc2Buf);
+     MyADC_ReadAllSoc(ADC_Rank_2, adc3Buf);
+ }

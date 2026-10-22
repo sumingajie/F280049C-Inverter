@@ -19,6 +19,7 @@ syscfg/board.opt: build-463956825
 syscfg/board.json: build-463956825
 syscfg/pinmux.csv: build-463956825
 syscfg/epwm.dot: build-463956825
+syscfg/adc.dot: build-463956825
 syscfg/c2000ware_libraries.cmd.genlibs: build-463956825
 syscfg/c2000ware_libraries.opt: build-463956825
 syscfg/c2000ware_libraries.c: build-463956825

@@ -13,6 +13,11 @@
 /**
  * Import the modules used in this configuration.
  */
+const adc       = scripting.addModule("/driverlib/adc.js", {}, false);
+const adc1      = adc.addInstance();
+const adc2      = adc.addInstance();
+const adc3      = adc.addInstance();
+const asysctl   = scripting.addModule("/driverlib/asysctl.js");
 const cputimer  = scripting.addModule("/driverlib/cputimer.js", {}, false);
 const cputimer1 = cputimer.addInstance();
 const dcdc      = scripting.addModule("/driverlib/dcdc.js", {}, false);
@@ -41,6 +46,68 @@ const sci1      = sci.addInstance();
 /**
  * Write custom configuration values to the imported modules.
  */
+adc1.adcClockPrescaler   = "ADC_CLK_DIV_2_0";
+adc1.$name               = "ADC0";
+adc1.enabledSOCs         = ["ADC_SOC_NUMBER0","ADC_SOC_NUMBER1","ADC_SOC_NUMBER2","ADC_SOC_NUMBER3","ADC_SOC_NUMBER4","ADC_SOC_NUMBER5"];
+adc1.soc0Channel         = "ADC_CH_ADCIN3";
+adc1.soc0SampleWindow    = 20;
+adc1.soc1SampleWindow    = 20;
+adc1.soc1Channel         = "ADC_CH_ADCIN4";
+adc1.soc2Channel         = "ADC_CH_ADCIN5";
+adc1.soc2SampleWindow    = 20;
+adc1.soc3SampleWindow    = 20;
+adc1.soc4SampleWindow    = 20;
+adc1.soc3Channel         = "ADC_CH_ADCIN6";
+adc1.soc4Channel         = "ADC_CH_ADCIN8";
+adc1.soc5Channel         = "ADC_CH_ADCIN9";
+adc1.soc5SampleWindow    = 20;
+adc1.enabledInts         = ["ADC_INT_NUMBER1"];
+adc1.enableInterrupt1    = true;
+adc1.interruptPulseMode  = "ADC_PULSE_END_OF_CONV";
+adc1.interrupt1SOCSource = "ADC_SOC_NUMBER5";
+
+adc2.$name               = "ADC1";
+adc2.adcBase             = "ADCB_BASE";
+adc2.adcClockPrescaler   = "ADC_CLK_DIV_2_0";
+adc2.enabledSOCs         = ["ADC_SOC_NUMBER0","ADC_SOC_NUMBER1","ADC_SOC_NUMBER2","ADC_SOC_NUMBER3","ADC_SOC_NUMBER4","ADC_SOC_NUMBER5"];
+adc2.soc0SampleWindow    = 20;
+adc2.soc1SampleWindow    = 20;
+adc2.soc1Channel         = "ADC_CH_ADCIN1";
+adc2.soc2Channel         = "ADC_CH_ADCIN2";
+adc2.soc2SampleWindow    = 20;
+adc2.soc3Channel         = "ADC_CH_ADCIN3";
+adc2.soc3SampleWindow    = 20;
+adc2.soc4Channel         = "ADC_CH_ADCIN4";
+adc2.soc4SampleWindow    = 20;
+adc2.soc5SampleWindow    = 20;
+adc2.soc5Channel         = "ADC_CH_ADCIN6";
+adc2.interruptPulseMode  = "ADC_PULSE_END_OF_CONV";
+adc2.enabledInts         = ["ADC_INT_NUMBER1"];
+adc2.interrupt1SOCSource = "ADC_SOC_NUMBER5";
+adc2.enableInterrupt1    = true;
+
+adc3.$name               = "ADC2";
+adc3.adcBase             = "ADCC_BASE";
+adc3.adcClockPrescaler   = "ADC_CLK_DIV_2_0";
+adc3.enabledSOCs         = ["ADC_SOC_NUMBER0","ADC_SOC_NUMBER1","ADC_SOC_NUMBER2","ADC_SOC_NUMBER3","ADC_SOC_NUMBER4","ADC_SOC_NUMBER5"];
+adc3.soc0SampleWindow    = 20;
+adc3.soc1Channel         = "ADC_CH_ADCIN1";
+adc3.soc1SampleWindow    = 20;
+adc3.soc2SampleWindow    = 20;
+adc3.soc2Channel         = "ADC_CH_ADCIN2";
+adc3.soc3SampleWindow    = 20;
+adc3.soc3Channel         = "ADC_CH_ADCIN3";
+adc3.soc4SampleWindow    = 20;
+adc3.soc4Channel         = "ADC_CH_ADCIN4";
+adc3.soc5SampleWindow    = 20;
+adc3.soc5Channel         = "ADC_CH_ADCIN5";
+adc3.interruptPulseMode  = "ADC_PULSE_END_OF_CONV";
+adc3.enabledInts         = ["ADC_INT_NUMBER1"];
+adc3.interrupt1SOCSource = "ADC_SOC_NUMBER5";
+adc3.enableInterrupt1    = true;
+
+asysctl.analogReferenceVoltage = "1P65";
+
 cputimer1.enableInterrupt          = true;
 cputimer1.emulationMode            = "CPUTIMER_EMULATIONMODE_RUNFREE";
 cputimer1.registerInterrupts       = true;

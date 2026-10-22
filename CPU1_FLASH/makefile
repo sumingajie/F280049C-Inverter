@@ -18,6 +18,7 @@ ORDERED_OBJS += \
 "./Algo/Src/Qpr.obj" \
 "./Algo/Src/Sin.obj" \
 "./Bsp/Src/Key.obj" \
+"./Bsp/Src/MyADC.obj" \
 "./Bsp/Src/MySCI.obj" \
 "./device/device.obj" \
 "./device/f28004x_codestartbranch.obj" \
@@ -153,8 +154,8 @@ F280049C.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(GEN_MISC_FILES__QUOTED)$(GEN_FILES__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "syscfg\board.obj" "syscfg\c2000ware_libraries.obj" "main.obj" "Algo\Src\Filter.obj" "Algo\Src\Pid.obj" "Algo\Src\Qpr.obj" "Algo\Src\Sin.obj" "Bsp\Src\Key.obj" "Bsp\Src\MySCI.obj" "device\device.obj" "device\f28004x_codestartbranch.obj" 
-	-$(RM) "syscfg\board.d" "syscfg\c2000ware_libraries.d" "main.d" "Algo\Src\Filter.d" "Algo\Src\Pid.d" "Algo\Src\Qpr.d" "Algo\Src\Sin.d" "Bsp\Src\Key.d" "Bsp\Src\MySCI.d" "device\device.d" 
+	-$(RM) "syscfg\board.obj" "syscfg\c2000ware_libraries.obj" "main.obj" "Algo\Src\Filter.obj" "Algo\Src\Pid.obj" "Algo\Src\Qpr.obj" "Algo\Src\Sin.obj" "Bsp\Src\Key.obj" "Bsp\Src\MyADC.obj" "Bsp\Src\MySCI.obj" "device\device.obj" "device\f28004x_codestartbranch.obj" 
+	-$(RM) "syscfg\board.d" "syscfg\c2000ware_libraries.d" "main.d" "Algo\Src\Filter.d" "Algo\Src\Pid.d" "Algo\Src\Qpr.d" "Algo\Src\Sin.d" "Bsp\Src\Key.d" "Bsp\Src\MyADC.d" "Bsp\Src\MySCI.d" "device\device.d" 
 	-$(RM) "device\f28004x_codestartbranch.d" 
 	-$(RMDIR) $(GEN_MISC_DIRS__QUOTED)
 	-@echo 'Finished clean'

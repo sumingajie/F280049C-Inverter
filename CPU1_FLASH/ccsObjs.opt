@@ -6,6 +6,7 @@
 "./Algo/Src/Qpr.obj"
 "./Algo/Src/Sin.obj"
 "./Bsp/Src/Key.obj"
+"./Bsp/Src/MyADC.obj"
 "./Bsp/Src/MySCI.obj"
 "./device/device.obj"
 "./device/f28004x_codestartbranch.obj"
