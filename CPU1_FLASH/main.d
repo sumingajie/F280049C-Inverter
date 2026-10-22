@@ -108,6 +108,10 @@ main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdarg.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlibf.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyADC.h
+main.obj: D:/project/Power/TI/F280049C/Hardware/Inc/OLED.h
+main.obj: D:/project/Power/TI/F280049C/Hardware/Inc/OLED_Data.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyI2C.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h
 
 ../main.c:
 
@@ -324,4 +328,12 @@ D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h:
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlibf.h:
 
 D:/project/Power/TI/F280049C/Bsp/Inc/MyADC.h:
+
+D:/project/Power/TI/F280049C/Hardware/Inc/OLED.h:
+
+D:/project/Power/TI/F280049C/Hardware/Inc/OLED_Data.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/MyI2C.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h:
 

@@ -154,11 +154,9 @@ void Key1_init(){
 // I2C Configurations
 //
 //*****************************************************************************
-void I2C_init(){
-	myI2C0_init();
-}
 
-void myI2C0_init(){
+
+void I2C_init(){
 	I2C_disableModule(myI2C0_BASE);
 	I2C_initController(myI2C0_BASE, DEVICE_SYSCLK_FREQ, myI2C0_BITRATE, I2C_DUTYCYCLE_33);
 	I2C_setConfig(myI2C0_BASE, I2C_CONTROLLER_SEND_MODE);

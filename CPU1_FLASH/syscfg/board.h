@@ -211,20 +211,20 @@ extern "C"
 #define Key4_GPIO_PIN_CONFIG GPIO_40_GPIO40
 
 //
-// I2CA -> myI2C0 Pinmux
+// I2CA -> I2C0 Pinmux
 //
 //
 // I2CA_SDA - GPIO Settings
 //
 #define GPIO_PIN_I2CA_SDA 26
-#define myI2C0_I2CSDA_GPIO 26
-#define myI2C0_I2CSDA_PIN_CONFIG GPIO_26_I2CA_SDA
+#define I2C0_I2CSDA_GPIO 26
+#define I2C0_I2CSDA_PIN_CONFIG GPIO_26_I2CA_SDA
 //
 // I2CA_SCL - GPIO Settings
 //
 #define GPIO_PIN_I2CA_SCL 27
-#define myI2C0_I2CSCL_GPIO 27
-#define myI2C0_I2CSCL_PIN_CONFIG GPIO_27_I2CA_SCL
+#define I2C0_I2CSCL_GPIO 27
+#define I2C0_I2CSCL_PIN_CONFIG GPIO_27_I2CA_SCL
 
 //
 // SCIA -> SCI0 Pinmux
@@ -503,12 +503,12 @@ void Key4_init();
 // I2C Configurations
 //
 //*****************************************************************************
-#define myI2C0_BASE I2CA_BASE
-#define myI2C0_BITRATE 400000
-#define myI2C0_TARGET_ADDRESS 0
-#define myI2C0_OWN_ADDRESS 0
-#define myI2C0_MODULE_CLOCK_FREQUENCY 10000000
-void myI2C0_init();
+#define I2C0_BASE I2CA_BASE
+#define I2C0_BITRATE 400000
+#define I2C0_TARGET_ADDRESS 0
+#define I2C0_OWN_ADDRESS 0
+#define I2C0_MODULE_CLOCK_FREQUENCY 10000000
+void I2C0_init();
 
 //*****************************************************************************
 //

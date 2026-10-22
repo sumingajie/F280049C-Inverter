@@ -4,6 +4,7 @@
 #include "MySCI.h"
 #include "Key.h"
 #include "MyADC.h"
+#include "OLED.h"
 //定时器1,2不需要软件清零，由硬件自动置位其标志位为TIF
 uint16_t adc_1[6],adc_2[6],adc_3[6];
 float32_t adc1,adc2,adc3,adc4,adc5,adc6;
@@ -21,6 +22,7 @@ void main(void)
    Board_init(); //外设初始化
    SysCtl_enablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);
    Key_Init();
+   OLED_Init();
 // MySCI_Init(&SCI0,(void *)SCI0_BASE);
    EPWM_setCounterCompareValue(PWM1_BASE,EPWM_COUNTER_COMPARE_A,PWM1_CMPA);
    EPWM_setCounterCompareValue(PWM1_BASE,EPWM_COUNTER_COMPARE_B,PWM1_CMPB);
@@ -32,8 +34,11 @@ void main(void)
    EPWM_setCounterCompareValue(PWM3_BASE,EPWM_COUNTER_COMPARE_B,PWM3_CMPB);
    CPUTimer_startTimer(CPUTIMER0_BASE);//打开定时器中断
    Interrupt_enableGlobal();//启动CPU总中断
+   OLED_Printf(0, 0, OLED_8X16, "love me");
+   OLED_Update();
     while(1)
     { 
+    
       // MyADC_TestTriggerAll(adc_1,adc_2,adc_3);
         Key_Num=Key_Check(3,Key_Single);
         if(Key_Num == 1)

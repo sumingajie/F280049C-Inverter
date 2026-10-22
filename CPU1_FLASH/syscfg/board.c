@@ -182,15 +182,15 @@ void PinMux_init()
 	// GPIO40 -> Key4 Pinmux
 	GPIO_setPinConfig(GPIO_40_GPIO40);
 	//
-	// I2CA -> myI2C0 Pinmux
+	// I2CA -> I2C0 Pinmux
 	//
-	GPIO_setPinConfig(myI2C0_I2CSDA_PIN_CONFIG);
-	GPIO_setPadConfig(myI2C0_I2CSDA_GPIO, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
-	GPIO_setQualificationMode(myI2C0_I2CSDA_GPIO, GPIO_QUAL_ASYNC);
+	GPIO_setPinConfig(I2C0_I2CSDA_PIN_CONFIG);
+	GPIO_setPadConfig(I2C0_I2CSDA_GPIO, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(I2C0_I2CSDA_GPIO, GPIO_QUAL_ASYNC);
 
-	GPIO_setPinConfig(myI2C0_I2CSCL_PIN_CONFIG);
-	GPIO_setPadConfig(myI2C0_I2CSCL_GPIO, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
-	GPIO_setQualificationMode(myI2C0_I2CSCL_GPIO, GPIO_QUAL_ASYNC);
+	GPIO_setPinConfig(I2C0_I2CSCL_PIN_CONFIG);
+	GPIO_setPadConfig(I2C0_I2CSCL_GPIO, GPIO_PIN_TYPE_STD | GPIO_PIN_TYPE_PULLUP);
+	GPIO_setQualificationMode(I2C0_I2CSCL_GPIO, GPIO_QUAL_ASYNC);
 
 	//
 	// SCIA -> SCI0 Pinmux
@@ -977,23 +977,22 @@ void Key4_init(){
 //
 //*****************************************************************************
 void I2C_init(){
-	myI2C0_init();
+	I2C0_init();
 }
 
-void myI2C0_init(){
-	I2C_disableModule(myI2C0_BASE);
-	I2C_initController(myI2C0_BASE, DEVICE_SYSCLK_FREQ, myI2C0_BITRATE, I2C_DUTYCYCLE_33);
-	I2C_setConfig(myI2C0_BASE, I2C_CONTROLLER_SEND_MODE);
-	I2C_disableLoopback(myI2C0_BASE);
-	I2C_setOwnAddress(myI2C0_BASE, myI2C0_OWN_ADDRESS);
-	I2C_setTargetAddress(myI2C0_BASE, myI2C0_TARGET_ADDRESS);
-	I2C_setBitCount(myI2C0_BASE, I2C_BITCOUNT_1);
-	I2C_setDataCount(myI2C0_BASE, 1);
-	I2C_setAddressMode(myI2C0_BASE, I2C_ADDR_MODE_7BITS);
-	I2C_enableFIFO(myI2C0_BASE);
-	I2C_setFIFOInterruptLevel(myI2C0_BASE, I2C_FIFO_TXEMPTY, I2C_FIFO_RXEMPTY);
-	I2C_setEmulationMode(myI2C0_BASE, I2C_EMULATION_STOP_SCL_LOW);
-	I2C_enableModule(myI2C0_BASE);
+void I2C0_init(){
+	I2C_disableModule(I2C0_BASE);
+	I2C_initController(I2C0_BASE, DEVICE_SYSCLK_FREQ, I2C0_BITRATE, I2C_DUTYCYCLE_33);
+	I2C_setConfig(I2C0_BASE, I2C_CONTROLLER_SEND_MODE);
+	I2C_disableLoopback(I2C0_BASE);
+	I2C_setOwnAddress(I2C0_BASE, I2C0_OWN_ADDRESS);
+	I2C_setTargetAddress(I2C0_BASE, I2C0_TARGET_ADDRESS);
+	I2C_setBitCount(I2C0_BASE, I2C_BITCOUNT_8);
+	I2C_setDataCount(I2C0_BASE, 1);
+	I2C_setAddressMode(I2C0_BASE, I2C_ADDR_MODE_7BITS);
+	I2C_enableFIFO(I2C0_BASE);
+	I2C_setEmulationMode(I2C0_BASE, I2C_EMULATION_STOP_SCL_LOW);
+	I2C_enableModule(I2C0_BASE);
 }
 
 //*****************************************************************************

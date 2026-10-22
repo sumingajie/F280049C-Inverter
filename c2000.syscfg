@@ -246,7 +246,9 @@ gpio6.$name           = "Key4";
 gpio6.padConfig       = "PULLUP";
 gpio6.gpioPin.$assign = "GPIO40";
 
-i2c1.$name                  = "myI2C0";
+i2c1.useInterrupts          = false;
+i2c1.$name                  = "I2C0";
+i2c1.bitCount               = "I2C_BITCOUNT_8";
 i2c1.i2c.$assign            = "I2CA";
 i2c1.i2c.i2c_sdaPin.$assign = "GPIO26";
 i2c1.i2c.i2c_sclPin.$assign = "GPIO27";

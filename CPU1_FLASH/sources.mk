@@ -121,5 +121,6 @@ SUBDIRS := \
 . \
 Algo/Src \
 Bsp/Src \
+Hardware/Src \
 device \
 
