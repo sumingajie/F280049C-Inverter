@@ -245,9 +245,13 @@ void ADC0_init(){
 	//
 	// SOC Configuration: Setup ADC EPWM channel and trigger settings
 	//
-	// Disables SOC burst mode.
+	// Enables SOC burst mode.
 	//
-	ADC_disableBurstMode(ADC0_BASE);
+	ADC_enableBurstMode(ADC0_BASE);
+	//
+	// Set SOC burst mode.
+	//
+	ADC_setBurstModeConfig(ADC0_BASE, ADC_TRIGGER_EPWM1_SOCA, 6);
 	//
 	// Sets the priority mode of the SOCs.
 	//
@@ -258,12 +262,12 @@ void ADC0_init(){
 	//
 	// Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
 	// 	  	SOC number		: 0
-	//	  	Trigger			: ADC_TRIGGER_SW_ONLY
+	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN3
 	//	 	Sample Window	: 20 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN3, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN3, 20U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER0, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 1 Configuration
@@ -271,12 +275,12 @@ void ADC0_init(){
 	//
 	// Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
 	// 	  	SOC number		: 1
-	//	  	Trigger			: ADC_TRIGGER_SW_ONLY
+	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN4
 	//	 	Sample Window	: 20 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN4, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN4, 20U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER1, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 2 Configuration
@@ -284,12 +288,12 @@ void ADC0_init(){
 	//
 	// Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
 	// 	  	SOC number		: 2
-	//	  	Trigger			: ADC_TRIGGER_SW_ONLY
+	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN5
 	//	 	Sample Window	: 20 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN5, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN5, 20U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER2, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 3 Configuration
@@ -297,12 +301,12 @@ void ADC0_init(){
 	//
 	// Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
 	// 	  	SOC number		: 3
-	//	  	Trigger			: ADC_TRIGGER_SW_ONLY
+	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN6
 	//	 	Sample Window	: 20 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN6, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN6, 20U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER3, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 4 Configuration
@@ -310,12 +314,12 @@ void ADC0_init(){
 	//
 	// Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
 	// 	  	SOC number		: 4
-	//	  	Trigger			: ADC_TRIGGER_SW_ONLY
+	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN8
 	//	 	Sample Window	: 20 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN8, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN8, 20U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER4, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 5 Configuration
@@ -323,12 +327,12 @@ void ADC0_init(){
 	//
 	// Configures a start-of-conversion (SOC) in the ADC and its interrupt SOC trigger.
 	// 	  	SOC number		: 5
-	//	  	Trigger			: ADC_TRIGGER_SW_ONLY
+	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN9
 	//	 	Sample Window	: 20 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_SW_ONLY, ADC_CH_ADCIN9, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN9, 20U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER5, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// ADC Interrupt 1 Configuration
@@ -692,9 +696,9 @@ void EPWM_init(){
     EPWM_setFallingEdgeDelayCount(PWM1_BASE, 20);	
     EPWM_setDeadBandControlShadowLoadMode(PWM1_BASE, EPWM_DB_LOAD_ON_CNTR_ZERO);	
     EPWM_disableDeadBandControlShadowLoadMode(PWM1_BASE);	
-    EPWM_enableInterrupt(PWM1_BASE);	
-    EPWM_setInterruptSource(PWM1_BASE, EPWM_INT_TBCTR_ZERO);	
-    EPWM_setInterruptEventCount(PWM1_BASE, 1);	
+    EPWM_enableADCTrigger(PWM1_BASE, EPWM_SOC_A);	
+    EPWM_setADCTriggerSource(PWM1_BASE, EPWM_SOC_A, EPWM_SOC_TBCTR_ZERO);	
+    EPWM_setADCTriggerEventPrescale(PWM1_BASE, EPWM_SOC_A, 1);	
     EPWM_setClockPrescaler(PWM2_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
     EPWM_setTimeBasePeriod(PWM2_BASE, 5000);	
     EPWM_setTimeBaseCounter(PWM2_BASE, 0);	
@@ -991,15 +995,15 @@ void myI2C0_init(){
 //*****************************************************************************
 void INTERRUPT_init(){
 	
+	// Interrupt Settings for INT_ADC0_1
+	// ISR need to be defined for the registered interrupts
+	Interrupt_register(INT_ADC0_1, &INT_ADC0_1_ISR);
+	Interrupt_enable(INT_ADC0_1);
+	
 	// Interrupt Settings for INT_Key_Timer
 	// ISR need to be defined for the registered interrupts
 	Interrupt_register(INT_Key_Timer, &INT_Key_Timer_ISR);
 	Interrupt_enable(INT_Key_Timer);
-	
-	// Interrupt Settings for INT_PWM1
-	// ISR need to be defined for the registered interrupts
-	Interrupt_register(INT_PWM1, &INT_PWM1_ISR);
-	Interrupt_enable(INT_PWM1);
 	
 	// Interrupt Settings for INT_SCI0_RX
 	// ISR need to be defined for the registered interrupts

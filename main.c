@@ -34,7 +34,7 @@ void main(void)
    Interrupt_enableGlobal();//启动CPU总中断
     while(1)
     { 
-      MyADC_TestTriggerAll(adc_1,adc_2,adc_3);
+      // MyADC_TestTriggerAll(adc_1,adc_2,adc_3);
         Key_Num=Key_Check(3,Key_Single);
         if(Key_Num == 1)
         {
@@ -55,9 +55,19 @@ void test_fun()
 */
 
 //PWM中断模板
-__interrupt void INT_PWM1_ISR(void)
+// __interrupt void INT_PWM1_ISR(void)
+// {
+//    //  GPIO_togglePin(LED1);
+//    EPWM_clearEventTriggerInterruptFlag(PWM1_BASE);
+//    Interrupt_clearACKGroup(INT_PWM1_INTERRUPT_ACK_GROUP);
+// }
+
+__interrupt void INT_ADC0_1_ISR(void)
 {
-   //  GPIO_togglePin(LED1);
-   EPWM_clearEventTriggerInterruptFlag(PWM1_BASE);
-   Interrupt_clearACKGroup(INT_PWM1_INTERRUPT_ACK_GROUP);
+
+   MyADC_ReadAllSoc(ADC_Rank_0, adc_1);
+   MyADC_ReadAllSoc(ADC_Rank_1, adc_2);
+   MyADC_ReadAllSoc(ADC_Rank_2, adc_3);
+   ADC_clearInterruptStatus(ADC0_BASE, ADC_INT_NUMBER1);
+   Interrupt_clearACKGroup(INT_ADC0_1_INTERRUPT_ACK_GROUP);
 }

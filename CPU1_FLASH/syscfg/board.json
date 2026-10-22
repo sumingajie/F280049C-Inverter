@@ -1,12 +1,12 @@
 {
     "interruptInfo" : [
         {
-            "interruptName": "INT_Key_Timer",
-            "interruptHandler": "INT_Key_Timer_ISR"
+            "interruptName": "INT_ADC0_1",
+            "interruptHandler": "INT_ADC0_1_ISR"
         },
         {
-            "interruptName": "INT_PWM1",
-            "interruptHandler": "INT_PWM1_ISR"
+            "interruptName": "INT_Key_Timer",
+            "interruptHandler": "INT_Key_Timer_ISR"
         },
         {
             "interruptName": "INT_SCI0_RX",
