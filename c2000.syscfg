@@ -96,6 +96,15 @@ adc2.interruptPulseMode  = "ADC_PULSE_END_OF_CONV";
 adc2.enabledInts         = ["ADC_INT_NUMBER1"];
 adc2.interrupt1SOCSource = "ADC_SOC_NUMBER5";
 adc2.enableInterrupt1    = true;
+adc2.enableBurstMode     = true;
+adc2.burstTrigger        = "ADC_TRIGGER_EPWM1_SOCA";
+adc2.burstSize           = 5;
+adc2.soc0Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc2.soc1Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc2.soc2Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc2.soc3Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc2.soc4Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc2.soc5Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
 
 adc3.$name               = "ADC2";
 adc3.adcBase             = "ADCC_BASE";
@@ -116,6 +125,15 @@ adc3.interruptPulseMode  = "ADC_PULSE_END_OF_CONV";
 adc3.enabledInts         = ["ADC_INT_NUMBER1"];
 adc3.interrupt1SOCSource = "ADC_SOC_NUMBER5";
 adc3.enableInterrupt1    = true;
+adc3.enableBurstMode     = true;
+adc3.burstTrigger        = "ADC_TRIGGER_EPWM1_SOCA";
+adc3.burstSize           = 5;
+adc3.soc0Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc3.soc1Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc3.soc2Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc3.soc3Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc3.soc4Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
+adc3.soc5Trigger         = "ADC_TRIGGER_EPWM1_SOCA";
 
 asysctl.analogReferenceVoltage = "1P65";
 
