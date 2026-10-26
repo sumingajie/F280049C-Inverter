@@ -113,6 +113,8 @@ main.obj: D:/project/Power/TI/F280049C/Hardware/Inc/OLED.h
 main.obj: D:/project/Power/TI/F280049C/Hardware/Inc/OLED_Data.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyI2C.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h
+main.obj: D:/project/Power/TI/F280049C/device/driverlib/epwm.h
 
 ../main.c:
 
@@ -339,4 +341,8 @@ D:/project/Power/TI/F280049C/Hardware/Inc/OLED_Data.h:
 D:/project/Power/TI/F280049C/Bsp/Inc/MyI2C.h:
 
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h:
+
+D:/project/Power/TI/F280049C/device/driverlib/epwm.h:
 
