@@ -4,6 +4,7 @@
 #include "MySCI.h"
 #include "Key.h"
 #include "MyADC.h"
+#include "MyDAC.h"
 #include "OLED.h"
 //定时器1,2不需要软件清零，由硬件自动置位其标志位为TIF
 uint16_t adc_1[6],adc_2[6],adc_3[6];
@@ -36,10 +37,10 @@ void main(void)
    Interrupt_enableGlobal();//启动CPU总中断
    OLED_Printf(0, 0, OLED_8X16, "love me");
    OLED_Update();
+   MyDAC_SetValue(DAC1_BASE,1500);
+   MyDAC_SetValue(DAC2_BASE,2500);
     while(1)
     { 
-    
-      // MyADC_TestTriggerAll(adc_1,adc_2,adc_3);
         Key_Num=Key_Check(3,Key_Single);
         if(Key_Num == 1)
         {

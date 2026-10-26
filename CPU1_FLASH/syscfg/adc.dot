@@ -107,103 +107,103 @@ digraph {
           
         adca_ADC_TRIGGER_EPWM1_SOCA[label="ADCA"  fontsize="40" fillcolor="white" color="white" pos="24.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc0[label="soc0 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="20.500" pos="37.250,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc0[label="soc0 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="22.000" pos="38.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc1[label="soc1 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="20.500" pos="57.750,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc1[label="soc1 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="22.000" pos="60.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc2[label="soc2 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="20.500" pos="78.250,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc2[label="soc2 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="20.500" pos="81.250,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc3[label="soc3 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="20.500" pos="98.750,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc3[label="soc3 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="22.000" pos="102.500,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc4[label="soc4 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="20.500" pos="119.250,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc4[label="soc4 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="22.000" pos="124.500,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc5[label="soc5 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="20.500" pos="139.750,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc5[label="soc5 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="22.000" pos="146.500,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc6[label="soc6 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="155.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc6[label="soc6 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="163.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc7[label="soc7 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="166.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc7[label="soc7 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="174.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc8[label="soc8 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="177.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc8[label="soc8 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="185.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc9[label="soc9 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="188.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc9[label="soc9 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="196.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc10[label="soc10 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="199.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc10[label="soc10 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="207.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc11[label="soc11 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="210.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc11[label="soc11 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="218.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc12[label="soc12 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="221.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc12[label="soc12 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="229.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc13[label="soc13 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="232.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc13[label="soc13 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="240.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc14[label="soc14 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="243.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc14[label="soc14 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="251.000,-9.000!"]
           
-        adca_ADC_TRIGGER_EPWM1_SOCA_soc15[label="soc15 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="254.500,-9.000!"]
+        adca_ADC_TRIGGER_EPWM1_SOCA_soc15[label="soc15 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#FFA0A0" width="11.000" pos="262.000,-9.000!"]
           
         adcb_ADC_TRIGGER_EPWM1_SOCA[label="ADCB"  fontsize="40" fillcolor="white" color="white" pos="24.000,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc0[label="soc0 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="20.500" pos="37.250,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc0[label="soc0 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="22.000" pos="38.000,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc1[label="soc1 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="20.500" pos="57.750,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc1[label="soc1 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="22.000" pos="60.000,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc2[label="soc2 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="20.500" pos="78.250,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc2[label="soc2 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="22.000" pos="82.000,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc3[label="soc3 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="20.500" pos="98.750,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc3[label="soc3 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="22.000" pos="104.000,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc4[label="soc4 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="20.500" pos="119.250,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc4[label="soc4 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="22.000" pos="126.000,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc5[label="soc5 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="20.500" pos="139.750,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc5[label="soc5 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="22.000" pos="148.000,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc6[label="soc6 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="155.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc6[label="soc6 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="164.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc7[label="soc7 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="166.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc7[label="soc7 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="175.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc8[label="soc8 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="177.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc8[label="soc8 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="186.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc9[label="soc9 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="188.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc9[label="soc9 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="197.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc10[label="soc10 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="199.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc10[label="soc10 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="208.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc11[label="soc11 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="210.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc11[label="soc11 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="219.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc12[label="soc12 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="221.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc12[label="soc12 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="230.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc13[label="soc13 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="232.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc13[label="soc13 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="241.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc14[label="soc14 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="243.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc14[label="soc14 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="252.500,-12.000!"]
           
-        adcb_ADC_TRIGGER_EPWM1_SOCA_soc15[label="soc15 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="254.500,-12.000!"]
+        adcb_ADC_TRIGGER_EPWM1_SOCA_soc15[label="soc15 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0FFA0" width="11.000" pos="263.500,-12.000!"]
           
         adcc_ADC_TRIGGER_EPWM1_SOCA[label="ADCC"  fontsize="40" fillcolor="white" color="white" pos="24.000,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc0[label="soc0 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="20.500" pos="37.250,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc0[label="soc0 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="22.000" pos="38.000,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc1[label="soc1 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="20.500" pos="57.750,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc1[label="soc1 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="22.000" pos="60.000,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc2[label="soc2 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="20.500" pos="78.250,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc2[label="soc2 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="22.000" pos="82.000,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc3[label="soc3 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="20.500" pos="98.750,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc3[label="soc3 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="22.000" pos="104.000,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc4[label="soc4 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="20.500" pos="119.250,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc4[label="soc4 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="22.000" pos="126.000,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc5[label="soc5 (S+H[SYSCLK]: 20, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="20.500" pos="139.750,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc5[label="soc5 (S+H[SYSCLK]: 23, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="22.000" pos="148.000,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc6[label="soc6 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="155.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc6[label="soc6 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="164.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc7[label="soc7 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="166.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc7[label="soc7 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="175.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc8[label="soc8 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="177.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc8[label="soc8 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="186.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc9[label="soc9 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="188.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc9[label="soc9 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="197.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc10[label="soc10 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="199.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc10[label="soc10 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="208.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc11[label="soc11 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="210.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc11[label="soc11 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="219.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc12[label="soc12 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="221.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc12[label="soc12 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="230.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc13[label="soc13 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="232.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc13[label="soc13 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="241.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc14[label="soc14 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="243.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc14[label="soc14 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="252.500,-15.000!"]
           
-        adcc_ADC_TRIGGER_EPWM1_SOCA_soc15[label="soc15 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="254.500,-15.000!"]
+        adcc_ADC_TRIGGER_EPWM1_SOCA_soc15[label="soc15 (S+H[SYSCLK]: 1, Conv[SYSCLK]: 21)" fillcolor="#A0A0FF" width="11.000" pos="263.500,-15.000!"]
 }

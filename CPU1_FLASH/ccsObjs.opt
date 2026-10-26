@@ -7,6 +7,7 @@
 "./Algo/Src/Sin.obj"
 "./Bsp/Src/Key.obj"
 "./Bsp/Src/MyADC.obj"
+"./Bsp/Src/MyDAC.obj"
 "./Bsp/Src/MyI2C.obj"
 "./Bsp/Src/MySCI.obj"
 "./Hardware/Src/OLED.obj"

@@ -47,7 +47,7 @@
 //
 //*****************************************************************************
 //
-// Input Clock to SYSPLL (OSCCLK)	= 10.00 MHz    (INTOSC2 provides OSCCLK)
+// Input Clock to SYSPLL (OSCCLK)	= 20.00 MHz    (XTAL provides OSCCLK)
 //
 //##### SYSPLL ENABLED #####
 //
@@ -63,17 +63,17 @@
 //
 //*****************************************************************************
 //
-//	Input Clock to SYSPLL (OSCCLK) = INTOSC2 = 10.00 MHz
+//	Input Clock to SYSPLL (OSCCLK) = XTAL = 20.00 MHz
 //
-#define DEVICE_OSCSRC_FREQ          10000000U
+#define DEVICE_OSCSRC_FREQ          20000000U
 //
 // Define to pass to SysCtl_setClock(). Will configure the clock as follows:
 // SYSPLL ENABLED
-// SYSCLK = 100.00 MHz = 10.00 MHz (OSCCLK) * (20 (IMULT) + 0 (FMULT)) / (1 (ODIV) * 2 (SYSCLKDIVSEL))
-#define DEVICE_SYSCLK_FREQ          ((DEVICE_OSCSRC_FREQ * (20 + 0)) / (1 * 2))
+// SYSCLK = 100.00 MHz = 20.00 MHz (OSCCLK) * (20 (IMULT) + 0 (FMULT)) / (2 (ODIV) * 2 (SYSCLKDIVSEL))
+#define DEVICE_SYSCLK_FREQ          ((DEVICE_OSCSRC_FREQ * (20 + 0)) / (2 * 2))
 //
-#define DEVICE_SETCLOCK_CFG         (SYSCTL_OSCSRC_OSC2 | SYSCTL_IMULT(20) | \
-									 SYSCTL_FMULT_NONE | SYSCTL_ODIV(1)  | \
+#define DEVICE_SETCLOCK_CFG         (SYSCTL_OSCSRC_XTAL | SYSCTL_IMULT(20) | \
+									 SYSCTL_FMULT_NONE | SYSCTL_ODIV(2)  | \
 									 SYSCTL_SYSDIV(2)| SYSCTL_PLL_ENABLE)
 
 //

@@ -52,6 +52,7 @@ void Board_init()
 	ASYSCTL_init();
 	ADC_init();
 	CPUTIMER_init();
+	DAC_init();
 	// DC-DC Initialization:
 	// The procedure to enable the internal DC-DC regulator should be completed
 	// prior to other initialization functions. This is in order for the
@@ -264,10 +265,10 @@ void ADC0_init(){
 	// 	  	SOC number		: 0
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN3
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN3, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN3, 23U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER0, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 1 Configuration
@@ -277,10 +278,10 @@ void ADC0_init(){
 	// 	  	SOC number		: 1
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN4
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN4, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN4, 23U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER1, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 2 Configuration
@@ -303,10 +304,10 @@ void ADC0_init(){
 	// 	  	SOC number		: 3
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN6
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN6, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN6, 23U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER3, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 4 Configuration
@@ -316,10 +317,10 @@ void ADC0_init(){
 	// 	  	SOC number		: 4
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN8
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN8, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN8, 23U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER4, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 5 Configuration
@@ -329,10 +330,10 @@ void ADC0_init(){
 	// 	  	SOC number		: 5
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN9
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN9, 20U);
+	ADC_setupSOC(ADC0_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN9, 23U);
 	ADC_setInterruptSOCTrigger(ADC0_BASE, ADC_SOC_NUMBER5, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// ADC Interrupt 1 Configuration
@@ -394,10 +395,10 @@ void ADC1_init(){
 	// 	  	SOC number		: 0
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN0
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN0, 20U);
+	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN0, 23U);
 	ADC_setInterruptSOCTrigger(ADC1_BASE, ADC_SOC_NUMBER0, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 1 Configuration
@@ -407,10 +408,10 @@ void ADC1_init(){
 	// 	  	SOC number		: 1
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN1
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN1, 20U);
+	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN1, 23U);
 	ADC_setInterruptSOCTrigger(ADC1_BASE, ADC_SOC_NUMBER1, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 2 Configuration
@@ -420,10 +421,10 @@ void ADC1_init(){
 	// 	  	SOC number		: 2
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN2
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN2, 20U);
+	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN2, 23U);
 	ADC_setInterruptSOCTrigger(ADC1_BASE, ADC_SOC_NUMBER2, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 3 Configuration
@@ -433,10 +434,10 @@ void ADC1_init(){
 	// 	  	SOC number		: 3
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN3
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN3, 20U);
+	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN3, 23U);
 	ADC_setInterruptSOCTrigger(ADC1_BASE, ADC_SOC_NUMBER3, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 4 Configuration
@@ -446,10 +447,10 @@ void ADC1_init(){
 	// 	  	SOC number		: 4
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN4
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN4, 20U);
+	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN4, 23U);
 	ADC_setInterruptSOCTrigger(ADC1_BASE, ADC_SOC_NUMBER4, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 5 Configuration
@@ -459,10 +460,10 @@ void ADC1_init(){
 	// 	  	SOC number		: 5
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN6
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN6, 20U);
+	ADC_setupSOC(ADC1_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN6, 23U);
 	ADC_setInterruptSOCTrigger(ADC1_BASE, ADC_SOC_NUMBER5, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// ADC Interrupt 1 Configuration
@@ -524,10 +525,10 @@ void ADC2_init(){
 	// 	  	SOC number		: 0
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN0
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN0, 20U);
+	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER0, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN0, 23U);
 	ADC_setInterruptSOCTrigger(ADC2_BASE, ADC_SOC_NUMBER0, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 1 Configuration
@@ -537,10 +538,10 @@ void ADC2_init(){
 	// 	  	SOC number		: 1
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN1
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN1, 20U);
+	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER1, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN1, 23U);
 	ADC_setInterruptSOCTrigger(ADC2_BASE, ADC_SOC_NUMBER1, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 2 Configuration
@@ -550,10 +551,10 @@ void ADC2_init(){
 	// 	  	SOC number		: 2
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN2
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN2, 20U);
+	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER2, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN2, 23U);
 	ADC_setInterruptSOCTrigger(ADC2_BASE, ADC_SOC_NUMBER2, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 3 Configuration
@@ -563,10 +564,10 @@ void ADC2_init(){
 	// 	  	SOC number		: 3
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN3
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN3, 20U);
+	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER3, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN3, 23U);
 	ADC_setInterruptSOCTrigger(ADC2_BASE, ADC_SOC_NUMBER3, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 4 Configuration
@@ -576,10 +577,10 @@ void ADC2_init(){
 	// 	  	SOC number		: 4
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN4
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN4, 20U);
+	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER4, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN4, 23U);
 	ADC_setInterruptSOCTrigger(ADC2_BASE, ADC_SOC_NUMBER4, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// Start of Conversion 5 Configuration
@@ -589,10 +590,10 @@ void ADC2_init(){
 	// 	  	SOC number		: 5
 	//	  	Trigger			: ADC_TRIGGER_EPWM1_SOCA
 	//	  	Channel			: ADC_CH_ADCIN5
-	//	 	Sample Window	: 20 SYSCLK cycles
+	//	 	Sample Window	: 23 SYSCLK cycles
 	//		Interrupt Trigger: ADC_INT_SOC_TRIGGER_NONE
 	//
-	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN5, 20U);
+	ADC_setupSOC(ADC2_BASE, ADC_SOC_NUMBER5, ADC_TRIGGER_EPWM1_SOCA, ADC_CH_ADCIN5, 23U);
 	ADC_setInterruptSOCTrigger(ADC2_BASE, ADC_SOC_NUMBER5, ADC_INT_SOC_TRIGGER_NONE);
 	//
 	// ADC Interrupt 1 Configuration
@@ -647,6 +648,71 @@ void Key_Timer_init(){
 
 //*****************************************************************************
 //
+// DAC Configurations
+//
+//*****************************************************************************
+void DAC_init(){
+	DAC1_init();
+	DAC2_init();
+}
+
+void DAC1_init(){
+	//
+	// Set DAC reference voltage.
+	//
+	DAC_setReferenceVoltage(DAC1_BASE, DAC_REF_ADC_VREFHI);
+	//
+	// Set DAC gain mode.
+	//
+	DAC_setGainMode(DAC1_BASE, DAC_GAIN_ONE);
+	//
+	// Set DAC load mode.
+	//
+	DAC_setLoadMode(DAC1_BASE, DAC_LOAD_SYSCLK);
+	//
+	// Enable the DAC output
+	//
+	DAC_enableOutput(DAC1_BASE);
+	//
+	// Set the DAC shadow output
+	//
+	DAC_setShadowValue(DAC1_BASE, 1000U);
+
+	//
+	// Delay for buffered DAC to power up.
+	//
+	DEVICE_DELAY_US(500);
+}
+void DAC2_init(){
+	//
+	// Set DAC reference voltage.
+	//
+	DAC_setReferenceVoltage(DAC2_BASE, DAC_REF_ADC_VREFHI);
+	//
+	// Set DAC gain mode.
+	//
+	DAC_setGainMode(DAC2_BASE, DAC_GAIN_ONE);
+	//
+	// Set DAC load mode.
+	//
+	DAC_setLoadMode(DAC2_BASE, DAC_LOAD_SYSCLK);
+	//
+	// Enable the DAC output
+	//
+	DAC_enableOutput(DAC2_BASE);
+	//
+	// Set the DAC shadow output
+	//
+	DAC_setShadowValue(DAC2_BASE, 2000U);
+
+	//
+	// Delay for buffered DAC to power up.
+	//
+	DEVICE_DELAY_US(500);
+}
+
+//*****************************************************************************
+//
 // DCDC Configurations
 //
 //*****************************************************************************
@@ -670,7 +736,7 @@ void DC_DC_init(){
 //*****************************************************************************
 void EPWM_init(){
     EPWM_setClockPrescaler(PWM1_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
-    EPWM_setTimeBasePeriod(PWM1_BASE, 5000);	
+    EPWM_setTimeBasePeriod(PWM1_BASE, 10000);	
     EPWM_setTimeBaseCounter(PWM1_BASE, 0);	
     EPWM_setTimeBaseCounterMode(PWM1_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
     EPWM_disablePhaseShiftLoad(PWM1_BASE);	
@@ -708,7 +774,7 @@ void EPWM_init(){
     EPWM_setADCTriggerSource(PWM1_BASE, EPWM_SOC_A, EPWM_SOC_TBCTR_ZERO);	
     EPWM_setADCTriggerEventPrescale(PWM1_BASE, EPWM_SOC_A, 1);	
     EPWM_setClockPrescaler(PWM2_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
-    EPWM_setTimeBasePeriod(PWM2_BASE, 5000);	
+    EPWM_setTimeBasePeriod(PWM2_BASE, 10000);	
     EPWM_setTimeBaseCounter(PWM2_BASE, 0);	
     EPWM_setTimeBaseCounterMode(PWM2_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
     EPWM_disablePhaseShiftLoad(PWM2_BASE);	
@@ -738,7 +804,7 @@ void EPWM_init(){
     EPWM_setDeadBandControlShadowLoadMode(PWM2_BASE, EPWM_DB_LOAD_ON_CNTR_ZERO);	
     EPWM_disableDeadBandControlShadowLoadMode(PWM2_BASE);	
     EPWM_setClockPrescaler(PWM3_BASE, EPWM_CLOCK_DIVIDER_1, EPWM_HSCLOCK_DIVIDER_1);	
-    EPWM_setTimeBasePeriod(PWM3_BASE, 5000);	
+    EPWM_setTimeBasePeriod(PWM3_BASE, 10000);	
     EPWM_setTimeBaseCounter(PWM3_BASE, 0);	
     EPWM_setTimeBaseCounterMode(PWM3_BASE, EPWM_COUNTER_MODE_UP_DOWN);	
     EPWM_disablePhaseShiftLoad(PWM3_BASE);	

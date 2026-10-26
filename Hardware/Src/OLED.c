@@ -115,7 +115,7 @@ void OLED_WriteData(uint8_t *Data, uint8_t Count)
   * 说    明：使用前，需要调用此初始化函数
   */
 void OLED_Init(void)
-{
+{  //注意Flash空间不够的问题,到对应段进行拼接即可
    DEVICE_DELAY_US(200);//初始化需要延迟来确保时序正确
 	MyI2C_Init(&OLED,I2C0_BASE, 0x3C);
 	/*写入一系列的命令，对OLED进行初始化配置*/
