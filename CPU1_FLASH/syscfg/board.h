@@ -105,86 +105,6 @@ extern "C"
 #define GPIO_PIN_EPWM3_B 5
 #define PWM3_EPWMB_GPIO 5
 #define PWM3_EPWMB_PIN_CONFIG GPIO_5_EPWM3_B
-
-//
-// EPWM4 -> PWM4 Pinmux
-//
-//
-// EPWM4_A - GPIO Settings
-//
-#define GPIO_PIN_EPWM4_A 6
-#define PWM4_EPWMA_GPIO 6
-#define PWM4_EPWMA_PIN_CONFIG GPIO_6_EPWM4_A
-//
-// EPWM4_B - GPIO Settings
-//
-#define GPIO_PIN_EPWM4_B 7
-#define PWM4_EPWMB_GPIO 7
-#define PWM4_EPWMB_PIN_CONFIG GPIO_7_EPWM4_B
-
-//
-// EPWM5 -> PWM5 Pinmux
-//
-//
-// EPWM5_A - GPIO Settings
-//
-#define GPIO_PIN_EPWM5_A 8
-#define PWM5_EPWMA_GPIO 8
-#define PWM5_EPWMA_PIN_CONFIG GPIO_8_EPWM5_A
-//
-// EPWM5_B - GPIO Settings
-//
-#define GPIO_PIN_EPWM5_B 9
-#define PWM5_EPWMB_GPIO 9
-#define PWM5_EPWMB_PIN_CONFIG GPIO_9_EPWM5_B
-
-//
-// EPWM6 -> PWM6 Pinmux
-//
-//
-// EPWM6_A - GPIO Settings
-//
-#define GPIO_PIN_EPWM6_A 10
-#define PWM6_EPWMA_GPIO 10
-#define PWM6_EPWMA_PIN_CONFIG GPIO_10_EPWM6_A
-//
-// EPWM6_B - GPIO Settings
-//
-#define GPIO_PIN_EPWM6_B 11
-#define PWM6_EPWMB_GPIO 11
-#define PWM6_EPWMB_PIN_CONFIG GPIO_11_EPWM6_B
-
-//
-// EPWM7 -> PWM7 Pinmux
-//
-//
-// EPWM7_A - GPIO Settings
-//
-#define GPIO_PIN_EPWM7_A 12
-#define PWM7_EPWMA_GPIO 12
-#define PWM7_EPWMA_PIN_CONFIG GPIO_12_EPWM7_A
-//
-// EPWM7_B - GPIO Settings
-//
-#define GPIO_PIN_EPWM7_B 13
-#define PWM7_EPWMB_GPIO 13
-#define PWM7_EPWMB_PIN_CONFIG GPIO_13_EPWM7_B
-
-//
-// EPWM8 -> PWM8 Pinmux
-//
-//
-// EPWM8_A - GPIO Settings
-//
-#define GPIO_PIN_EPWM8_A 14
-#define PWM8_EPWMA_GPIO 14
-#define PWM8_EPWMA_PIN_CONFIG GPIO_14_EPWM8_A
-//
-// EPWM8_B - GPIO Settings
-//
-#define GPIO_PIN_EPWM8_B 15
-#define PWM8_EPWMB_GPIO 15
-#define PWM8_EPWMB_PIN_CONFIG GPIO_15_EPWM8_B
 //
 // GPIO33 - GPIO Settings
 //
@@ -358,6 +278,24 @@ void ADC2_init();
 
 //*****************************************************************************
 //
+// CMPSS Configurations
+//
+//*****************************************************************************
+#define COMP1_BASE CMPSS1_BASE
+#define COMP1_H_BASE CMPSS1_BASE    
+#define COMP1_LOW_COMP_BASE CMPSS1_BASE    
+#define COMP1_CMPHPMUX_SELECT ASYSCTL_CMPHPMUX_SELECT_1
+#define COMP1_CMPLPMUX_SELECT ASYSCTL_CMPLPMUX_SELECT_1
+void COMP1_init();
+#define COMP2_BASE CMPSS2_BASE
+#define COMP2_H_BASE CMPSS2_BASE    
+#define COMP2_LOW_COMP_BASE CMPSS2_BASE    
+#define COMP2_CMPHPMUX_SELECT ASYSCTL_CMPHPMUX_SELECT_2
+#define COMP2_CMPLPMUX_SELECT ASYSCTL_CMPLPMUX_SELECT_2
+void COMP2_init();
+
+//*****************************************************************************
+//
 // CPUTIMER Configurations
 //
 //*****************************************************************************
@@ -389,25 +327,27 @@ void DAC2_init();
 #define PWM1_TBPRD 10000
 #define PWM1_COUNTER_MODE EPWM_COUNTER_MODE_UP_DOWN
 #define PWM1_TBPHS 0
-#define PWM1_CMPA 3000
-#define PWM1_CMPB 4000
+#define PWM1_CMPA 0
+#define PWM1_CMPB 0
 #define PWM1_CMPC 0
 #define PWM1_CMPD 0
 #define PWM1_DBRED 20
 #define PWM1_DBFED 20
 #define PWM1_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
 #define PWM1_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM1_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+#define PWM1_OSHT_SOURCES (EPWM_TZ_SIGNAL_DCAEVT1 | EPWM_TZ_SIGNAL_DCBEVT1)
+#define PWM1_CBC_SOURCES (EPWM_TZ_SIGNAL_DCAEVT2 | EPWM_TZ_SIGNAL_DCBEVT2)
+#define PWM1_INTERRUPT_SOURCE EPWM_INT_TBCTR_ZERO
 #define PWM2_BASE EPWM2_BASE
 #define PWM2_TBPRD 10000
 #define PWM2_COUNTER_MODE EPWM_COUNTER_MODE_UP_DOWN
 #define PWM2_TBPHS 0
-#define PWM2_CMPA 1000
-#define PWM2_CMPB 2000
+#define PWM2_CMPA 0
+#define PWM2_CMPB 0
 #define PWM2_CMPC 0
 #define PWM2_CMPD 0
-#define PWM2_DBRED 0
-#define PWM2_DBFED 0
+#define PWM2_DBRED 20
+#define PWM2_DBFED 20
 #define PWM2_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
 #define PWM2_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
 #define PWM2_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
@@ -415,80 +355,29 @@ void DAC2_init();
 #define PWM3_TBPRD 10000
 #define PWM3_COUNTER_MODE EPWM_COUNTER_MODE_UP_DOWN
 #define PWM3_TBPHS 0
-#define PWM3_CMPA 1500
-#define PWM3_CMPB 2500
+#define PWM3_CMPA 0
+#define PWM3_CMPB 0
 #define PWM3_CMPC 0
 #define PWM3_CMPD 0
-#define PWM3_DBRED 0
-#define PWM3_DBFED 0
+#define PWM3_DBRED 20
+#define PWM3_DBFED 20
 #define PWM3_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
 #define PWM3_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
+#define PWM3_OSHT_SOURCES (EPWM_TZ_SIGNAL_DCAEVT1 | EPWM_TZ_SIGNAL_DCBEVT1)
+#define PWM3_CBC_SOURCES (EPWM_TZ_SIGNAL_DCAEVT2 | EPWM_TZ_SIGNAL_DCBEVT2)
 #define PWM3_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
-#define PWM4_BASE EPWM4_BASE
-#define PWM4_TBPRD 0
-#define PWM4_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
-#define PWM4_TBPHS 0
-#define PWM4_CMPA 0
-#define PWM4_CMPB 0
-#define PWM4_CMPC 0
-#define PWM4_CMPD 0
-#define PWM4_DBRED 0
-#define PWM4_DBFED 0
-#define PWM4_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM4_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM4_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
-#define PWM5_BASE EPWM5_BASE
-#define PWM5_TBPRD 0
-#define PWM5_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
-#define PWM5_TBPHS 0
-#define PWM5_CMPA 0
-#define PWM5_CMPB 0
-#define PWM5_CMPC 0
-#define PWM5_CMPD 0
-#define PWM5_DBRED 0
-#define PWM5_DBFED 0
-#define PWM5_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM5_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM5_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
-#define PWM6_BASE EPWM6_BASE
-#define PWM6_TBPRD 0
-#define PWM6_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
-#define PWM6_TBPHS 0
-#define PWM6_CMPA 0
-#define PWM6_CMPB 0
-#define PWM6_CMPC 0
-#define PWM6_CMPD 0
-#define PWM6_DBRED 0
-#define PWM6_DBFED 0
-#define PWM6_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM6_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM6_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
-#define PWM7_BASE EPWM7_BASE
-#define PWM7_TBPRD 0
-#define PWM7_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
-#define PWM7_TBPHS 0
-#define PWM7_CMPA 0
-#define PWM7_CMPB 0
-#define PWM7_CMPC 0
-#define PWM7_CMPD 0
-#define PWM7_DBRED 0
-#define PWM7_DBFED 0
-#define PWM7_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM7_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM7_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
-#define PWM8_BASE EPWM8_BASE
-#define PWM8_TBPRD 0
-#define PWM8_COUNTER_MODE EPWM_COUNTER_MODE_STOP_FREEZE
-#define PWM8_TBPHS 0
-#define PWM8_CMPA 0
-#define PWM8_CMPB 0
-#define PWM8_CMPC 0
-#define PWM8_CMPD 0
-#define PWM8_DBRED 0
-#define PWM8_DBFED 0
-#define PWM8_TZA_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM8_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
-#define PWM8_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
+
+//*****************************************************************************
+//
+// EPWMXBAR Configurations
+//
+//*****************************************************************************
+void PWM_XBAR1_init();
+#define PWM_XBAR1 XBAR_TRIP4
+#define PWM_XBAR1_ENABLED_MUXES (XBAR_MUX00)
+void PWM_XBAR2_init();
+#define PWM_XBAR2 XBAR_TRIP5
+#define PWM_XBAR2_ENABLED_MUXES (XBAR_MUX02)
 
 //*****************************************************************************
 //
@@ -538,6 +427,12 @@ extern __interrupt void INT_ADC0_1_ISR(void);
 #define INT_Key_Timer_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP1
 extern __interrupt void INT_Key_Timer_ISR(void);
 
+// Interrupt Settings for INT_PWM1
+// ISR need to be defined for the registered interrupts
+#define INT_PWM1 INT_EPWM1
+#define INT_PWM1_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP3
+extern __interrupt void INT_PWM1_ISR(void);
+
 // Interrupt Settings for INT_SCI0_RX
 // ISR need to be defined for the registered interrupts
 #define INT_SCI0_RX INT_SCIA_RX
@@ -570,10 +465,12 @@ void SCI0_init();
 void	Board_init();
 void	ADC_init();
 void	ASYSCTL_init();
+void	CMPSS_init();
 void	CPUTIMER_init();
 void	DAC_init();
 void	DC_DC_init();
 void	EPWM_init();
+void	EPWMXBAR_init();
 void	GPIO_init();
 void	I2C_init();
 void	INTERRUPT_init();

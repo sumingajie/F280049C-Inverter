@@ -5,9 +5,9 @@ MyPwm_t g_pwm[TIMER_NUM+1];
 
 /* 基地址表，与 g_pwm[0]~[7] 一一对应 */
 static const uint32_t s_pwmBase[TIMER_NUM] =
-{
-    PWM1_BASE, PWM2_BASE, PWM3_BASE, PWM4_BASE,
-    PWM5_BASE, PWM6_BASE, PWM7_BASE, PWM8_BASE
+{ PWM1_BASE, PWM2_BASE, PWM3_BASE
+   // , PWM4_BASE,
+   //  PWM5_BASE, PWM6_BASE, PWM7_BASE, PWM8_BASE
 };
 
 /* ============================================================

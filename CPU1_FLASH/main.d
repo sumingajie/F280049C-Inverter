@@ -115,6 +115,7 @@ main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyI2C.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h
 main.obj: D:/project/Power/TI/F280049C/device/driverlib/epwm.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Comper.h
 
 ../main.c:
 
@@ -345,4 +346,6 @@ D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h:
 D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h:
 
 D:/project/Power/TI/F280049C/device/driverlib/epwm.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/Comper.h:
 

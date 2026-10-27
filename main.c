@@ -7,6 +7,8 @@
 #include "MyDAC.h"
 #include "OLED.h"
 #include "Timer.h"
+#include "Comper.h"
+
 
 uint32_t ARR;
 //定时器1,2不需要软件清零，由硬件自动置位其标志位为TIF
@@ -23,8 +25,11 @@ void main(void)
    SysCtl_disablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);//不用sysconfig配置用这两个函数也可以启动相位对齐！！！推荐使用这种方式！！！
    Board_init(); //外设初始化
    SysCtl_enablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);
+
    Key_Init();
    OLED_Init();
+   Comper_Init();
+
    Timer_Init();
 // MySCI_Init(&SCI0,(void *)SCI0_BASE);
    Timer_Set_CCR(&g_pwm[1],EPWM_COUNTER_COMPARE_A,3000);
@@ -42,6 +47,12 @@ void main(void)
         Key_Num=Key_Check(3,Key_Single);
         if(Key_Num == 1)
         {
+         // 同样先确认故障消失，再清
+   EPWM_clearTripZoneFlag(EPWM1_BASE,
+   EPWM_TZ_FLAG_OST |
+   EPWM_TZ_FLAG_DCAEVT1 | EPWM_TZ_FLAG_DCBEVT1 |
+   EPWM_TZ_INTERRUPT);
+
          GPIO_togglePin(LED1);
         }
     }
@@ -58,13 +69,13 @@ void test_fun()
 }
 */
 
-//PWM中断模板
-// __interrupt void INT_PWM1_ISR(void)
-// {
-//    //  GPIO_togglePin(LED1);
-//    EPWM_clearEventTriggerInterruptFlag(PWM1_BASE);
-//    Interrupt_clearACKGroup(INT_PWM1_INTERRUPT_ACK_GROUP);
-// }
+// PWM中断模板
+__interrupt void INT_PWM1_ISR(void)
+{
+   //  GPIO_togglePin(LED1);
+   EPWM_clearEventTriggerInterruptFlag(PWM1_BASE);
+   Interrupt_clearACKGroup(INT_PWM1_INTERRUPT_ACK_GROUP);
+}
 
 __interrupt void INT_ADC0_1_ISR(void)
 {
