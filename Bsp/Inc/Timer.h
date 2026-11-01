@@ -13,9 +13,6 @@
 /* ============================================================
  *  计数模式宏（直接别名原生枚举 EPWM_TimeBaseCountMode，无强转）
  * ============================================================ */
-#define TIMER_MODE_UP          EPWM_COUNTER_MODE_UP        /* 向上计数（锯齿波） */
-#define TIMER_MODE_DOWN        EPWM_COUNTER_MODE_DOWN      /* 向下计数 */
-#define TIMER_MODE_UP_DOWN     EPWM_COUNTER_MODE_UP_DOWN   /* 上下计数（三角波，推荐） */
 #define TIMER_MODE_STOP        EPWM_COUNTER_MODE_STOP_FREEZE /* 停止冻结 */
 
 /* ============================================================
@@ -53,8 +50,7 @@ void     Timer_Set_ARR(MyPwm_t *hPwm, uint16_t New_ARR);
 uint16_t Timer_Get_CCR(MyPwm_t *hPwm, EPWM_CounterCompareModule CHANNEL);
 void     Timer_Set_CCR(MyPwm_t *hPwm, EPWM_CounterCompareModule CHANNEL, uint16_t New_CCR);
 
-/* 启动：模式用原生枚举（可用上面的 TIMER_MODE_xxx 宏传参）；停止冻结 */
-void Timer_Start(MyPwm_t *hPwm, EPWM_TimeBaseCountMode mode);
+/*停止冻结 */
 void Timer_Stop(MyPwm_t *hPwm);
 
 #endif /* __TIMER_H__ */

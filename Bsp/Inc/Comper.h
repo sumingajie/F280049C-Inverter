@@ -6,7 +6,6 @@
 #include "driverlib.h"
 #include "board.h"
 
-
 // DAC 通道选择：高比较器DAC / 低比较器DAC
 typedef enum
 {
@@ -22,8 +21,8 @@ typedef enum
 void Comper_Inits(uint32_t CMPSS_Base, uint32_t EPWM_Base);
 
 /**
- * @brief  批量初始化所有 CMPSS 保护链路（统一上电延时 + 循环装配）
- * @note   必须在 SysConfig 外设初始化之后调用
+ * @brief  批量初始化所有已配置的 CMPSS 保护链路
+ * @note   统一上电延时 + 自动跳过未启用通道
  */
 void Comper_Init(void);
 
@@ -38,5 +37,26 @@ void Comper_SetDACVoltage(uint32_t CMPSS_Base, Comper_DACChannel DAC_Channel,
  * @note   调用前请确认故障信号已消失，否则会立刻重新置位
  */
 void Comper_ClearTripFlags(uint32_t CMPSS_Base, uint32_t EPWM_Base);
+
+/**
+ * @brief  周期性检查所有通道 CBC 跳闸并计数（边沿检测）
+ */
+void Comper_CheckCBCTrip(void);
+
+/**
+ * @brief  获取指定通道 CBC 累计跳闸次数
+ */
+uint32_t Comper_GetCBCCount(uint32_t CMPSS_Base);
+
+/**
+ * @brief  清零指定通道 CBC 跳闸计数
+ */
+void Comper_ResetCBCCount(uint32_t CMPSS_Base);
+
+/**
+ * @brief  设置 CBC 超限阈值，达到阈值后自动触发 OSHT 锁存停机
+ * @param  Threshold  跳闸次数阈值，0 表示禁用自动停机
+ */
+void Comper_SetCBCOverLimit(uint32_t CMPSS_Base, uint32_t Threshold);
 
 #endif // __COMPER_H__

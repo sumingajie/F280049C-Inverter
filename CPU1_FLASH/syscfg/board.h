@@ -325,7 +325,7 @@ void DAC2_init();
 //*****************************************************************************
 #define PWM1_BASE EPWM1_BASE
 #define PWM1_TBPRD 10000
-#define PWM1_COUNTER_MODE EPWM_COUNTER_MODE_UP_DOWN
+#define PWM1_COUNTER_MODE EPWM_COUNTER_MODE_UP
 #define PWM1_TBPHS 0
 #define PWM1_CMPA 0
 #define PWM1_CMPB 0
@@ -337,10 +337,11 @@ void DAC2_init();
 #define PWM1_TZB_ACTION EPWM_TZ_ACTION_HIGH_Z
 #define PWM1_OSHT_SOURCES (EPWM_TZ_SIGNAL_DCAEVT1 | EPWM_TZ_SIGNAL_DCBEVT1)
 #define PWM1_CBC_SOURCES (EPWM_TZ_SIGNAL_DCAEVT2 | EPWM_TZ_SIGNAL_DCBEVT2)
+#define PWM1_TZ_INTERRUPT_SOURCES EPWM_TZ_INTERRUPT_OST
 #define PWM1_INTERRUPT_SOURCE EPWM_INT_TBCTR_ZERO
 #define PWM2_BASE EPWM2_BASE
 #define PWM2_TBPRD 10000
-#define PWM2_COUNTER_MODE EPWM_COUNTER_MODE_UP_DOWN
+#define PWM2_COUNTER_MODE EPWM_COUNTER_MODE_UP
 #define PWM2_TBPHS 0
 #define PWM2_CMPA 0
 #define PWM2_CMPB 0
@@ -353,7 +354,7 @@ void DAC2_init();
 #define PWM2_INTERRUPT_SOURCE EPWM_INT_TBCTR_DISABLED
 #define PWM3_BASE EPWM3_BASE
 #define PWM3_TBPRD 10000
-#define PWM3_COUNTER_MODE EPWM_COUNTER_MODE_UP_DOWN
+#define PWM3_COUNTER_MODE EPWM_COUNTER_MODE_UP
 #define PWM3_TBPHS 0
 #define PWM3_CMPA 0
 #define PWM3_CMPB 0
@@ -432,6 +433,12 @@ extern __interrupt void INT_Key_Timer_ISR(void);
 #define INT_PWM1 INT_EPWM1
 #define INT_PWM1_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP3
 extern __interrupt void INT_PWM1_ISR(void);
+
+// Interrupt Settings for INT_PWM1_TZ
+// ISR need to be defined for the registered interrupts
+#define INT_PWM1_TZ INT_EPWM1_TZ
+#define INT_PWM1_TZ_INTERRUPT_ACK_GROUP INTERRUPT_ACK_GROUP2
+extern __interrupt void INT_PWM1_TZ_ISR(void);
 
 // Interrupt Settings for INT_SCI0_RX
 // ISR need to be defined for the registered interrupts

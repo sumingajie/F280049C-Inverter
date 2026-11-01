@@ -63,13 +63,6 @@ void Timer_Set_CCR(MyPwm_t *hPwm, EPWM_CounterCompareModule CHANNEL, uint16_t Ne
     EPWM_setCounterCompareValue(hPwm->base, CHANNEL, New_CCR);
 }
 
-/* 启动：按原生计数模式开始计数 */
-void Timer_Start(MyPwm_t *hPwm, EPWM_TimeBaseCountMode mode)
-{
-    if (hPwm == 0) { return; }
-    EPWM_setTimeBaseCounterMode(hPwm->base, mode);
-}
-
 /* 停止：冻结计数器 */
 void Timer_Stop(MyPwm_t *hPwm)
 {
