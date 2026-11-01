@@ -193,13 +193,9 @@ void ADC0_init(){
 	//
 	// SOC Configuration: Setup ADC EPWM channel and trigger settings
 	//
-	// Enables SOC burst mode.
+	// Disables SOC burst mode.
 	//
-	ADC_enableBurstMode(ADC0_BASE);
-	//
-	// Set SOC burst mode.
-	//
-	ADC_setBurstModeConfig(ADC0_BASE, ADC_TRIGGER_EPWM1_SOCA, 6);
+	ADC_disableBurstMode(ADC0_BASE);
 	//
 	// Sets the priority mode of the SOCs.
 	//
@@ -323,13 +319,9 @@ void ADC1_init(){
 	//
 	// SOC Configuration: Setup ADC EPWM channel and trigger settings
 	//
-	// Enables SOC burst mode.
+	// Disables SOC burst mode.
 	//
-	ADC_enableBurstMode(ADC1_BASE);
-	//
-	// Set SOC burst mode.
-	//
-	ADC_setBurstModeConfig(ADC1_BASE, ADC_TRIGGER_EPWM1_SOCA, 6);
+	ADC_disableBurstMode(ADC1_BASE);
 	//
 	// Sets the priority mode of the SOCs.
 	//
@@ -453,13 +445,9 @@ void ADC2_init(){
 	//
 	// SOC Configuration: Setup ADC EPWM channel and trigger settings
 	//
-	// Enables SOC burst mode.
+	// Disables SOC burst mode.
 	//
-	ADC_enableBurstMode(ADC2_BASE);
-	//
-	// Set SOC burst mode.
-	//
-	ADC_setBurstModeConfig(ADC2_BASE, ADC_TRIGGER_EPWM1_SOCA, 6);
+	ADC_disableBurstMode(ADC2_BASE);
 	//
 	// Sets the priority mode of the SOCs.
 	//
