@@ -342,7 +342,7 @@ void DAC2_init();
 #define PWM2_BASE EPWM2_BASE
 #define PWM2_TBPRD 10000
 #define PWM2_COUNTER_MODE EPWM_COUNTER_MODE_UP
-#define PWM2_TBPHS 0
+#define PWM2_TBPHS 6667
 #define PWM2_CMPA 0
 #define PWM2_CMPB 0
 #define PWM2_CMPC 0
@@ -355,7 +355,7 @@ void DAC2_init();
 #define PWM3_BASE EPWM3_BASE
 #define PWM3_TBPRD 10000
 #define PWM3_COUNTER_MODE EPWM_COUNTER_MODE_UP
-#define PWM3_TBPHS 0
+#define PWM3_TBPHS 3333
 #define PWM3_CMPA 0
 #define PWM3_CMPB 0
 #define PWM3_CMPC 0

@@ -120,6 +120,7 @@ GEN_OPTS__QUOTED :=
 SUBDIRS := \
 . \
 Algo/Src \
+App/Src \
 Bsp/Src \
 Hardware/Src \
 device \

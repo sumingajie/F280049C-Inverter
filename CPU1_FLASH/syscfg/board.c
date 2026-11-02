@@ -918,8 +918,8 @@ void EPWM_init(){
     EPWM_setTimeBasePeriod(PWM2_BASE, 10000);	
     EPWM_setTimeBaseCounter(PWM2_BASE, 0);	
     EPWM_setTimeBaseCounterMode(PWM2_BASE, EPWM_COUNTER_MODE_UP);	
-    EPWM_disablePhaseShiftLoad(PWM2_BASE);	
-    EPWM_setPhaseShift(PWM2_BASE, 0);	
+    EPWM_enablePhaseShiftLoad(PWM2_BASE);	
+    EPWM_setPhaseShift(PWM2_BASE, 6667);	
     EPWM_setCounterCompareValue(PWM2_BASE, EPWM_COUNTER_COMPARE_A, 0);	
     EPWM_setCounterCompareShadowLoadMode(PWM2_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
     EPWM_setCounterCompareValue(PWM2_BASE, EPWM_COUNTER_COMPARE_B, 0);	
@@ -957,8 +957,8 @@ void EPWM_init(){
     EPWM_setTimeBasePeriod(PWM3_BASE, 10000);	
     EPWM_setTimeBaseCounter(PWM3_BASE, 0);	
     EPWM_setTimeBaseCounterMode(PWM3_BASE, EPWM_COUNTER_MODE_UP);	
-    EPWM_disablePhaseShiftLoad(PWM3_BASE);	
-    EPWM_setPhaseShift(PWM3_BASE, 0);	
+    EPWM_enablePhaseShiftLoad(PWM3_BASE);	
+    EPWM_setPhaseShift(PWM3_BASE, 3333);	
     EPWM_setCounterCompareValue(PWM3_BASE, EPWM_COUNTER_COMPARE_A, 0);	
     EPWM_setCounterCompareShadowLoadMode(PWM3_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
     EPWM_setCounterCompareValue(PWM3_BASE, EPWM_COUNTER_COMPARE_B, 0);	

@@ -1,6 +1,8 @@
 eclipse.preferences.version=1
 encoding//CPU1_FLASH/Algo/Src/subdir_rules.mk=UTF-8
 encoding//CPU1_FLASH/Algo/Src/subdir_vars.mk=UTF-8
+encoding//CPU1_FLASH/App/Src/subdir_rules.mk=UTF-8
+encoding//CPU1_FLASH/App/Src/subdir_vars.mk=UTF-8
 encoding//CPU1_FLASH/Bsp/Src/subdir_rules.mk=UTF-8
 encoding//CPU1_FLASH/Bsp/Src/subdir_vars.mk=UTF-8
 encoding//CPU1_FLASH/Hardware/Src/subdir_rules.mk=UTF-8
