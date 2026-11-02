@@ -859,6 +859,7 @@ void EPWM_init(){
     EPWM_setTimeBaseCounterMode(PWM1_BASE, EPWM_COUNTER_MODE_UP);	
     EPWM_disablePhaseShiftLoad(PWM1_BASE);	
     EPWM_setPhaseShift(PWM1_BASE, 0);	
+    EPWM_setSyncOutPulseMode(PWM1_BASE, EPWM_SYNC_OUT_PULSE_ON_COUNTER_ZERO);	
     EPWM_setCounterCompareValue(PWM1_BASE, EPWM_COUNTER_COMPARE_A, 0);	
     EPWM_setCounterCompareShadowLoadMode(PWM1_BASE, EPWM_COUNTER_COMPARE_A, EPWM_COMP_LOAD_ON_CNTR_ZERO);	
     EPWM_setCounterCompareValue(PWM1_BASE, EPWM_COUNTER_COMPARE_B, 0);	

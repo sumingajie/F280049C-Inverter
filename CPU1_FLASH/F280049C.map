@@ -1,7 +1,7 @@
 ******************************************************************************
              TMS320C2000 Linker PC v22.6.2                     
 ******************************************************************************
->> Linked Mon Nov  2 21:37:22 2026
+>> Linked Mon Nov  2 22:13:00 2026
 
 OUTPUT FILE NAME:   <F280049C.out>
 ENTRY POINT SYMBOL: "code_start"  address: 00080000
@@ -129,8 +129,8 @@ codestart
                   00082f9e    00000062     device.obj (.text:Device_init)
 
 .text.2    0    00083000    00001000     
-                  00083000    000003a1     board.obj (.text:EPWM_init)
-                  000833a1    000000f7     main.obj (.text:main)
+                  00083000    000003a6     board.obj (.text:EPWM_init)
+                  000833a6    000000f2     main.obj (.text:main)
                   00083498    000000e0     device.obj (.text:Device_enableAllPeripherals)
                   00083578    000000c8     driverlib_eabi.lib : sysctl.obj (.text:SysCtl_setClock)
                   00083640    000000c5     OLED.obj (.text:OLED_ShowString)
@@ -234,7 +234,7 @@ codestart
                   00085d03    00000027     Comper.obj (.text:CMPSS_isBaseValid)
                   00085d2a    00000027     board.obj (.text:CMPSS_isBaseValid)
                   00085d51    00000027     driverlib_eabi.lib : cmpss.obj (.text:CMPSS_isBaseValid)
-                  00085d78    00000027     main.obj (.text:EPWM_setSyncOutPulseMode)
+                  00085d78    00000027     board.obj (.text:EPWM_setSyncOutPulseMode)
                   00085d9f    00000027     board.obj (.text:EPWM_setTripZoneAdvDigitalCompareActionA)
                   00085dc6    00000027     board.obj (.text:EPWM_setTripZoneAdvDigitalCompareActionB)
                   00085ded    00000027     board.obj (.text:GPIO_writePin)
@@ -514,9 +514,9 @@ MODULE SUMMARY
        Module                        code    ro data   rw data
        ------                        ----    -------   -------
     .\
-       main.obj                      849     310       26     
+       main.obj                      805     310       26     
     +--+-----------------------------+-------+---------+---------+
-       Total:                        849     310       26     
+       Total:                        805     310       26     
                                                               
     .\Bsp\Src\
        Key.obj                       708     66        49     
@@ -542,9 +542,9 @@ MODULE SUMMARY
        Total:                        401     87        0      
                                                               
     .\syscfg\
-       board.obj                     5301    603       0      
+       board.obj                     5345    603       0      
     +--+-----------------------------+-------+---------+---------+
-       Total:                        5301    603       0      
+       Total:                        5345    603       0      
                                                               
     D:\CCS20\C2000Ware_26_01_00_00\driverlib\f28004x\driverlib\ccs\Debug\driverlib_eabi.lib
        sysctl.obj                    1193    154       0      
@@ -858,7 +858,7 @@ n/a   UNDEFED   __c_args__
 1     0000ace4  g_tzOstFlag                      
 0     00083871  ldexp                            
 0     00083871  ldexpl                           
-0     000833a1  main                             
+0     000833a6  main                             
 0     00086f2b  memccpy                          
 0     000863d6  memcpy                           
 0     00087128  memset                           
@@ -896,7 +896,7 @@ page  address   name
 0     00082f3c  __c28xabi_modull                 
 0     00082f9e  Device_init                      
 0     00083000  EPWM_init                        
-0     000833a1  main                             
+0     000833a6  main                             
 0     00083498  Device_enableAllPeripherals      
 0     00083578  SysCtl_setClock                  
 0     00083640  OLED_ShowString                  

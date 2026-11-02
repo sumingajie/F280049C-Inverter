@@ -26,8 +26,6 @@ void main(void)
    DC_DC_init();//不可随意更改位置,要最先初始化
    SysCtl_disablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);//不用sysconfig配置用这两个函数也可以启动相位对齐！！！推荐使用这种方式！！！
    Board_init(); //外设初始化
-   /* 主机：每个 TBCTR=0 输出一个同步脉冲（TBCTL[SYNCOSEL]=01），EPWM2/3 靠它装载 TBPHS */
-   EPWM_setSyncOutPulseMode(PWM1_BASE, EPWM_SYNC_OUT_PULSE_ON_COUNTER_ZERO);
    SysCtl_enablePeripheral(SYSCTL_PERIPH_CLK_TBCLKSYNC);
 
    /* ------------------------------------------------------------------

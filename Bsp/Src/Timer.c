@@ -69,3 +69,73 @@ void Timer_Stop(MyPwm_t *hPwm)
     if (hPwm == 0) { return; }
     EPWM_setTimeBaseCounterMode(hPwm->base, EPWM_COUNTER_MODE_STOP_FREEZE);
 }
+
+/* ============================================================
+ *  相位（移相）
+ *  参考手册 SPRUI33H：
+ *    p.2056  TBPHS：同步事件发生时 TBCTR ← TBPHS
+ *    p.2009  TBCTL[PHSEN]：=1 才允许装载；TBCTL[SYNCOSEL] 选同步脉冲源
+ *  记法：同步瞬间主机 TBCTR=0、从机 TBCTR=TBPHS，
+ *        即从机计数器“超前” TBPHS 个计数，
+ *        所以【滞后 N 个计数】  ⇔  TBPHS = (TBPRD + 1) − N。
+ * ============================================================ */
+
+/* ------------------------------------------------------------
+ *  测量：hSlave 相对 hRef（主机）滞后多少度
+ * ------------------------------------------------------------ */
+float32_t Timer_GetPhaseDeg(MyPwm_t *hRef, MyPwm_t *hSlave)
+{
+    uint16_t ctrRef, ctrSlave;
+    uint32_t prdCnts, lagCnt;
+    int32_t  diff;
+
+    if ((hRef == 0) || (hSlave == 0)) { return 0.0f; }
+
+    /* 向上计数一圈 = TBPRD + 1 个 TBCLK（不是 TBPRD） */
+    prdCnts = (uint32_t)HWREGH(hRef->base + EPWM_O_TBPRD) + 1U;
+
+    /* 两个 16 位读紧挨着执行，读取间隔 = 几个 TBCLK，即测量误差来源 */
+    ctrRef   = HWREGH(hRef->base   + EPWM_O_TBCTR);
+    ctrSlave = HWREGH(hSlave->base + EPWM_O_TBCTR);
+
+    /* 从机的“超前量” = slave − ref（按一圈取模，跨 0 点也正确） */
+    diff = (int32_t)ctrSlave - (int32_t)ctrRef;
+    if (diff < 0) { diff += (int32_t)prdCnts; }
+
+    /* 滞后量 = 一圈 − 超前量；超前量为 0 时是同相（0° 而不是 360°） */
+    lagCnt = prdCnts - (uint32_t)diff;
+    if (lagCnt >= prdCnts) { lagCnt = 0U; }
+
+    return ((float32_t)lagCnt * 360.0f) / (float32_t)prdCnts;
+}
+
+/* ------------------------------------------------------------
+ *  设置：让 hSlave 相对同步源滞后 DegLag 度
+ * ------------------------------------------------------------ */
+uint16_t Timer_SetPhaseDeg(MyPwm_t *hSlave, float32_t DegLag)
+{
+    uint32_t prdCnts, lagCnt;
+    uint16_t phase;
+
+    if (hSlave == 0) { return 0U; }
+
+    prdCnts = (uint32_t)HWREGH(hSlave->base + EPWM_O_TBPRD) + 1U;
+
+    /* 角度限幅到 [0, 360] */
+    if (DegLag < 0.0f)   { DegLag = 0.0f;   }
+    if (DegLag > 360.0f) { DegLag = 360.0f; }
+
+    /* 滞后角 → 滞后计数（四舍五入） */
+    lagCnt = (uint32_t)(((float32_t)prdCnts * DegLag) / 360.0f + 0.5f);
+    if (lagCnt >= prdCnts) { lagCnt = prdCnts - 1U; }
+
+    /* 滞后 N 个计数 ⇔ TBPHS = 一圈 − N；N=0 时 TBPHS=0（同相） */
+    phase = (lagCnt == 0U) ? 0U : (uint16_t)(prdCnts - lagCnt);
+
+    EPWM_setPhaseShift(hSlave->base, phase);
+
+    /* 关键：不使能 PHSEN 的话，TBPHS 写了也不会被装载（手册 p.2009） */
+    EPWM_enablePhaseShiftLoad(hSlave->base);
+
+    return phase;
+}

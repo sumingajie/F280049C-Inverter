@@ -236,6 +236,7 @@ epwm1.epwmTimebase_counterMode                                 = "EPWM_COUNTER_M
 epwm1.epwmActionQualifier_EPWM_AQ_OUTPUT_A_ON_TIMEBASE_ZERO    = "EPWM_AQ_OUTPUT_LOW";
 epwm1.epwmTripZone_registerInterrupts                          = true;
 epwm1.epwmTripZone_tzInterruptSource                           = ["EPWM_TZ_INTERRUPT_OST"];
+epwm1.epwmTimebase_syncOutPulseMode                            = "EPWM_SYNC_OUT_PULSE_ON_COUNTER_ZERO";
 epwm1.epwm.$assign                                             = "EPWM1";
 epwm1.epwm.epwm_aPin.$assign                                   = "GPIO0";
 epwm1.epwm.epwm_bPin.$assign                                   = "GPIO1";

@@ -53,4 +53,40 @@ void     Timer_Set_CCR(MyPwm_t *hPwm, EPWM_CounterCompareModule CHANNEL, uint16_
 /*停止冻结 */
 void Timer_Stop(MyPwm_t *hPwm);
 
+/* ============================================================
+ *  相位（移相）：以“提供同步脉冲”的那一路为参考
+ *  原理（SPRUI33H p.2056）：同步事件发生时 TBCTR 被装入 TBPHS，
+ *  所以从机计数器比主机“超前” TBPHS 个计数；
+ *  换算成“滞后”：滞后计数 N = (TBPRD + 1) − TBPHS。
+ *  前提：两路 TBPRD / 分频一致，且主机已配 Sync Out Pulse = CTR=0，
+ *        从机 PHSEN=1（本文件的 Set 函数会自动置 PHSEN）。
+ * ============================================================ */
+
+/**
+ * @brief  测量 hSlave 相对 hRef 滞后多少度
+ * @param  hRef   : 参考路句柄（主机，即 SYNCOSEL = CTR=0 的那一路）
+ * @param  hSlave : 被测量路句柄（从机，PHSEN=1）
+ * @return 滞后角，单位“度”，范围 [0, 360)
+ * @note   1) 两路必须同 TBPRD、同分频，否则结果无意义；
+ *         2) 实现是“紧挨着读两个 TBCTR 再相减”，误差 ≈ 两条读指令的间隔
+ *            （几个 TBCLK；10 kHz / TBCLK 100 MHz 下约 ±0.1°~±0.4°）；
+ *         3) 固定返回 0.0° 通常说明根本没有同步脉冲
+ *            （主机 Sync Out Pulse 没配成 “counter equals zero”）。
+ */
+float32_t Timer_GetPhaseDeg(MyPwm_t *hRef, MyPwm_t *hSlave);
+
+/**
+ * @brief  设置 hSlave 相对同步源的相位滞后角（并自动使能 PHSEN）
+ * @param  hSlave : 从机句柄
+ * @param  DegLag : 滞后角，单位“度”，建议 0~360（0 = 同相；360 按一整圈处理）
+ * @return 实际写入 TBPHS 的计数值（0 ~ TBPRD），便于回读/调试
+ * @note   1) 新相位在“下一个同步事件”生效，最迟 1 个 PWM 周期；
+ *            想立刻生效：对每个从机各调一次 EPWM_forceSyncPulse()，
+ *            或用主机的“一次性同步”：
+ *            EPWM_enableOneShotSync(master) + EPWM_startOneShotSync(master)；
+ *         2) 换算：N = (TBPRD+1) × 度 / 360，TBPHS = (TBPRD+1) − N；
+ *            例：TBPRD=10000、10 kHz、滞后 30 us → N=3000 → TBPHS=7001。
+ */
+uint16_t Timer_SetPhaseDeg(MyPwm_t *hSlave, float32_t DegLag);
+
 #endif /* __TIMER_H__ */
