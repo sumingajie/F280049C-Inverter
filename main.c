@@ -17,6 +17,7 @@ float V_Target=3.0f;
 uint16_t adc_1[6],adc_2[6],adc_3[6];
 //如果在中断修改类似于这种全局变量一定要加volatile，且变量最好要初始化
 uint32_t Key_Num=1;
+float32_t angle;
 void main(void)
 {
    /*固定初始化 */
@@ -49,12 +50,15 @@ void main(void)
    Comper_SetDACVoltage(COMP1_BASE,COMPER_DAC_HIGH,V_Target);
    Comper_SetDACVoltage(COMP2_BASE,COMPER_DAC_HIGH,V_Target);
    Timer_Init();
- 
+   Timer_SetPhaseDeg(&g_pwm[2],60);
+   Timer_SetPhaseDeg(&g_pwm[3],90);
+   DEVICE_DELAY_US(200);//初始化需要延迟来确保时序正确
 // MySCI_Init(&SCI0,(void *)SCI0_BASE);
    Timer_Set_CCR(&g_pwm[1],EPWM_COUNTER_COMPARE_A,5000);
    Timer_Set_CCR(&g_pwm[2],EPWM_COUNTER_COMPARE_A,5000);
    Timer_Set_CCR(&g_pwm[3],EPWM_COUNTER_COMPARE_A,5000);
 
+   angle=Timer_GetPhaseDeg(&g_pwm[1],&g_pwm[2]);
    ARR=Timer_Get_ARR(&g_pwm[1]);
    CPUTimer_startTimer(CPUTIMER0_BASE);//打开定时器中断
    Interrupt_enableGlobal();//启动CPU总中断
