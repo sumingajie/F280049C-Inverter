@@ -5,6 +5,7 @@
 "./Algo/Src/Pid.obj"
 "./Algo/Src/Qpr.obj"
 "./Algo/Src/Sin.obj"
+"./App/Src/APP_Deps.obj"
 "./App/Src/DCAC.obj"
 "./Bsp/Src/Comper.obj"
 "./Bsp/Src/Key.obj"

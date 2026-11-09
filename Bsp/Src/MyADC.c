@@ -100,3 +100,25 @@ void MyADC_WaitEOC(ADC_Rank_t ADC_Rank)
      MyADC_ReadAllSoc(ADC_Rank_1, adc2Buf);
      MyADC_ReadAllSoc(ADC_Rank_2, adc3Buf);
  }
+
+
+ uint16_t adc_1[6],adc_2[6],adc_3[6];
+__interrupt void INT_ADC0_1_ISR(void)
+{
+    // 第1步：立刻清中断标志 + PIE应答，彻底避免丢中断
+    // 三个ADC的INT1都开了，只有ADC0的PIE被使能；ADC1/ADC2的INT1标志
+    // 若不清，会一直常亮（一旦以后在PIE里使能它们就会变成中断风暴）。
+    ADC_clearInterruptStatus(ADC0_BASE, ADC_INT_NUMBER1);
+    ADC_clearInterruptStatus(ADC1_BASE, ADC_INT_NUMBER1);
+    ADC_clearInterruptStatus(ADC2_BASE, ADC_INT_NUMBER1);
+    
+    Interrupt_clearACKGroup(INTERRUPT_ACK_GROUP1);
+    GPIO_togglePin(LED1);
+    // 第2步：再读取采样结果、更新DAC
+    MyADC_ReadAllSoc(ADC_Rank_0, adc_1);
+    MyADC_ReadAllSoc(ADC_Rank_1, adc_2);
+    MyADC_ReadAllSoc(ADC_Rank_2, adc_3);
+    
+   //  MyDAC_SetValue(DAC1_BASE, adc_1[0]);
+   //  MyDAC_SetValue(DAC2_BASE, adc_1[1]);
+}

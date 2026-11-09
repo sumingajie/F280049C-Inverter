@@ -36,7 +36,7 @@ static void SinGen_Inits(SinGen_t *self, float freq, float phase_deg, float time
  */
 void SinGen_Init(void)
 {
-  SinGen_Inits(&Sin_Num[0],50,  0,20e3,1);
+  SinGen_Inits(&Sin_Num[0],50,0,10e3,1);
 //   SinGen_Inits(&Sin_Num[1],50,120,20e3,1);
 //   SinGen_Inits(&Sin_Num[2],50,240,20e3,1);
 }

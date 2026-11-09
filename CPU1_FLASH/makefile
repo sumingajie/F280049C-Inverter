@@ -17,6 +17,7 @@ ORDERED_OBJS += \
 "./Algo/Src/Pid.obj" \
 "./Algo/Src/Qpr.obj" \
 "./Algo/Src/Sin.obj" \
+"./App/Src/APP_Deps.obj" \
 "./App/Src/DCAC.obj" \
 "./Bsp/Src/Comper.obj" \
 "./Bsp/Src/Key.obj" \
@@ -165,8 +166,8 @@ F280049C.out: $(OBJS) $(CMD_SRCS) $(LIB_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(GEN_MISC_FILES__QUOTED)$(GEN_FILES__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "syscfg\board.obj" "syscfg\c2000ware_libraries.obj" "main.obj" "Algo\Src\Filter.obj" "Algo\Src\Pid.obj" "Algo\Src\Qpr.obj" "Algo\Src\Sin.obj" "App\Src\DCAC.obj" "Bsp\Src\Comper.obj" "Bsp\Src\Key.obj" "Bsp\Src\MyADC.obj" "Bsp\Src\MyDAC.obj" "Bsp\Src\MyI2C.obj" "Bsp\Src\MySCI.obj" "Bsp\Src\Timer.obj" "Hardware\Src\OLED.obj" "Hardware\Src\OLED_Data.obj" "device\device.obj" "device\f28004x_codestartbranch.obj" 
-	-$(RM) "syscfg\board.d" "syscfg\c2000ware_libraries.d" "main.d" "Algo\Src\Filter.d" "Algo\Src\Pid.d" "Algo\Src\Qpr.d" "Algo\Src\Sin.d" "App\Src\DCAC.d" "Bsp\Src\Comper.d" "Bsp\Src\Key.d" "Bsp\Src\MyADC.d" "Bsp\Src\MyDAC.d" "Bsp\Src\MyI2C.d" "Bsp\Src\MySCI.d" "Bsp\Src\Timer.d" "Hardware\Src\OLED.d" "Hardware\Src\OLED_Data.d" "device\device.d" 
+	-$(RM) "syscfg\board.obj" "syscfg\c2000ware_libraries.obj" "main.obj" "Algo\Src\Filter.obj" "Algo\Src\Pid.obj" "Algo\Src\Qpr.obj" "Algo\Src\Sin.obj" "App\Src\APP_Deps.obj" "App\Src\DCAC.obj" "Bsp\Src\Comper.obj" "Bsp\Src\Key.obj" "Bsp\Src\MyADC.obj" "Bsp\Src\MyDAC.obj" "Bsp\Src\MyI2C.obj" "Bsp\Src\MySCI.obj" "Bsp\Src\Timer.obj" "Hardware\Src\OLED.obj" "Hardware\Src\OLED_Data.obj" "device\device.obj" "device\f28004x_codestartbranch.obj" 
+	-$(RM) "syscfg\board.d" "syscfg\c2000ware_libraries.d" "main.d" "Algo\Src\Filter.d" "Algo\Src\Pid.d" "Algo\Src\Qpr.d" "Algo\Src\Sin.d" "App\Src\APP_Deps.d" "App\Src\DCAC.d" "Bsp\Src\Comper.d" "Bsp\Src\Key.d" "Bsp\Src\MyADC.d" "Bsp\Src\MyDAC.d" "Bsp\Src\MyI2C.d" "Bsp\Src\MySCI.d" "Bsp\Src\Timer.d" "Hardware\Src\OLED.d" "Hardware\Src\OLED_Data.d" "device\device.d" 
 	-$(RM) "device\f28004x_codestartbranch.d" 
 	-$(RMDIR) $(GEN_MISC_DIRS__QUOTED)
 	-@echo 'Finished clean'

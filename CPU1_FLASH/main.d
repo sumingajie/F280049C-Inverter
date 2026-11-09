@@ -99,23 +99,33 @@ main.obj: D:/CCS20/C2000Ware_26_01_00_00/driverlib/f28004x/driverlib/driver_incl
 main.obj: D:/project/Power/TI/F280049C/device/device.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stddef.h
 main.obj: syscfg/board.h
-main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MySCI.h
+main.obj: D:/project/Power/TI/F280049C/App/Inc/App_Deps.h
+main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Algo_Math.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/math.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/_defs.h
+main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/machine/_limits.h
+main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Algo_Utils.h
+main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Pid.h
+main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Qpr.h
+main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Sin.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h
+main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Filter.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h
+main.obj: D:/project/Power/TI/F280049C/device/driverlib/epwm.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyADC.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyDAC.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Key.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdio.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdarg.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlibf.h
-main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyADC.h
-main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyDAC.h
+main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Comper.h
 main.obj: D:/project/Power/TI/F280049C/Hardware/Inc/OLED.h
 main.obj: D:/project/Power/TI/F280049C/Hardware/Inc/OLED_Data.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyI2C.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h
-main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h
-main.obj: D:/project/Power/TI/F280049C/device/driverlib/epwm.h
-main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Comper.h
+main.obj: D:/project/Power/TI/F280049C/App/Inc/DCAC.h
 
 ../main.c:
 
@@ -315,11 +325,37 @@ D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stddef.h:
 
 syscfg/board.h:
 
-D:/project/Power/TI/F280049C/Bsp/Inc/MySCI.h:
+D:/project/Power/TI/F280049C/App/Inc/App_Deps.h:
+
+D:/project/Power/TI/F280049C/Algo/Inc/Algo_Math.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/math.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/_defs.h:
+
+D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/machine/_limits.h:
+
+D:/project/Power/TI/F280049C/Algo/Inc/Algo_Utils.h:
+
+D:/project/Power/TI/F280049C/Algo/Inc/Pid.h:
+
+D:/project/Power/TI/F280049C/Algo/Inc/Qpr.h:
+
+D:/project/Power/TI/F280049C/Algo/Inc/Sin.h:
 
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h:
 
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h:
+
+D:/project/Power/TI/F280049C/Algo/Inc/Filter.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h:
+
+D:/project/Power/TI/F280049C/device/driverlib/epwm.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/MyADC.h:
+
+D:/project/Power/TI/F280049C/Bsp/Inc/MyDAC.h:
 
 D:/project/Power/TI/F280049C/Bsp/Inc/Key.h:
 
@@ -331,9 +367,7 @@ D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h:
 
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlibf.h:
 
-D:/project/Power/TI/F280049C/Bsp/Inc/MyADC.h:
-
-D:/project/Power/TI/F280049C/Bsp/Inc/MyDAC.h:
+D:/project/Power/TI/F280049C/Bsp/Inc/Comper.h:
 
 D:/project/Power/TI/F280049C/Hardware/Inc/OLED.h:
 
@@ -343,9 +377,5 @@ D:/project/Power/TI/F280049C/Bsp/Inc/MyI2C.h:
 
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/stdlib.h:
 
-D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h:
-
-D:/project/Power/TI/F280049C/device/driverlib/epwm.h:
-
-D:/project/Power/TI/F280049C/Bsp/Inc/Comper.h:
+D:/project/Power/TI/F280049C/App/Inc/DCAC.h:
 

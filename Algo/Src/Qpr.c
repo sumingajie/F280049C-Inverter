@@ -73,11 +73,11 @@ void QPR_Init(QPR_t* qpr, float kp, float kr, float wo, float wc, float ts)
  */
 float QPR_Update(QPR_t* qpr, float error) {
 
-	float output = -qpr->a1  *  qpr->output_1 
-								- qpr->a2  *  qpr->output_2 
-								+ qpr->b0  *  error 
-								+ qpr->b1  *  qpr->error_1
-								+ qpr->b2  *  qpr->error_2;
+	float output = - qpr->a1  *  qpr->output_1 
+					   - qpr->a2  *  qpr->output_2 
+					   + qpr->b0  *  error 
+					   + qpr->b1  *  qpr->error_1
+					   + qpr->b2  *  qpr->error_2;
 
     qpr->output_2 = qpr->output_1;
     qpr->output_1 = output;

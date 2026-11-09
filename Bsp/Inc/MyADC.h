@@ -30,6 +30,8 @@ typedef enum
     ADC_CHANNEL_ALL  =(ADC_Channel_0 | ADC_Channel_1 | ADC_Channel_2 | ADC_Channel_3 | ADC_Channel_4 | ADC_Channel_5)
 } ADC_Channel_t;
 
+
+extern uint16_t adc_1[6],adc_2[6],adc_3[6];
 /***********************************************************软件触发**********************************************************************/
 /**
  * @brief 触发指定ADC模块的指定SOC通道转换
