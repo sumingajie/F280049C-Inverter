@@ -5,8 +5,8 @@ QPR_t DCAC_Single_Phase;
 void DCAC_Single_Init(DCAC_Handle_t *DCAC)
 {
    /*算法初始化*/
-   SinGen_Init();
-   QPR_Init(&DCAC_Single_Phase,0.02f,4.0f,314.16f,5,1/10e3);
+   SinGen_Init(10e3);
+   QPR_Init(&DCAC_Single_Phase,0.00f,4.0f,314.16f,5,1/10e3);
    /*参数初始化*/
    DCAC->vdc =  30.0f;
    DCAC->arr = Timer_Get_ARR(&g_pwm[1]);

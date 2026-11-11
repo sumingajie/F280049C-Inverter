@@ -41,7 +41,7 @@ extern SinGen_t Sin_Num[3];
  * @brief  正弦生成器初始化
  * @return 无。
  */
-void SinGen_Init(void);
+ void SinGen_Init(float tz_hz);
 /**
  * @brief  重新设置频率
  * @note   外部运行时调用；会重新计算采样点数并清零索引，避免相位跳变

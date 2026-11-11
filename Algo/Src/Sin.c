@@ -34,9 +34,9 @@ static void SinGen_Inits(SinGen_t *self, float freq, float phase_deg, float time
  * @brief  正弦生成器初始化
  * @return 无。
  */
-void SinGen_Init(void)
+void SinGen_Init(float tz_hz)
 {
-  SinGen_Inits(&Sin_Num[0],50,0,10e3,1);
+  SinGen_Inits(&Sin_Num[0],50,0,tz_hz,1);
 //   SinGen_Inits(&Sin_Num[1],50,120,20e3,1);
 //   SinGen_Inits(&Sin_Num[2],50,240,20e3,1);
 }
