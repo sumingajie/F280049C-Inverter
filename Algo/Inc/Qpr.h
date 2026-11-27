@@ -22,6 +22,7 @@
 
 #include "Algo_Math.h"  /* 数学后端；原来直接 include arm_math.h，TI 平台编不过 */
 #include <stdint.h>  // 增强平台兼容性（原来还 include 了 "main.h"，会把 HAL 拖进算法层）
+
 /**
  * @brief PR控制器结构体定义
  */
@@ -38,6 +39,7 @@
  } QPR_t; 
  
 void QPR_Init(QPR_t* qpr, float kp, float kr, float wo, float wc, float ts);
+uint16_t QPR_LimitIsSet(QPR_t* qpr, float out_min, float out_max);
 float QPR_Update(QPR_t* qpr, float error);
 void QPR_Reset(QPR_t* qpr);
 

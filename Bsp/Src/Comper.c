@@ -122,6 +122,25 @@ void Comper_ClearTripFlags(uint32_t CMPSS_Base, uint32_t EPWM_Base)
 }
 
 /* ============================================================
+*  手动锁定 OSHT（软件强制 one-shot 跳闸，锁存停机）
+*  通过 CMPSS 基地址查表定位对应 ePWM，未启用通道直接返回
+* ============================================================ */
+void Comper_ForceOSTTrip(uint32_t CMPSS_Base)
+{
+    uint16_t idx = Comper_FindIndex(CMPSS_Base);
+
+    if (idx >= COMPER_MAX_CH) { return; }
+    if (s_pwmBase[idx] == 0U) { return; }
+
+    /* 写 TZFRC.OST 位，软件强制 one-shot 跳闸锁存
+     * TZFRC 受 EALLOW 保护，必须先解锁再写 */
+    EALLOW;
+    HWREGH(s_pwmBase[idx] + EPWM_O_TZFRC) |= EPWM_TZFRC_OST;
+    EDIS;
+}
+
+
+/* ============================================================
  *  周期性检查所有有效通道 CBC 跳闸，边沿检测计数
  *  达到阈值自动升级为 OSHT 锁存停机
  * ============================================================ */
@@ -148,11 +167,13 @@ void Comper_CheckCBCTrip(void)
             /* 达到阈值且阈值非0 → 软件触发 OSHT 锁存停机 */
             if ((s_cbcTripThreshold[i] > 0U) && (s_cbcCount[i] >= s_cbcTripThreshold[i]))
             {
-                // 写 TZFRC.OST 位，软件强制 one-shot 跳闸
-                HWREGH(s_pwmBase[i] + EPWM_O_TZFRC) |= EPWM_TZFRC_OST;
+               /* 写 TZFRC.OST 位，软件强制 one-shot 跳闸锁存
+               * TZFRC 受 EALLOW 保护，必须先解锁再写 */
+               EALLOW;
+               HWREGH(s_pwmBase[i] + EPWM_O_TZFRC) |= EPWM_TZFRC_OST;
+               EDIS;
             }
         }
-
         /* 保存本次状态，用于下一次边沿判断 */
         s_cbcLastFlag[i] = curFlag;
     }

@@ -4,6 +4,7 @@
 "./Algo/Src/Filter.obj"
 "./Algo/Src/Pid.obj"
 "./Algo/Src/Qpr.obj"
+"./Algo/Src/RMS.obj"
 "./Algo/Src/Sin.obj"
 "./App/Src/APP_Deps.obj"
 "./App/Src/DCAC.obj"

@@ -48,25 +48,6 @@
  * 每项都套 #ifndef，这样命令行 -DAPP_USE_OLED=0 能干净覆盖，
  * 不会出现 "宏被重定义" 的告警。 */
 
-/* --- 算法层 Algo --- */
-#ifndef APP_USE_ALGO_MATH
-#define APP_USE_ALGO_MATH    1   /* ALGO_PI、Algo_Sin_f32/Cos_f32 —— 数学后端（ST=CMSIS-DSP / TI=标准库） */
-#endif
-#ifndef APP_USE_ALGO_UTILS
-#define APP_USE_ALGO_UTILS   1   /* clamp_f32/clamp_u32/clamp_i32、max3/min3、get_DPWM —— 限幅与极值 */
-#endif
-#ifndef APP_USE_PID
-#define APP_USE_PID          1   /* PI_t、PI_Init()、PI_Update() —— 直流/电压外环 */
-#endif
-#ifndef APP_USE_QPR
-#define APP_USE_QPR          1   /* QPR_t、QPR_Init()、QPR_Update() —— 交流/电流内环（准比例谐振） */
-#endif
-#ifndef APP_USE_SIN
-#define APP_USE_SIN          1   /* SinGen_t、Sin_Num[3]、SinGen_*() —— 三相正弦发生器 */
-#endif
-#ifndef APP_USE_FILTER
-#define APP_USE_FILTER       1   /* Notch_t、Notch_Init/Update/Reset()、MovingAvg_*、BandPass_* */
-#endif
 
 /* --- 板级 Bsp --- */
 #ifndef APP_USE_TIMER
@@ -95,24 +76,13 @@
  * 预处理器不允许"用宏生成 #include"，所以只能逐条 #if 展开。
  * 好处是：依赖清单是**数据**（上面的宏），这里是它的**展开**，两者一一对应。
  */
-#if APP_USE_ALGO_MATH
 #include "Algo_Math.h"
-#endif
-#if APP_USE_ALGO_UTILS
 #include "Algo_Utils.h"
-#endif
-#if APP_USE_PID
 #include "Pid.h"
-#endif
-#if APP_USE_QPR
 #include "Qpr.h"
-#endif
-#if APP_USE_SIN
 #include "Sin.h"
-#endif
-#if APP_USE_FILTER
 #include "Filter.h"
-#endif
+#include "RMS.h"
 /*板级依赖*/
 #if APP_USE_TIMER
 #include "Timer.h"

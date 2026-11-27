@@ -11,14 +11,13 @@
  * @param  Ts    控制器采样周期，单位s
  * @return 无。
  */
-void PI_Init(PI_t *PI_s,float kp, float ki, float Target ,float Ts,float Out_Min,float Out_Max)
+void PI_Init(PI_t *PI_s,float kp, float ki,float Ts,float Out_Min,float Out_Max)
 {
-    PI_s->Kp = kp;
-    PI_s->Ki = ki;
+   PI_s->Kp = kp;
+   PI_s->Ki = ki;
 	PI_s->Ts = Ts;
-    PI_s->I_Out =0;
-    PI_s->Out=0;
-	PI_s->Target  = fabsf(Target);
+   PI_s->I_Out =0;
+   PI_s->Out=0;
 	PI_s->Out_Min = Out_Min;
 	PI_s->Out_Max = Out_Max;
 }

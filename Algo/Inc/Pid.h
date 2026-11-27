@@ -36,7 +36,7 @@ typedef struct
     float Out_Max;
 } PI_t;
 
-void PI_Init(PI_t *PI_s,float kp, float ki, float Target ,float Ts,float Out_Min,float Out_Max);
+void PI_Init(PI_t *PI_s,float kp, float ki,float Ts,float Out_Min,float Out_Max);
 float PI_Update(PI_t *PI_s,float error,float Max,float Min);
 
 #endif

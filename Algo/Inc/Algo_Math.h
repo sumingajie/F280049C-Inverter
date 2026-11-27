@@ -25,6 +25,7 @@
 #define __ALGO_MATH_H__
 
 #include <stdint.h>
+#include <stddef.h>   // 新增，提供 NULL
 
 #ifndef ALGO_PI
 #define ALGO_PI   3.14159265358979f

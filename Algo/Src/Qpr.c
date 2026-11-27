@@ -65,6 +65,36 @@ void QPR_Init(QPR_t* qpr, float kp, float kr, float wo, float wc, float ts)
 }
 
 /**
+ * @brief  设置QPR控制器输出限幅上下限
+ * @note   自动纠正上下限参数反序；限幅参数存入控制器句柄，在QPR更新计算时生效。
+ *         当out_min、out_max同时为0时判定为未开启限幅，返回0；否则返回1。
+ * @param  qpr      QPR控制器句柄指针
+ * @param  out_min  输出下限
+ * @param  out_max  输出上限
+ * @return uint8_t  0：限幅未设置；1：限幅已设置
+ */
+ uint16_t QPR_LimitIsSet(QPR_t* qpr, float out_min, float out_max)
+ {
+     if (qpr == NULL) {
+         return 0U;
+     }
+ 
+     /* 纠正上下限反接 */
+     if (out_min > out_max) {
+         float t = out_min;
+         out_min = out_max;
+         out_max = t;
+     }
+ 
+     /* 把形参值写入句柄，供 Update 里限幅使用 */
+     qpr->out_min = out_min;
+     qpr->out_max = out_max;
+ 
+     /* 两者都为 0 视为“未设置”，返回 0；否则返回 1 */
+     return (out_min != 0.0f || out_max != 0.0f) ? 1U : 0U;
+ }
+
+/**
  * @brief 更新QPR控制器输出
  * @note  差分方程形式与PR完全一致（因均为二阶离散系统），无需修改
  * @param qpr     QPR控制器句柄
@@ -85,12 +115,11 @@ float QPR_Update(QPR_t* qpr, float error) {
     qpr->error_1  = error;
     //限幅已经在最终传入CCR做了处理
 
-//    // 输出限幅：与PR一致，保护硬件
-//    if (output > qpr->out_max) {
-//        output = qpr->out_max;
-//    } else if (output < qpr->out_min) {
-//        output = qpr->out_min;
-//    }
+   // 输出限幅：与PR一致，保护硬件
+    if (QPR_LimitIsSet(qpr, qpr->out_min, qpr->out_max)) {
+    if (output > qpr->out_max)      output = qpr->out_max;
+    else if (output < qpr->out_min) output = qpr->out_min;
+    }
     
     // 更新历史状态：顺序与PR一致（先存旧值，再覆盖新值）
     return output;

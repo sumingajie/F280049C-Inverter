@@ -111,6 +111,7 @@ main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Sin.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h
 main.obj: D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h
 main.obj: D:/project/Power/TI/F280049C/Algo/Inc/Filter.h
+main.obj: D:/project/Power/TI/F280049C/Algo/Inc/RMS.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h
 main.obj: D:/project/Power/TI/F280049C/device/driverlib/epwm.h
 main.obj: D:/project/Power/TI/F280049C/Bsp/Inc/MyADC.h
@@ -348,6 +349,8 @@ D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/string.h:
 D:/CCS20/ccs/tools/compiler/ti-cgt-c2000_22.6.2.LTS/include/xlocale/_string.h:
 
 D:/project/Power/TI/F280049C/Algo/Inc/Filter.h:
+
+D:/project/Power/TI/F280049C/Algo/Inc/RMS.h:
 
 D:/project/Power/TI/F280049C/Bsp/Inc/Timer.h:
 

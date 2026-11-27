@@ -30,11 +30,13 @@ typedef struct
    uint16_t arr,ccr1,ccr2;
    float half_arr, sin_val;
    float QPR_Error,QPR_Out;
+   float PI_Error,PI_Out;
    float vdc;
 } DCAC_Handle_t;
 
 void DCAC_Single_Init(DCAC_Handle_t *DCAC);
 void DCAC_Single_Phase_Open(DCAC_Handle_t *DCAC,float Modulation_Ratio);
-void DCAC_Single_Phase_V(DCAC_Handle_t *DCAC,float V_target);
+void DCAC_Single_Phase_Principal(DCAC_Handle_t *DCAC,float V_target);
+void DCAC_Single_Phase_Subordinate(DCAC_Handle_t *DCAC, float I_target);
 
 #endif /* __DCAC_H */

@@ -39,6 +39,12 @@ void Comper_SetDACVoltage(uint32_t CMPSS_Base, Comper_DACChannel DAC_Channel,
 void Comper_ClearTripFlags(uint32_t CMPSS_Base, uint32_t EPWM_Base);
 
 /**
+* @brief  手动锁定 OSHT（软件强制 one-shot 跳闸，锁存停机）
+* @note   该操作为锁存停机，需调用 Comper_ClearTripFlags() 才能解除
+*/
+void Comper_ForceOSTTrip(uint32_t CMPSS_Base);
+
+/**
  * @brief  周期性检查所有通道 CBC 跳闸并计数（边沿检测）
  */
 void Comper_CheckCBCTrip(void);

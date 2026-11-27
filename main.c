@@ -4,7 +4,8 @@
 #include "App_Deps.h"
 #include "DCAC.h"
 // 全局故障标记，主循环查询使用
-uint16_t g_tzOstFlag = 0U;
+volatile uint16_t g_tzOstFlag = 0U;
+extern volatile uint8_t g_runFlag;
 //定时器1,2不需要软件清零，由硬件自动置位其标志位为TIF
 
 void main(void)
@@ -37,8 +38,10 @@ void main(void)
     { 
       if(g_tzOstFlag)
       {
-      OLED_Printf(0, 0, OLED_8X16, "I_Overrun");
-      OLED_Update();      
+      if (g_runFlag) 
+      {
+        OLED_Printf(0, 16, OLED_8X16, "Iout_max");
+      }
       GPIO_togglePin(LED2);
       DEVICE_DELAY_US(200e3);
       // 其他故障处理逻辑
@@ -55,7 +58,6 @@ __interrupt void INT_PWM1_TZ_ISR(void)
     // 2. 只做状态标记，不执行任何耗时操作（按键、显示、清锁存全部放主循环）
     if(tzFlags & EPWM_TZ_FLAG_OST)
     {
-        GPIO_writePin(LED2, 1U);
         g_tzOstFlag=1;
         // 仅标记故障状态，不要在这里清锁存
     }
