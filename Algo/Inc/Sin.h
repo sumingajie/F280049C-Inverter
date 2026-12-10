@@ -25,7 +25,11 @@
 #include "Algo_Math.h"  /* 数学后端（ST=CMSIS-DSP / TI=标准库）；原来直接 include arm_math.h */
 #include <string.h>
 #include <stdint.h>     /* 只要 uint32_t 等整型定义。原来 include "main.h" 会把整个 HAL 拖进算法层 */
-// 正弦生成器对象
+/**
+ * @brief  正弦生成器对象：一个实例 = 一路正弦波（频率、幅值、初相、当前相位索引）。
+ * @note   total_points 是由 timer_freq / freq 算出来的，改频率必须走 SinGen_SetFreq()；
+ *         直接改 freq 字段会让点数与实际频率不匹配，输出频率整体偏移。
+ */
 typedef struct
 {
     float    freq;          // 正弦波频率，单位 Hz
@@ -38,7 +42,11 @@ typedef struct
 
 extern SinGen_t Sin_Num[3];
 /**
- * @brief  正弦生成器初始化
+ * @brief  正弦生成器初始化（只装 Sin_Num[0]，50 Hz、初相 0、幅值 1）。
+ * @note   三相里另外两路（120°/240°）的行目前是注释掉的，所以现在**只有一路**正弦；
+ *         需要三相时要先放开那两行。
+ * @note   timer_freq 必须等于实际调用 SinGen_Generate() 的频率，否则输出频率偏移。
+ * @param  tz_hz  控制中断（生成）频率，单位 Hz，本工程为 10 kHz。
  * @return 无。
  */
  void SinGen_Init(float tz_hz);

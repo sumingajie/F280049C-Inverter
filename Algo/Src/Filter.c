@@ -9,7 +9,7 @@
  *         window_size 超过最大值自动截断。
  * @param  n            滤波器句柄
  * @param  window_size  窗口大小
- * @return 无
+ * @return 无。
  */
 void MovingAvg_Init(MovingAvg_t *n, uint16_t window_size)
 {
@@ -51,7 +51,7 @@ float MovingAvg_Update(MovingAvg_t *n, float x)
 /**
  * @brief  清缓冲区
  * @param  n  滤波器句柄
- * @return 无
+ * @return 无。
  */
 void MovingAvg_Reset(MovingAvg_t *n)
 {
@@ -77,7 +77,7 @@ void MovingAvg_Reset(MovingAvg_t *n)
  * @param  f0   陷波频率 Hz
  * @param  fs   采样频率 Hz
  * @param  bw   -3dB 带宽 Hz
- * @return 无
+ * @return 无。
  */
 void Notch_Init(Notch_t *n, float f0, float fs, float bw)
 {
@@ -122,7 +122,7 @@ float Notch_Update(Notch_t *n, float x)
 /**
  * @brief  清历史状态
  * @param  n  陷波器句柄
- * @return 无
+ * @return 无。
  */
 void Notch_Reset(Notch_t *n)
 {
@@ -142,7 +142,7 @@ void Notch_Reset(Notch_t *n)
  * @param  fc  中心频率 Hz
  * @param  fs  采样频率 Hz
  * @param  Q   品质因数
- * @return 无
+ * @return 无。
  */
 void BandPass_Init(BandPass_t *n, float fc, float fs, float Q)
 {
@@ -222,7 +222,7 @@ float BandPass_Update(BandPass_t *n, float x)
 /**
  * @brief  清历史状态
  * @param  n  滤波器句柄
- * @return 无
+ * @return 无。
  */
 void BandPass_Reset(BandPass_t *n)
 {

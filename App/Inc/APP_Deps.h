@@ -103,6 +103,21 @@
 #if APP_USE_OLED
 #include "OLED.h"
 #endif
+/**
+ * @brief  App 层统一上电初始化：板级驱动 + 应用模块，按"先硬件后业务"的顺序串一遍。
+ * @note   顺序是有依赖的：先 Key_Init / Comper_Init / Timer_Init 把外设准备好，
+ *         再 DCAC_Single_Init 读 TBPRD 算 half_arr（读早了拿到的是 0），
+ *         最后才启动按键定时器。调顺序前先看这条注释。
+ * @note   里面有两处 200 ms 延时和 OLED 刷新，只能在上电阶段调，不能在中断里调。
+ * @return 无。
+ */
 void APP_Start_Init();
+
+/**
+ * @brief  按键任务：刷新 OLED 显示 + 取一次单击事件并分发到 Key1~Key4_Task。
+ * @note   主循环每圈调一次。事件来源是 Key_Single_GetNum()，
+ *         无按键时返回 KEY_MAX_CNT+1（= 5），所以四个分支都不命中。
+ * @return 无。
+ */
 void Key_Task();
 #endif /* __APP_DEPS_H__ */

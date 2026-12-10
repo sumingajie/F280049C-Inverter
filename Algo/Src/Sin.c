@@ -5,13 +5,15 @@ SinGen_t Sin_Num[3]={0};
 
 
 /**
- * @brief  正弦生成器初始化
- * @note   装填频率、初始相位、幅值；自动计算单周期采样点数并限制范围
- * @param  self        正弦生成器对象指针
- * @param  freq        初始频率，单位 Hz
- * @param  phase_deg   初始相位偏移，单位：度，可正负
- * @param  timer_hz     定时器中断频率，单位 Hz
- * @param  amplitude   初始幅值系数，基础正弦范围[-1,1]，实际输出 = amplitude * sin(θ)
+ * @brief  内部工具：用一个对象装配正弦波参数（构造函数）。
+ * @note   单周期点数 = timer_hz / freq，并被夹在 [50, 65535]：
+ *         freq 设得太高只会顶在 50 点（不报错，但波形实际变慢），
+ *         太低越过 65535 时会被截断，同样会失真。
+ * @param  self        正弦生成器对象指针。
+ * @param  freq        初始频率，单位 Hz。
+ * @param  phase_deg   初始相位偏移，单位：度，可正可负。
+ * @param  timer_hz    控制中断（生成）频率，单位 Hz。
+ * @param  amplitude   初始幅值系数，实际输出 = amplitude * sin(θ)。
  * @return 无。
  */
 static void SinGen_Inits(SinGen_t *self, float freq, float phase_deg, float timer_hz, float amplitude)
@@ -31,7 +33,11 @@ static void SinGen_Inits(SinGen_t *self, float freq, float phase_deg, float time
 }
 
 /**
- * @brief  正弦生成器初始化
+ * @brief  正弦生成器初始化：只装配 Sin_Num[0]（50 Hz、初相 0°、幅值 1）。
+ * @note   三相里另外两路（120°/240°）的两行现在是注释掉的，所以当前只有一路正弦输出；
+ *         要做三相时把那两行放开，并把 phase_deg 分别设成 120 / 240。
+ * @note   在 App 侧 DCAC 初始化里调一次即可；重复调用会把相位索引清回 0。
+ * @param  tz_hz  控制中断（生成）频率，单位 Hz，必须与真实调用频率一致。
  * @return 无。
  */
 void SinGen_Init(float tz_hz)

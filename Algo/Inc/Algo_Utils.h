@@ -66,7 +66,12 @@ static inline int32_t clamp_i32(int32_t v, int32_t min, int32_t max)
 }
 
 /**
- * @brief  max3 三数取大
+ * @brief  三数取大。
+ * @note   内联小工具，用于 DPWM 共模注入里求三相绝对值包络；不做 NaN 判断。
+ * @param  a  候选 1。
+ * @param  b  候选 2。
+ * @param  c  候选 3。
+ * @return a、b、c 中的最大值。
  */
 static inline float max3(float a, float b, float c)
 {
@@ -77,7 +82,11 @@ static inline float max3(float a, float b, float c)
 }
 
 /**
- * @brief  min3 三数取小
+ * @brief  三数取小。
+ * @param  a  候选 1。
+ * @param  b  候选 2。
+ * @param  c  候选 3。
+ * @return a、b、c 中的最小值。
  */
 static inline float min3(float a, float b, float c)
 {
@@ -88,8 +97,16 @@ static inline float min3(float a, float b, float c)
 }
 
 /**
- * @brief  DPWM 共模注入
- * @note   注入零点偏移，实现不连续调制
+ * @brief  DPWM 共模注入：按三相占空比算出需要叠加的零序分量，实现不连续调制。
+ * @note   原理：把每相"到最近那条母线轨的距离"折算成 a/b/c，取其中最短路的那一条，
+ *         得到零序偏移 z_out —— 相当于把钳位区间搬回 [-1, 1]，开关次数降到 2/3。
+ *         系数用 1.001f 而不是 1.0f，是为了给钳位留一点余量，避免正好卡在边界。
+ * @note   本函数只算零序分量，不负责加到三相上：调用方自己算
+ *         duty_x = x + z_out 再限幅。
+ * @param  A_in  A 相占空比，范围 [-1, 1]（调制波，不是 0~1 的占空比）。
+ * @param  B_in  B 相占空比，范围 [-1, 1]。
+ * @param  C_in  C 相占空比，范围 [-1, 1]。
+ * @return 零序注入量 z_out，范围约 [-1, 1]，叠加后三相仍应落在 [-1, 1] 内。
  */
 static inline float get_DPWM(float A_in, float B_in, float C_in)
 {

@@ -1,9 +1,42 @@
 
+/*
+ * 单相逆变实现（App 层）：开环 SPWM、电压环、电流环三条路径。
+ *
+ * 数据流（三条路径一致）：
+ *   adc_1[0] = 电感电流采样，adc_1[1] = 输出电压采样
+ *   → 控制器算出一个调制比 m（-1 ~ 1）
+ *   → 单极性倍频换算成两路 CCR（half_arr ± m·half_arr）
+ *   → 写 PWM1 / PWM2 的 CMPA。
+ *
+ * ⚠ 四条必须记住的约定：
+ *   1. 控制器是**全局实例**（_PI / _UPR / _IPR），一处定义、全工程共用；
+ *      所以同一时刻只能跑一条路径，混着调会互相覆盖中间量。
+ *   2. 三处采样换算都是手写的（adc/4095*3-1.65 …），不是用 DCAC.h 里的标定宏；
+ *      改硬件参数时要两边一起改，否则电流/电压显示与闭环都会偏。
+ *   3. 调制比必须按 ±DCAC_M_MAX(0.98) 钳位，留出死区与最小脉宽；
+ *      CCR 再钳一次 [0, arr]，防止极端值把比较值写穿。
+ *   4. 全部函数都在 PWM 中断里按拍调用：只做浮点运算和寄存器写，
+ *      不要在这里加延时、OLED、printf。
+ */
+
 #include "DCAC.h"
 PI_t DCAC_Single_Phase_PI;
 QPR_t DCAC_Single_Phase_UPR;
 QPR_t DCAC_Single_Phase_IPR;
 RMS_Block_Auto_t DCAC_Single_RMS;
+
+/**
+ * @brief  单相逆变初始化：装正弦发生器、PI、两个 QPR、RMS，并读 TBPRD 算 half_arr。
+ * @note   参数全部写死在本函数里，工作点就是这几行：
+ *         正弦 10 kHz 生成节拍、PI(0.1, 1, 1/10e3, 输出 0~100)、
+ *         电压 QPR(0.01, 80, 314.16, 5)、电流 QPR(0.1, 80, 314.16, 6.28)，
+ *         两个 QPR 都限幅 ±40。改环就改这里。
+ * @note   必须在 Timer_Init() 之后调用：arr 是从 TBPRD 读的，
+ *         读早了 arr / half_arr 都是 0，之后所有 CCR 都会是 0（等于恒低）。
+ * @note   vdc 写死 30 V —— 母线电压变了要同步改，否则前馈量算错。
+ * @param  DCAC  单相逆变句柄指针。
+ * @return 无。
+ */
 void DCAC_Single_Init(DCAC_Handle_t *DCAC)
 {
    /*算法初始化*/
@@ -34,7 +67,7 @@ void DCAC_Single_Init(DCAC_Handle_t *DCAC)
 /**
  * @brief  单相 DCAC 开环（SPWM）
  * @param  Modulation_Ratio  调制度 M，范围 0.0 ~ 1.0
- * @return 无
+ * @return 无。
  */
  void DCAC_Single_Phase_Open(DCAC_Handle_t *DCAC,float Modulation_Ratio)
  {
@@ -68,6 +101,19 @@ void DCAC_Single_Init(DCAC_Handle_t *DCAC)
 
 /*==================================================================主从控制==============================================================*/
 #define DCAC_M_MAX       0.98f
+/**
+ * @brief  单相"主机"（电压环）：正弦参考 + 输出前馈 + QPR 修残差，得到调制比。
+ * @note   为什么这么算：m = sin·U/udc 是开环工作点（前馈），QPR 只负责修误差，
+ *         这样谐振控制器不用扛整条调制波，启动冲击小很多。
+ * @note   ⚠ 形参 V_target 目前**没有参与任何计算** —— 幅值被写死成 20
+ *         （`20 * SinGen_Generate()`），改输出电压应改那个 20 或改成用 V_target；
+ *         这一步没接上之前，调 V_target 不会有任何反应。
+ * @note   中间有两处把 m 算出又覆盖（m_raw 被重新赋值），以**最后一次赋值**为准；
+ *         这也说明这段是调参过程中留下的，读代码时不要按前半段的公式理解。
+ * @param  DCAC      单相逆变句柄指针。
+ * @param  V_target  目标输出电压，单位 V（当前未使用）。
+ * @return 无。
+ */
 void DCAC_Single_Phase_Principal(DCAC_Handle_t *DCAC, float V_target)
 {
    float m, m_raw,Iac;
@@ -99,6 +145,18 @@ void DCAC_Single_Phase_Principal(DCAC_Handle_t *DCAC, float V_target)
    Timer_Set_CCR(&g_pwm[2], EPWM_COUNTER_COMPARE_A, DCAC->ccr2);
 }
 
+/**
+ * @brief  单相"从机"（电流环）：RMS 有效值闭环 → PI 给幅值 → QPR 给调制比。
+ * @note   链路顺序固定：先喂 RMS（UpdateISR），再取上一窗的有效值换算成 A，
+ *         与 I_target 相减进 PI，PI 输出乘输出电压得到正弦幅值，QPR 跟踪后当调制比。
+ * @note   RMS 是"中断喂、后台算"，这里读到的 rms_adc_ac 是**上一窗**的结果，
+ *         滞后一个基波周期（20 ms）—— 设计如此，调 PI 时要把它算进带宽里。
+ * @note   DAC 输出的两个观测点是 adc_1[1]（输出电压）和 QPR_Out，
+ *         示波器上截图时记得 DAC 是 12 bit（2048 = 中点）。
+ * @param  DCAC      单相逆变句柄指针。
+ * @param  I_target  目标输出电流（有效值），单位 A。
+ * @return 无。
+ */
 void DCAC_Single_Phase_Subordinate(DCAC_Handle_t *DCAC, float I_target)
 {
    float m, m_raw,I_RMS;

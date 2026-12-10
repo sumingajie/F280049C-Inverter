@@ -27,6 +27,11 @@
 #include <stdint.h>
 #include <stddef.h>   // 新增，提供 NULL
 
+/**
+ * @brief  π 的近似值，统一用 float 常量（3.14159265358979f）。
+ * @note   提供 #ifndef 保护，外部可以用 -DALGO_PI=... 覆盖成更高精度的版本；
+ *         算法层一律用它，不要再用各家的 PI / M_PI 宏。
+ */
 #ifndef ALGO_PI
 #define ALGO_PI   3.14159265358979f
 #endif
@@ -35,14 +40,41 @@
 
   /* ---------- STM32 / ARM：CMSIS-DSP（256 点查表，精度约 1e-4，比 sinf 快） ---------- */
   #include "arm_math.h"
+
+  /**
+   * @brief  正弦（弧度），ARM 侧走 CMSIS-DSP 的 256 点查表。
+   * @note   精度约 1e-4、比 sinf 快；参数是弧度，不是度。
+   * @param  x  角度，单位 rad。
+   * @return sin(x)。
+   */
   #define Algo_Sin_f32(x)   arm_sin_f32(x)
+
+  /**
+   * @brief  余弦（弧度），ARM 侧走 CMSIS-DSP 的 256 点查表。
+   * @param  x  角度，单位 rad。
+   * @return cos(x)。
+   */
   #define Algo_Cos_f32(x)   arm_cos_f32(x)
 
 #else
 //TI使用__sin(x)比sinf(x)更加快
   /* ---------- TI C2000 / PC 仿真：标准 C 数学库 ---------- */
   #include <math.h>
+
+  /**
+   * @brief  正弦（弧度），TI C2000 侧走编译器内建 __sin()。
+   * @note   内建指令比库函数 sinf() 快，但**不做参数归一化**，
+   *         传进来的弧度最好自己先收敛到 [-π, π]，否则精度会掉。
+   * @param  x  角度，单位 rad。
+   * @return sin(x)。
+   */
   #define Algo_Sin_f32(x)   __sin(x)
+
+  /**
+   * @brief  余弦（弧度），TI C2000 侧走编译器内建 __cos()。
+   * @param  x  角度，单位 rad。
+   * @return cos(x)。
+   */
   #define Algo_Cos_f32(x)   __cos(x)
 
 #endif

@@ -29,7 +29,16 @@
    */
   #ifndef ALGO_8BIT_TYPES_TYPEDEFED
   #define ALGO_8BIT_TYPES_TYPEDEFED
+  /**
+   * @brief  用 16 位类型顶替 8 位无符号整型（C28x 没有真正的 8 位字）。
+   * @note   与 C2000Ware 的 hw_types.h 完全一致，所以两边同时 include 只会
+   *         报"重复声明同类型"的 warning，不存在 ABI 差异，可以忽略。
+   */
   typedef uint16_t uint8_t;
+  /**
+   * @brief  用 16 位类型顶替 8 位有符号整型（C28x 上没有 8 位字寻址）。
+   * @note   取值范围因此变成 -32768 ~ 32767，做累加/移位时要留意不会像真 8 位那样回绕。
+   */
   typedef int16_t  int8_t;
   #endif
 #endif

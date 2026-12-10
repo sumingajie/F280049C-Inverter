@@ -255,7 +255,16 @@ void Key_State_Machine(void)
     }
     
 }
-//定时器0必须得软件清零，其进入中断的触发信号未接入TIF模块故而只能够软件清除
+/**
+ * @brief  按键扫描定时器中断：每 10 次进中断跑一次按键状态机。
+ * @note   分频比是 **÷10**：若 CPUTimer 配成 1 kHz，实际扫描频率是 100 Hz（10 ms 一拍），
+ *         而 Key.h 里写的是"÷20 → 50 Hz（20 ms 一拍）"。两者不一致，
+ *         Key_Double_Time / Key_Long_Time / Key_Repeat_Time 的**实际时长**以真实配置为准；
+ *         这里是唯一需要核对的地方，改分频比时三个常数要一起改。
+ * @note   CPUTimer0 的中断触发信号没接到 TIF 模块，标志只能软件清，
+ *         所以末尾必须 Interrupt_clearACKGroup()，否则中断只进一次。
+ * @return 无。
+ */
 __interrupt void INT_Key_Timer_ISR(void)
 {
    static uint16_t tick = 0;

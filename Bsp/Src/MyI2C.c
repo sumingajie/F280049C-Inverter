@@ -1,3 +1,18 @@
+/*
+ * I2C 驱动实现（Bsp 层）：轮询式主收发，全部等待都带超时。
+ *
+ * 为什么不用中断/DMA：OLED 刷屏的数据量很小（每帧几百字节），
+ * 轮询实现足够快，而且不会因为中断优先级和 20 kHz 控制环打架。
+ *
+ * ⚠ 三条必须记住的约定：
+ *   1. 每字节必须显式 I2C_setBitCount(I2C_BITCOUNT_8)，SysConfig 默认是 1 bit；
+ *      漏设的现象是"能通信但内容全错"。
+ *   2. 任何一次事务开始前都要等总线真正空闲（MyI2C_WaitBusIdle），
+ *      否则新的 START 会被硬件直接忽略 —— 表现为偶发丢帧。
+ *   3. 所有 while 等待都有 I2C_TIMEOUT_LOOPS 上限，最坏 20~40 ms 返回，
+ *      保证从机掉线时不会死在驱动里。
+ */
+
 #include "MyI2C.h"
 
 /* 轮询等待的超时上限(轮询次数，每次约 1us，即最坏约 20~40ms 返回，防止总线异常时死等) */
@@ -8,10 +23,13 @@
 
 
 /**
- * @brief  初始化 MyI2C 句柄，绑定 I2C 基址与从机地址
- * @param  self     MyI2C 句柄指针
- * @param  handle   I2C 实例基址(void*传入，如 I2CA_BASE)
- * @param  DevAddr  7 位从机地址(未左移，如 OLED 0x3C)
+ * @brief  初始化 MyI2C 句柄，绑定 I2C 基址与从机地址。
+ * @note   只装配句柄，不做硬件初始化（外设由 SysConfig 生成）；
+ *         底部注释掉的那几行是"完全手配"时的等价写法，放开即可脱离 SysConfig。
+ * @param  self     MyI2C 句柄指针；为 NULL 时直接返回。
+ * @param  handle   I2C 实例基址，如 I2CA_BASE。
+ * @param  DevAddr  7 位从机地址（未左移，如 OLED 0x3C）。
+ * @return 无。
  */
  void MyI2C_Init(MyI2C *self, uint32_t handle, uint8_t DevAddr)
  {
@@ -31,6 +49,18 @@
      ---------------------------------------------------------- */
  }
  
+/**
+ * @brief  向从机连续写多个字节：控制字（寄存器地址）在前，数据在后。
+ * @note   走"主发送 + 非 REPEAT"，数据计数设为 Count + 1（把控制字也算进去），
+ *         计满后硬件自动发 STOP；本函数返回时已等 STOP 发完，总线可直接复用。
+ * @note   先 I2C_putData 再 I2C_sendStartCondition：FIFO 里先备好数据，
+ *         启动后硬件自己搬，不会出现"START 之后 FIFO 还空着"的空拍。
+ * @param  self     MyI2C 句柄指针。
+ * @param  RegAddr  控制字 / 寄存器地址（OLED 命令 0x00、数据 0x40）。
+ * @param  Data     待写数据缓冲区。
+ * @param  Count    字节数，1 ~ 15（FIFO 只有 16 深，控制字占 1 个）。
+ * @return 0 = 成功；1 = 参数非法（句柄/数据为空、Count 为 0 或 > 15）。
+ */
 uint16_t I2C_WriteMulti(MyI2C *self, uint8_t RegAddr, uint8_t *Data, uint8_t Count)
 {
        uint16_t i;
@@ -54,7 +84,10 @@ uint16_t I2C_WriteMulti(MyI2C *self, uint8_t RegAddr, uint8_t *Data, uint8_t Cou
 /*==================== 读操作的内部等待函数(全部带超时) ====================*/
 
 /**
- * @brief  等总线空闲(STP 真正发完、总线被释放)，返回 0 成功 / 1 超时
+ * @brief  等总线空闲（STP 真正发完、总线被释放）。
+ * @note   每次事务开始前必须过一遍，否则新的 START 会被硬件忽略。
+ * @param  base  I2C 模块基地址。
+ * @return 0 = 总线已空闲；1 = 超时（约 20~40 ms）。
  */
 static uint16_t MyI2C_WaitBusIdle(uint32_t base)
 {
@@ -69,7 +102,10 @@ static uint16_t MyI2C_WaitBusIdle(uint32_t base)
 }
 
 /**
- * @brief  等发送 FIFO 被硬件取空(地址字节已经搬到移位寄存器发出去)，返回 0 成功 / 1 超时
+ * @brief  等发送 FIFO 被硬件取空（地址字节已搬到移位寄存器发出去）。
+ * @note   取空只能说明"发出去了"，从机是否应答还要另外查 I2C_STS_NO_ACK。
+ * @param  base  I2C 模块基地址。
+ * @return 0 = FIFO 已空；1 = 超时。
  */
 static uint16_t MyI2C_WaitTxEmpty(uint32_t base)
 {
@@ -84,7 +120,12 @@ static uint16_t MyI2C_WaitTxEmpty(uint32_t base)
 }
 
 /**
- * @brief  等接收 FIFO 里攒够 level 个字节，返回 0 成功 / 1 超时
+ * @brief  等接收 FIFO 里攒够 level 个字节。
+ * @note   RX FIFO 只有 16 深，所以 level 最大取 16；
+ *         读数据前必须先等够数，否则会把旧字节当成新数据取走。
+ * @param  base   I2C 模块基地址。
+ * @param  level  期望攒到的字节数，1 ~ 16。
+ * @return 0 = 已够数；1 = 超时。
  */
 static uint16_t MyI2C_WaitRxLevel(uint32_t base, uint16_t level)
 {
@@ -99,7 +140,11 @@ static uint16_t MyI2C_WaitRxLevel(uint32_t base, uint16_t level)
 }
 
 /**
- * @brief  等 STOP 发完并且总线释放，返回 0 成功 / 1 超时
+ * @brief  等 STOP 发完并且总线释放。
+ * @note   是 MyI2C_WaitBusIdle() 的超时版组合：先等 STP 位落下，再等总线空闲，
+ *         两段各自计时，任一段超时都返回 1。
+ * @param  base  I2C 模块基地址。
+ * @return 0 = 传输真正结束；1 = 超时。
  */
 static uint16_t MyI2C_WaitTransferDone(uint32_t base)
 {
