@@ -6,6 +6,7 @@
 // 全局故障标记，主循环查询使用
 volatile uint16_t g_tzOstFlag = 0U;
 extern volatile uint8_t g_runFlag;
+// DCAC_Single_RMS 现在由 DCAC.h 统一声明，这里不再重复 extern
 //定时器1,2不需要软件清零，由硬件自动置位其标志位为TIF
 
 void main(void)
@@ -46,6 +47,16 @@ void main(void)
       DEVICE_DELAY_US(200e3);
       // 其他故障处理逻辑
       }
+      /* 未启动（g_runFlag==0）时不做 RMS 后台运算，输出恒为 0；
+         启动后由 Key3_Task 先清零窗口再放开标志，保证第一个窗口就是干净的一个整周期 */
+      if (g_runFlag)
+      {
+         RMS_Block_Auto_CalcBack(&DCAC_Single_RMS);
+      }
+      OLED_Printf(0, 32, OLED_8X16, "I_RMS");
+      /* counts -> A：必须走完整的标定链（含 12.0 A/V 电流增益），
+         小数位从 1 改成 2，否则 1A 以下只能看到 0.1 的台阶 */
+      OLED_ShowFloatNum(72, 32, ADC_CNT_AC_TO_A(DCAC_Single_RMS.rms_adc_ac), 2, 2, OLED_8X16);
       Key_Task();
    }
 }

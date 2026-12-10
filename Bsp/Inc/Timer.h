@@ -22,6 +22,7 @@
 typedef struct
 {
     uint32_t base;
+    uint16_t db_ctl_outmode;  // 替换原来的 EPWM_DeadbandMode，存DBCTL.OUT_MODE
 } MyPwm_t;
 
 /* ePWM 模块总数（F280049C 共 8 路 PWM1~PWM8） */
@@ -50,9 +51,9 @@ void     Timer_Set_ARR(MyPwm_t *hPwm, uint16_t New_ARR);
 uint16_t Timer_Get_CCR(MyPwm_t *hPwm, EPWM_CounterCompareModule CHANNEL);
 void     Timer_Set_CCR(MyPwm_t *hPwm, EPWM_CounterCompareModule CHANNEL, uint16_t New_CCR);
 
-/*停止冻结 */
+/*启停 */
 void Timer_Stop(MyPwm_t *hPwm);
-
+void Timer_Start(MyPwm_t *hPwm);
 /* ============================================================
  *  相位（移相）：以“提供同步脉冲”的那一路为参考
  *  原理（SPRUI33H p.2056）：同步事件发生时 TBCTR 被装入 TBPHS，

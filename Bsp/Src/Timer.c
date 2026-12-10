@@ -13,11 +13,14 @@ static const uint32_t s_pwmBase[TIMER_NUM] =
 /* ============================================================
  *  装配单个句柄
  * ============================================================ */
-void Timer_Inits(MyPwm_t *hPwm, uint32_t base)
-{
-    if (hPwm == 0) { return; }
-    hPwm->base = base;
-}
+ void Timer_Inits(MyPwm_t *hPwm, uint32_t base)
+ {
+     if (hPwm == 0) { return; }
+     hPwm->base = base;
+     // 读取当前DBCTL的OUT_MODE位（bit 0~2）
+     hPwm->db_ctl_outmode = (HWREGH(hPwm->base + EPWM_O_DBCTL) & 0x0007U);
+ }
+ 
 
 /* ============================================================
  *  一次装配 8 个：循环把基地址填进 g_pwm[]
@@ -63,11 +66,42 @@ void Timer_Set_CCR(MyPwm_t *hPwm, EPWM_CounterCompareModule CHANNEL, uint16_t Ne
     EPWM_setCounterCompareValue(hPwm->base, CHANNEL, New_CCR);
 }
 
-/* 停止：冻结计数器 */
-void Timer_Stop(MyPwm_t *hPwm)
+/* ============================================================
+ *  停止：AQCSFRC强制A、B相拉低，旁路死区（推荐待机封波，保留时基/同步/ADC触发）
+ *  对标HAL_TIM_PWM_Stop + HAL_TIMEx_PWMN_Stop
+ * ============================================================ */
+ void Timer_Stop(MyPwm_t *hPwm)
+ {
+   if (hPwm == 0) { return; }
+
+   // 刷新保存当前OUT_MODE，防止外部中途改过死区
+   hPwm->db_ctl_outmode = (HWREGH(hPwm->base + EPWM_O_DBCTL) & 0x0007U);
+
+   // 旁路死区：OUT_MODE = 0
+   EALLOW;
+   HWREGH(hPwm->base + EPWM_O_DBCTL) &= ~(0x0007U);
+   EDIS;
+
+   // A、B强制低
+   EPWM_setActionQualifierContSWForceAction(hPwm->base, EPWM_AQ_OUTPUT_A, EPWM_AQ_SW_OUTPUT_LOW);
+   EPWM_setActionQualifierContSWForceAction(hPwm->base, EPWM_AQ_OUTPUT_B, EPWM_AQ_SW_OUTPUT_LOW);
+ }
+
+ /* ============================================================
+ *  恢复PWM输出：撤销软件强制，还原死区模式
+ * ============================================================ */
+void Timer_Start(MyPwm_t *hPwm)
 {
-    if (hPwm == 0) { return; }
-    EPWM_setTimeBaseCounterMode(hPwm->base, EPWM_COUNTER_MODE_STOP_FREEZE);
+   if (hPwm == 0) { return; }
+
+   // 取消AQ强制
+   EPWM_setActionQualifierContSWForceAction(hPwm->base, EPWM_AQ_OUTPUT_A, EPWM_AQ_SW_DISABLED);
+   EPWM_setActionQualifierContSWForceAction(hPwm->base, EPWM_AQ_OUTPUT_B, EPWM_AQ_SW_DISABLED);
+   // 恢复原来的OUT_MODE
+   EALLOW;
+   HWREGH(hPwm->base + EPWM_O_DBCTL) &= ~(0x0007U);
+   HWREGH(hPwm->base + EPWM_O_DBCTL) |= (hPwm->db_ctl_outmode & 0x0007U);
+   EDIS;
 }
 
 /* ============================================================

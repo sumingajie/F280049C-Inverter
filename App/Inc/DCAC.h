@@ -25,6 +25,32 @@
  /* 跨层依赖统一由 App_Deps.h 登记（Timer/MyADC/Sin/Qpr/Pid/数学后端都在里面） */
 #include "App_Deps.h"
 
+/* ===================== 采样标定链（只在这里定义，别在业务代码里重复写死数字）=====================
+ * ADC    ：12bit，满量程 3.0V ↔ 4095 counts，1.65V 为零点偏置（约 2252 counts）
+ * 电流   ：传感器 41.67 mV/A，输出经 2:1 分压后进 ADC -> 83.34 mV/A，即 12.0 A/V
+ * 电压   ：34.91 V/V
+ *
+ * ⚠ 之前 main.c 和 Subordinate 都只做到"counts -> V"就当成电流显示了，
+ *   少了 ×12 这一步，所以实际 1A 屏上只显示 0.083（被 1 位小数四舍五入成 0.1）。
+ *
+ * ⚠ RMS 输出的是"已扣除直流偏置的交流有效值(counts)"，
+ *   换算电流时不要再减 1.65V，用 ADC_CNT_AC_TO_A()；瞬时值才用 ADC_CNT_TO_A()。
+ */
+#define ADC_VREF              3.0f
+#define ADC_FULL_SCALE        4095.0f
+#define ADC_MID_V             1.65f
+#define CURRENT_MV_PER_A      (41.67f * 2.0f)   /* 83.34 mV/A */
+#define VOLTAGE_V_PER_V       34.91f
+
+#define ADC_V_PER_A           (CURRENT_MV_PER_A * 0.001f)   /* 0.08334 V/A */
+
+/* 原始 ADC 值 -> 电压(V) */
+#define ADC_CNT_TO_V(cnt)     ((float)(cnt) * ADC_VREF / ADC_FULL_SCALE)
+/* 原始 ADC 值 -> 瞬时电流(A)，含零点偏置 */
+#define ADC_CNT_TO_A(cnt)     ((ADC_CNT_TO_V(cnt) - ADC_MID_V) / ADC_V_PER_A)
+/* 已扣直流的交流有效值(counts) -> 电流有效值(A) */
+#define ADC_CNT_AC_TO_A(cnt)  (ADC_CNT_TO_V(cnt) / ADC_V_PER_A)
+
 typedef struct
 {
    uint16_t arr,ccr1,ccr2;
@@ -33,6 +59,9 @@ typedef struct
    float PI_Error,PI_Out;
    float vdc;
 } DCAC_Handle_t;
+
+/* DCAC.c 里定义的 RMS 实例：中断喂数、主循环算，启停由 g_runFlag 统一控制 */
+extern RMS_Block_Auto_t DCAC_Single_RMS;
 
 void DCAC_Single_Init(DCAC_Handle_t *DCAC);
 void DCAC_Single_Phase_Open(DCAC_Handle_t *DCAC,float Modulation_Ratio);
