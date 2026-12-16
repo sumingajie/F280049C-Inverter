@@ -1,0 +1,28 @@
+# ===== CCS / clangd 生成目录（可重新生成，不纳入版本管理）=====
+CPU1_FLASH/
+CPU1_RAM/
+Debug/
+Release/
+.clangd/
+.clangd
+
+# ===== 编译中间产物与输出 =====
+*.obj
+*.o
+*.out
+*.map
+*.d
+*.pp
+*.opt
+*.dot
+*.mk
+*.linkinfo
+*_linkInfo.xml
+ccsObjs.opt
+
+# ===== 编辑器 / 系统文件 =====
+.vscode/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
